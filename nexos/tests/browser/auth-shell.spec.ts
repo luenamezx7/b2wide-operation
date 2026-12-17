@@ -23,9 +23,16 @@ async function expectFixedSheet(page: Page, size: { width: number; height: numbe
     expect(Math.round(showcase.x + showcase.width)).toBe(size.width / 2);
     await expect(page.locator('[data-auth-sheet]')).toHaveCSS('border-top-width', '0px');
     await expect(page.locator('[data-auth-sheet]')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    // The login photo lives in the showcase; the hidden backdrop downloads nothing.
+    const showcaseImage = page.getByRole('complementary', { name: 'Sobre a B2WIDE' }).locator('img');
+    await expect.poll(() => showcaseImage.evaluate(img => (img as HTMLImageElement).currentSrc)).toMatch(/\/media\/auth-figure-(1600|2400)\.webp$/);
+    expect(await page.locator('[data-auth-backdrop] img').evaluate(img => (img as HTMLImageElement).currentSrc)).toMatch(/^data:image\/gif/);
     return;
   }
   await expect(page.locator('[data-auth-backdrop] img')).toBeVisible();
+  // Phones use the 9:16 crop of the login photo, portrait tablets the 3:4 one.
+  await expect.poll(() => page.locator('[data-auth-backdrop] img').evaluate(img => (img as HTMLImageElement).currentSrc))
+    .toMatch(size.width < 768 ? /\/media\/auth-figure-mobile\.webp$/ : /\/media\/auth-figure-tablet\.webp$/);
   await expect(page.getByRole('complementary', { name: 'Sobre a B2WIDE' })).toBeHidden();
   expect(Math.round(box.y + box.height)).toBe(size.height);
   expect(await page.locator('[data-auth-backdrop] img').evaluate(el => getComputedStyle(el).filter)).toBe('none');
@@ -56,6 +63,8 @@ test('legal page scrolls with a fixed backdrop and the sheet reaching the page e
   expect(Math.round(sheet!.y + sheet!.height)).toBe(page.viewportSize()!.height);
   await expect(page.locator('[data-auth-backdrop]')).toHaveCSS('position', 'fixed');
   await expect(page.locator('canvas')).toHaveCount(0);
+  // Scrolling pages keep the black-and-white landscape; the photo is only on the login.
+  await expect(page.locator('[data-auth-backdrop] img')).toHaveAttribute('src', /\/media\/auth-landscape-/);
 });
 
 // Relative luminance contrast (WCAG) of a computed `rgb()/rgba()` text color over the sheet's tone.

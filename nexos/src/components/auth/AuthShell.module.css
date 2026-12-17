@@ -48,6 +48,12 @@
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #141414; }
 .backdrop picture { display: contents; }
 .image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* Figura do login: cabeça no topo do recorte, para aparecer acima da folha. */
+.figure { object-position: 50% 0%; }
+/* Vitrine: figura um pouco à direita, longe do texto do canto inferior esquerdo. */
+.showcaseImage { object-position: 4% 50%; }
+/* Login: topo mais claro para a figura aparecer; atrás da folha (22vh para baixo) continua escuro. */
+.shell[data-auth-shell='fixed'] .shade { background: linear-gradient(180deg, rgb(3 6 12 / 18%) 0%, rgb(0 0 0 / 30%) 16%, rgb(0 0 0 / 62%) 30%, rgb(0 0 0 / 78%) 60%, #000 100%); }
 .shade {
   position: absolute;
   inset: 0;

@@ -16,3 +16,14 @@ for (const [file, width, height] of [['1600', 1600], ['2560', 2560], ['mobile', 
     assert.ok(readFileSync(path).length < 400_000);
   });
 }
+
+for (const [file, width, height] of [['1600', 1600, 1200], ['2400', 2400, 1800], ['mobile', 900, 1600], ['tablet', 1200, 1600]]) {
+  test(`auth figure ${file} is a light color webp`, async () => {
+    const path = `public/media/auth-figure-${file}.webp`;
+    const meta = await sharp(path).metadata();
+    assert.equal(meta.format, 'webp');
+    assert.equal(meta.width, width);
+    assert.equal(meta.height, height);
+    assert.ok(readFileSync(path).length < 400_000);
+  });
+}
