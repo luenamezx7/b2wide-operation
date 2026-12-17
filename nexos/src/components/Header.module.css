@@ -62,9 +62,8 @@
 .guestActions { position: relative; display: flex; align-items: center; gap: 8px; }
 .accountLink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; flex: 0 0 auto; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--glass-control); font: 600 13px/1.4 var(--font-sans); color: var(--color-ink); transition: color 200ms, border-color 200ms; white-space: nowrap; }
 .accountLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.contactAction { width: 190px; flex: 0 0 190px; }
-.contactAction, .mobileContactAction { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 18px; background: var(--palette-cta); color: var(--palette-cta-ink); font: 700 13px/1.2 var(--font-sans); white-space: nowrap; box-shadow: var(--cta-volume); transition: background-color 180ms, box-shadow 180ms, transform 180ms; }
-.contactAction:hover, .mobileContactAction:hover { background: var(--palette-cta-hover); box-shadow: var(--cta-volume); transform: translateY(-2px); }
+/* WhatsApp is the page's main action: the pink metallic pill (ui/metallic-cta). */
+.header .contactAction { flex: 0 0 auto; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .mobileContactAction { margin-top: 16px; justify-content: space-between; }
 .accountLink:hover { color: var(--color-ink); border-color: var(--glass-line-hover); }
 .accountSkeleton { width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--color-ink) 9%, transparent); }
@@ -111,7 +110,10 @@
 .mobileNav { display: flex; flex-direction: column; padding-top: 8px; }
 .mobileNav > a:not(.mobileContactAction) { display: flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: 8px; font: 550 16px/1.25 var(--font-sans); }
 .mobileNav > a:not(.mobileContactAction):hover { background: color-mix(in srgb, var(--color-ink) 7%, transparent); }
-.mobileNav > .mobileContactAction { min-height: 44px; margin-top: 12px; padding-inline: 14px; font: 700 14px/1.2 var(--font-sans); }
+/* Beats the panel's global link colour (:root [data-navigation-glass="panel"] a). */
+.mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction { color: #0a0c12; }
+.mobileNav > .mobileContactAction { min-height: 48px; margin-top: 12px; padding-inline: 20px; }
+.mobileNav > .mobileContactAction > span:last-child { width: 100%; justify-content: space-between; }
 .expandedAccount { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; margin-top: 12px; border-top: 1px solid var(--border); font-size: 14px; }
 .expandedAccount .accountLink { justify-content: flex-start; gap: 10px; width: 100%; height: auto; padding-inline: 8px; border: 0; background: transparent; }
 .expandedAccount .guestActions { position: relative; display: grid; gap: 6px; margin-top: 10px; }
@@ -123,7 +125,7 @@
   .bar { grid-template-columns: 1fr auto; padding-inline: 16px 8px; gap: 12px; }
   .desktopNav { display: none; }
   .menuButton { display: grid; }
-  .contactAction { display: none; }
+  .header .contactAction { display: none; }
   .accountSlot .accountLink { justify-content: center; }
   .actions { gap: 4px; }
 }
@@ -157,30 +159,10 @@
 @media (prefers-reduced-motion: reduce) { .navLink::after { transition: none; } }
 
 /* Compact WhatsApp shortcut: the full contact action is hidden below desktop. */
-.quickContact { display: none; position: relative; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: var(--palette-cta); color: var(--palette-cta-ink); transition: transform 160ms cubic-bezier(.22, 1, .36, 1); -webkit-tap-highlight-color: transparent; }
-.quickContact:active { transform: scale(.94); }
-.quickContact:focus-visible { outline: 2px solid var(--ring, #fff); outline-offset: 3px; }
-@media (max-width: 1279px) { .quickContact { display: grid; } }
-@media (forced-colors: active) { .quickContact { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; } }
+.header .quickContact { display: none; }
+@media (max-width: 1279px) { .header .quickContact { display: inline-flex; } }
 
 /* ---------- Hierarchy: one primary action, a quiet sign-in ---------- */
-/* WhatsApp is the page's main action: filled, the only solid control. */
-.header .contactAction.contactAction, .mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction, .header .quickContact.quickContact {
-  border: 0; background: #fff; color: #0a0c12; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 55%);
-  /* One motion only: the landing CTA scale is switched off here, so the lift
-     and the colour animate together without a 1px snap or blurred text. */
-  scale: none !important;
-  transform: translateY(0);
-  transition: background-color 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms cubic-bezier(.22, 1, .36, 1) !important;
-}
-.header .contactAction.contactAction { border-radius: 14px; }
-.header .contactAction.contactAction:hover, .mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction:hover, .header .quickContact.quickContact:hover { background: #ffe1f0; transform: translateY(-1px); box-shadow: 0 12px 24px -12px rgb(0 0 0 / 60%); }
-.header .contactAction.contactAction:active, .mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction:active, .header .quickContact.quickContact:active { transform: translateY(0) scale(.97); box-shadow: 0 6px 14px -10px rgb(0 0 0 / 55%); transition-duration: 120ms !important; }
-@media (prefers-reduced-motion: reduce) {
-  .header .contactAction.contactAction, .mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction, .header .quickContact.quickContact { transform: none !important; transition: background-color 150ms !important; }
-}
-.mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction { border-radius: 14px; }
-.mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction svg { color: currentColor; }
 /* Sign-in is a text link in the bar; the menu keeps its own treatment. */
 .header .bar .accountSlot .accountLink[data-navigation-glass] {
   border-color: transparent; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -189,6 +171,3 @@
 .header .bar .accountSlot .accountLink[data-navigation-glass]:hover { background: transparent; border-color: transparent; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
 /* One rhythm for the right-hand controls. */
 .actions { gap: 10px; }
-@media (forced-colors: active) {
-  .header .contactAction.contactAction, .mobileDialog .mobileContactAction.mobileContactAction, .header .quickContact.quickContact { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
-}

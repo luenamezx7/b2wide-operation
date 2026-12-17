@@ -10,7 +10,7 @@ import styles from './metallic-button.module.css';
 import { usePresentationActive } from '@/lib/use-presentation-active';
 import { VISOR_PALETTE } from '@/lib/brand-palette';
 
-interface MetallicShaderUniforms {
+export interface MetallicShaderUniforms {
   colorBack: string; colorTint: string; repetition: number; softness: number; angle: number;
   scale: number; distortion: number; shiftRed: number; shiftBlue: number;
 }
@@ -32,7 +32,7 @@ function createShader(gl: WebGL2RenderingContext, type: number, source: string) 
 }
 
 /** Supplied shader mount, adapted to pause offscreen/hidden and release all GPU resources. */
-class MetallicShaderMount {
+export class MetallicShaderMount {
   private gl: WebGL2RenderingContext | null = null;
   private program: WebGLProgram | null = null;
   private buffer: WebGLBuffer | null = null;

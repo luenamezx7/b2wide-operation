@@ -1,0 +1,15 @@
+/* Phones only: a full-width pill on the bottom edge, above the home indicator. */
+.dock { display: none; }
+
+@media (max-width: 767px) {
+  .dock {
+    position: fixed; z-index: 60;
+    left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, calc(env(safe-area-inset-bottom) + 6px));
+    display: block; pointer-events: none;
+    opacity: 0; transform: translateY(calc(100% + 24px));
+    transition: opacity 240ms ease, transform 360ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .dock[data-shown='true'] { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .cta { width: 100%; min-height: 54px; font-size: 15px; }
+}

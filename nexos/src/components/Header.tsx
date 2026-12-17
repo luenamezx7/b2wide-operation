@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { NavigationGlass } from './NavigationGlass';
-import { Button } from './ui/cnippet-button';
+import { MetallicCta } from './ui/metallic-cta';
+import { FloatingCta } from './FloatingCta';
 import { HeaderAccount } from './HeaderAccount';
 import { BrandLogo } from './BrandLogo';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -117,6 +118,8 @@ export function Header() {
     return () => desktop.removeEventListener('change', resize);
   }, [closeMenu]);
 
+  const contactHref = commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'));
+
   return <>
     <header ref={headerRef} role="banner" className={styles.header} data-managed-section-links data-scrolled={scrolled} data-header-state="assembled" data-nav-surface="dark">
       <div className={styles.surface} aria-hidden="true" /><div className={styles.ring} aria-hidden="true" />
@@ -128,8 +131,8 @@ export function Header() {
         <div className={styles.actions}>
           <HeaderAccount open={dropdown === 'account'} onOpenChange={open => setDropdown(open ? 'account' : null)} />
           <LanguageSwitch open={dropdown === 'language'} onOpenChange={open => setDropdown(open ? 'language' : null)} />
-           <Button className={styles.contactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" />}><NavigationGlass />{t('Conversar no WhatsApp')}</Button>
-           <a className={styles.quickContact} href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><NavigationGlass /><MessageCircle size={20} aria-hidden="true" /></a>
+           <MetallicCta className={styles.contactAction} href={contactHref} target="_blank" rel="noopener noreferrer">{t('Conversar no WhatsApp')}</MetallicCta>
+           <MetallicCta shape="icon" className={styles.quickContact} href={contactHref} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><MessageCircle size={20} aria-hidden="true" /></MetallicCta>
            <button ref={triggerRef} type="button" className={styles.menuButton} data-navigation-glass="control" aria-label={t('Abrir menu')} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setDropdown(null); setMobileOpen(true); }}><span className={styles.menuGlyph} aria-hidden="true"><span /><span /></span></button>
         </div>
       </div>
@@ -147,12 +150,13 @@ export function Header() {
          <div className={styles.mobileContent} data-mobile-menu-scroll>
           <nav aria-label={t('Navegação móvel')} className={styles.mobileNav}>
             {NAV_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
-            <Button className={styles.mobileContactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" />} onClick={closeMenu}><NavigationGlass />{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></Button>
+            <MetallicCta className={styles.mobileContactAction} href={contactHref} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></MetallicCta>
          </nav>
          <HeaderAccount expanded onNavigate={closeMenu} />
          </div>
       </div>
     </dialog>
+    <FloatingCta href={contactHref} label={t('Conversar no WhatsApp')} />
   </>;
 }
 
