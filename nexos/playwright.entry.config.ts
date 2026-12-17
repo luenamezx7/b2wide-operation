@@ -11,6 +11,8 @@ export default defineConfig({
     timeout: 60000,
     env: {
       SITE_URL: 'http://localhost:3110', NEXT_PUBLIC_SITE_URL: 'http://localhost:3110',
+      // The local server is not behind Cloudflare; without this the proxy answers 403 before the entry check.
+      SITE_CLOUDFLARE_REQUIRED: 'false',
       SITE_ENTRY_ENFORCED: 'true', SITE_ENTRY_SECRET: entryFixtureSecret,
       TURNSTILE_SECRET_KEY: 'local-entry-browser-fixture-secret', NEXT_PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
       TURNSTILE_ENFORCED: 'false',

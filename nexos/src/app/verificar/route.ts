@@ -7,7 +7,38 @@ export const dynamic = 'force-dynamic';
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const scriptValue = (value: string) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-/** Standalone document: no application layout, hydration, home content or media. */
+/**
+ * Mesmo visual da folha de acesso (src/components/auth/AuthShell.module.css), em CSS
+ * avulso: este documento não carrega o app. Sem fonte web: a verificação não baixa
+ * nada além do fundo e do logo.
+ */
+const ENTRY_CSS = `
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:#050507;color:#f4f4f6;color-scheme:dark;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#141414}
+.backdrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(3 6 12/70%) 0%,rgb(3 6 12/40%) 42%,rgb(0 0 0/30%) 62%,rgb(0 0 0/62%) 82%,#000 100%)}
+.backdrop::after{content:"";position:absolute;inset:0;background-image:url(/media/hero-grain.png);opacity:.05;mix-blend-mode:overlay}
+main{position:fixed;top:max(56px,14vh);bottom:0;left:50%;translate:-50% 0;display:flex;flex-direction:column;width:min(100%,440px);padding:32px 32px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border:1px solid rgb(255 255 255/14%);border-bottom:0;border-radius:28px 28px 0 0;background:rgb(14 14 18/48%);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 -24px 64px rgb(0 0 0/40%)}
+.logo{display:block;align-self:flex-start;width:auto;height:28px;margin:0 0 28px}
+h1{margin:0 0 8px;font-size:clamp(24px,2.4vw,28px);font-weight:650;line-height:1.15;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+p{margin:0;color:#c4c4cc;text-wrap:pretty}
+#challenge{min-height:70px;margin:24px 0 16px}
+#status{min-height:46px;font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;padding:0 22px;border:0;border-radius:999px;background:#ff3f9f;color:#fff;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;transition:filter 160ms ease}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:2px solid #ffaad8;outline-offset:3px}
+[hidden]{display:none!important}
+small{display:block;margin-top:auto;padding-top:24px;font-size:12px;line-height:1.5;color:#a9a9b3;text-align:center}
+@media (max-width:767px){main{top:22vh;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border-inline:0;border-radius:24px 24px 0 0}}
+@media (max-height:520px){main{top:16px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){main{background:rgb(14 14 18/92%)}}
+@media (prefers-reduced-transparency:reduce){main{background:rgb(14 14 18/92%);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (forced-colors:active){.backdrop{display:none}main{border:1px solid CanvasText;border-bottom:0;background:Canvas}button{border:1px solid ButtonText}}
+`;
+
+/** Standalone document: no application layout, hydration or home content; only the backdrop and logo. */
 export function GET(req: NextRequest) {
   const next = entryReturnPath(req.nextUrl.searchParams.get('next'));
   const names = entryCookies(req.url);
@@ -55,8 +86,7 @@ export function GET(req: NextRequest) {
     };
     const timeout = setTimeout(() => { if (!window.turnstile) failure('A verificação não carregou. Confira sua conexão e tente novamente.'); }, 15000);
     </script><script nonce="${escape(nonce)}" src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=b2wideEntryReady&amp;render=explicit" async defer></script>` : '';
-  const response = new NextResponse(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>Verificação de segurança | B2WIDE</title><link rel="icon" href="/favicon.png"><style>@font-face{font-family:Satoshi;src:url(/fonts/satoshi-bold.woff2) format("woff2");font-weight:700;font-display:swap}    *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#09090b;color:#f8f8fa;font-family:Satoshi,Arial,Helvetica,sans-serif;padding:24px 10px}main{width:min(100%,420px)}.brand{font-size:30px;font-weight:700;letter-spacing:-1.2px;margin:0 0 56px}.brand span{color:#ff3f9f}h1{font-size:30px;letter-spacing:-1px;line-height:1.15;margin:0 0 16px}p{font-size:15px;line-height:1.6;color:#babac2}#challenge{min-height:70px;margin:28px 0}#status{min-height:48px;font-size:14px}button{min-height:44px;padding:10px 20px;border:1px solid #ff3f9f;border-radius:8px;background:#ff3f9f;color:#09090b;font:700 14px Satoshi,Arial,sans-serif;cursor:pointer}button:hover{background:#ff67b4}button:focus-visible{outline:2px solid white;outline-offset:4px}[hidden]{display:none}small{display:block;margin-top:40px;color:#878792;font-size:12px;line-height:1.6}
-    </style></head><body><main><p class="brand" translate="no">B2<span>WIDE</span></p><h1>Verificação de segurança</h1><p>Confirme que você é uma pessoa para acessar o site.</p><div id="challenge" aria-label="Verificação Cloudflare Turnstile"></div><p id="status" role="status" aria-live="polite">${available ? 'Conclua a verificação abaixo para continuar.' : 'A verificação está temporariamente indisponível. Tente novamente em instantes.'}</p><button id="retry" type="button" hidden>Tentar novamente</button><noscript><p>Ative o JavaScript para concluir a verificação de segurança.</p></noscript><small>O site será carregado após a confirmação da Cloudflare.</small></main>${script}</body></html>`, {
+  const response = new NextResponse(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>Verificação de segurança | B2WIDE</title><link rel="icon" href="/favicon.png"><style>${ENTRY_CSS}</style></head><body><div class="backdrop" data-auth-backdrop aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/media/auth-landscape-mobile.webp" type="image/webp"><source srcset="/media/auth-landscape-1600.webp 1600w, /media/auth-landscape-2560.webp 2560w" sizes="100vw" type="image/webp"><img src="/media/auth-landscape-1600.webp" alt="" width="1600" height="893" fetchpriority="high" decoding="async"></picture><div class="shade"></div></div><main><img class="logo" src="/b2wide-header-escura.svg" alt="B2WIDE" width="132" height="28"><h1>Verificação de segurança</h1><p>Confirme que você é uma pessoa para acessar o site.</p><div id="challenge" aria-label="Verificação Cloudflare Turnstile"></div><p id="status" role="status" aria-live="polite">${available ? 'Conclua a verificação abaixo para continuar.' : 'A verificação está temporariamente indisponível. Tente novamente em instantes.'}</p><button id="retry" type="button" hidden>Tentar novamente</button><noscript><p>Ative o JavaScript para concluir a verificação de segurança.</p></noscript><small>O site será carregado após a confirmação da Cloudflare.</small></main>${script}</body></html>`, {
     status: available ? 200 : 503,
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
   });
