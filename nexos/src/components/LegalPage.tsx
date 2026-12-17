@@ -38,7 +38,7 @@ export function LegalPage({ slug }: { slug: string }) {
           })}
         </nav>
 
-        <div className="page-panel legal-document">
+        <div className="page-panel legal-document" data-auth-block>
           {doc.sections.map((s) => (
             <section key={s.heading} aria-label={s.heading}>
               <h2>{s.heading}</h2>

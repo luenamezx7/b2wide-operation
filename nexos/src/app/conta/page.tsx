@@ -11,7 +11,7 @@ export const metadata = { title: 'Minha conta | B2WIDE', robots: { index: false,
 export default async function ContaPage() {
   const access = await getUserAccess();
   if (!access.ok) {
-    if (access.status === 503) return <AuthShell mode="scroll" header={<PageHeader accountOnly />}><PageStatus label="Minha conta" title="Serviço temporariamente indisponível" description="Não foi possível verificar sua sessão. Tente novamente em alguns instantes." alert /></AuthShell>;
+    if (access.status === 503) return <AuthShell mode="scroll" header={<PageHeader accountOnly />}><PageStatus label="Minha conta" title="Serviço temporariamente indisponível" description="Não foi possível verificar sua sessão. Tente novamente em alguns instantes." alert header={false} /></AuthShell>;
     redirect('/portal/acesso?callbackUrl=/conta');
   }
   return <AccountClient />;

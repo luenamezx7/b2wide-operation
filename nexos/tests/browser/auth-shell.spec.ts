@@ -58,6 +58,48 @@ test('legal page scrolls with a fixed backdrop and the sheet reaching the page e
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
+// Relative luminance contrast (WCAG) of a computed `rgb()/rgba()` text color over the sheet's tone.
+function contrast(color: string, ground = [14, 14, 18]) {
+  const [r, g, b, a = 1] = color.match(/[\d.]+/g)!.map(Number);
+  const mixed = [r, g, b].map((c, i) => c * a + ground[i] * (1 - a));
+  const lum = (rgb: number[]) => {
+    const [R, G, B] = rgb.map(v => { const s = v / 255; return s <= .03928 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4; });
+    return .2126 * R + .7152 * G + .0722 * B;
+  };
+  const [hi, lo] = [lum(mixed), lum(ground)].sort((x, y) => y - x);
+  return (hi + .05) / (lo + .05);
+}
+
+const legal = ['/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso'];
+for (const path of legal) for (const size of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+  test(`${path} @${size.width}: one glass sheet with flat blocks, footer inside, legible text`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto(path);
+    const sheet = page.locator('[data-auth-sheet]');
+    await expect(sheet).toHaveCount(1);
+    await expect(page.locator('[data-auth-backdrop]')).toHaveCSS('position', 'fixed');
+    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(sheet.locator('.page-footer')).toHaveCount(1);
+    // No glass on glass: the intro has no card of its own and the document is a flat block.
+    const intro = sheet.locator('.page-intro');
+    await expect(intro).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(intro).toHaveCSS('border-top-width', '0px');
+    const doc = sheet.locator('.legal-document');
+    await expect(doc).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.04)');
+    await expect(doc).toHaveCSS('border-top-left-radius', '20px');
+    await expect(doc).toHaveCSS('backdrop-filter', 'none');
+    await expect(doc).toHaveCSS('box-shadow', 'none');
+    // Tabs follow the sheet's pills; the active one is marked in pink.
+    const active = sheet.locator('.page-tab[aria-current="page"]');
+    await expect(active).toHaveCSS('border-top-left-radius', '999px');
+    await expect(active).toHaveCSS('border-top-color', 'rgb(255, 170, 216)');
+    for (const el of [doc.locator('p').first(), intro.locator('p').last(), page.locator('.page-footer a').first()]) {
+      expect(contrast(await el.evaluate(node => getComputedStyle(node).color))).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  });
+}
+
 test('forced colors keep the sheet and fields bordered on phones', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ forcedColors: 'active' });

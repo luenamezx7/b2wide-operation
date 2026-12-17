@@ -9,10 +9,8 @@ import { evaluatePassword } from '@/lib/auth/password-strength';
 import { AuthTransition, type AuthPhase } from './AuthTransition';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/input';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AuthError, AuthField, AuthSecondary, AuthSubmit, PasswordField } from './AuthFields';
+import formStyles from './AuthForm.module.css';
 import styles from './SecuritySettings.module.css';
 
 interface Props { enabled: boolean; hasPassword: boolean; isAdmin: boolean; callbackUrl: string | null }
@@ -59,15 +57,13 @@ export function SecuritySettings({ enabled: initialEnabled, hasPassword: initial
     return () => { active = false; };
   }, []);
 
-  const passwordField = (id: string) => hasPassword && <Field data-disabled={busy}>
-    <FieldLabel htmlFor={id}>Senha atual</FieldLabel><Input id={id} type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} disabled={busy} required maxLength={256} />
-  </Field>;
+  const passwordField = (id: string) => hasPassword && <PasswordField id={id} label="Senha atual" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} disabled={busy} required maxLength={256} />;
 
   return <div className={styles.grid}>
-    {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
-    {message && <Alert role="status"><AlertDescription>{message}</AlertDescription></Alert>}
-    {isAdmin && !enabled && <Alert><AlertDescription>Operadores precisam ativar o autenticador para acessar o painel administrativo.</AlertDescription></Alert>}
-    <Card data-portal-glass data-auth-card tabIndex={-1} className={styles.passwordCard}>
+    {error && <div className={styles.notice}><AuthError id="security-feedback">{error}</AuthError></div>}
+    {message && <p role="status" className={`${formStyles.message} ${styles.notice}`}>{message}</p>}
+    {isAdmin && !enabled && <p className={`${formStyles.message} ${styles.notice}`}>Operadores precisam ativar o autenticador para acessar o painel administrativo.</p>}
+    <Card data-auth-block data-auth-card tabIndex={-1} className={styles.passwordCard}>
       <AuthTransition phase={passwordPhase} onComplete={() => passwordConfirmed.current?.()} pendingLabel="Salvando nova senha. Aguarde." successLabel="Senha atualizada.">
       <CardHeader><CardTitle>Senha</CardTitle><CardDescription>{hasPassword ? 'Confirme a senha atual para escolher uma nova. As outras sessões serão encerradas.' : 'Sua conta usa acesso sem senha. Você também pode cadastrar uma senha.'}</CardDescription></CardHeader>
       <CardContent><form onSubmit={e => {
@@ -92,15 +88,18 @@ export function SecuritySettings({ enabled: initialEnabled, hasPassword: initial
           setCurrentPassword(''); setNewPassword(''); setMessage('Senha atualizada. Guarde-a em um gerenciador de senhas.');
           element.reset();
         });
-      }}><FieldGroup>
+      }} className={styles.form}>
         {passwordField('password-current')}
-        <Field data-disabled={busy}><FieldLabel htmlFor="password-new">Nova senha</FieldLabel><Input id="password-new" type="password" autoComplete="new-password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required minLength={12} maxLength={256} disabled={busy} /><PasswordStrengthMeter password={newPassword} /></Field>
-        <Field data-disabled={busy}><FieldLabel htmlFor="password-confirm">Confirmar nova senha</FieldLabel><Input id="password-confirm" name="confirm" type="password" autoComplete="new-password" required minLength={12} maxLength={256} disabled={busy} /></Field>
-        <Button type="submit" disabled={busy}>{hasPassword ? 'Trocar senha' : 'Definir senha'}</Button>
-      </FieldGroup></form></CardContent>
+        <div className={styles.meterField}>
+          <PasswordField id="password-new" label="Nova senha" autoComplete="new-password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required minLength={12} maxLength={256} disabled={busy} />
+          <PasswordStrengthMeter password={newPassword} />
+        </div>
+        <PasswordField id="password-confirm" name="confirm" label="Confirmar nova senha" autoComplete="new-password" required minLength={12} maxLength={256} disabled={busy} />
+        <AuthSubmit arrow={false} disabled={busy}>{hasPassword ? 'Trocar senha' : 'Definir senha'}</AuthSubmit>
+      </form></CardContent>
       </AuthTransition>
     </Card>
-    <Card data-portal-glass className={styles.authenticatorCard}>
+    <Card data-auth-block className={styles.authenticatorCard}>
       <CardHeader><CardTitle>Aplicativo autenticador (2FA)</CardTitle><CardDescription>{enabled ? 'Ativo. Novos acessos exigem o segundo fator, inclusive por Google, GitHub, Magic Link e Passkey.' : 'Use Google Authenticator, 1Password ou outro aplicativo TOTP.'}</CardDescription></CardHeader>
       <CardContent className="flex flex-col gap-5">
         {!enabled && !qr && <form onSubmit={e => { e.preventDefault(); void guard(async () => {
@@ -112,7 +111,7 @@ export function SecuritySettings({ enabled: initialEnabled, hasPassword: initial
           setQr(await QRCode.toDataURL(data.totpURI, { width: 240, margin: 2 }));
           setManualKey(new URL(data.totpURI).searchParams.get('secret') ?? '');
           setBackupCodes(data.backupCodes ?? []); setCurrentPassword('');
-        }); }}><FieldGroup>{passwordField('mfa-current')}<Button type="submit" disabled={busy}>Ativar autenticador</Button></FieldGroup></form>}
+        }); }} className={styles.form}>{passwordField('mfa-current')}<AuthSubmit arrow={false} disabled={busy}>Ativar autenticador</AuthSubmit></form>}
         {qr && <>
           <p>Escaneie o QR Code no aplicativo. Confirme um código para ativar a proteção.</p>
           <Image src={qr} alt="QR Code para cadastrar o aplicativo autenticador" width={240} height={240} unoptimized />
@@ -121,27 +120,27 @@ export function SecuritySettings({ enabled: initialEnabled, hasPassword: initial
             const result = await authClient.twoFactor.verifyTotp({ code, trustDevice: false });
             if (result.error) throw result.error;
             setEnabled(true); setQr(''); setManualKey(''); setMessage('Autenticador ativado. Guarde os códigos de recuperação abaixo.');
-          }); }}><FieldGroup><Field><FieldLabel htmlFor="mfa-code">Código do aplicativo</FieldLabel><Input id="mfa-code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required disabled={busy} /></Field><Button type="submit" disabled={busy}>Confirmar autenticador</Button></FieldGroup></form>
+          }); }} className={styles.form}><AuthField id="mfa-code" name="code" label="Código do aplicativo" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required disabled={busy} /><AuthSubmit arrow={false} disabled={busy}>Confirmar autenticador</AuthSubmit></form>
         </>}
         {enabled && !isAdmin && <form onSubmit={e => { e.preventDefault(); void guard(async () => {
           const result = await authClient.twoFactor.disable(hasPassword ? { password: currentPassword } : {});
           if (result.error) throw result.error;
           setEnabled(false); setBackupCodes([]); setCurrentPassword(''); setMessage('Autenticador desativado.');
-        }); }}><FieldGroup>{passwordField('mfa-disable-password')}<Button variant="secondary" type="submit" disabled={busy}>Desativar autenticador</Button></FieldGroup></form>}
+        }); }} className={styles.form}>{passwordField('mfa-disable-password')}<AuthSecondary type="submit" disabled={busy}>Desativar autenticador</AuthSecondary></form>}
         {enabled && <form onSubmit={e => { e.preventDefault(); void guard(async () => {
           const result = await authClient.twoFactor.generateBackupCodes(hasPassword ? { password: currentPassword } : {});
           if (result.error) throw result.error;
           setBackupCodes(result.data?.backupCodes ?? []); setCurrentPassword(''); setMessage('Novos códigos gerados. Os anteriores deixaram de funcionar.');
-        }); }}><FieldGroup>{passwordField('backup-password')}<Button variant="secondary" type="submit" disabled={busy}>Gerar novos códigos de recuperação</Button></FieldGroup></form>}
+        }); }} className={styles.form}>{passwordField('backup-password')}<AuthSecondary type="submit" disabled={busy}>Gerar novos códigos de recuperação</AuthSecondary></form>}
         {enabled && backupCodes.length > 0 && <section aria-label="Códigos de recuperação" className="flex flex-col gap-3">
           <p>Salve estes códigos em local seguro. Cada código pode ser usado uma única vez.</p>
           <ul className="grid grid-cols-2 gap-2 font-mono text-sm">{backupCodes.map(code => <li key={code}>{code}</li>)}</ul>
-          <Button variant="secondary" disabled={busy} onClick={() => void guard(async () => { await navigator.clipboard.writeText(backupCodes.join('\n')); setMessage('Códigos copiados. Guarde-os em local seguro.'); })}>Copiar códigos</Button>
+          <AuthSecondary disabled={busy} onClick={() => void guard(async () => { await navigator.clipboard.writeText(backupCodes.join('\n')); setMessage('Códigos copiados. Guarde-os em local seguro.'); })}>Copiar códigos</AuthSecondary>
         </section>}
-        {enabled && callbackUrl && <Link href={callbackUrl} className="text-sm underline underline-offset-4">Continuar para o destino solicitado</Link>}
+        {enabled && callbackUrl && <Link href={callbackUrl} className={styles.link}>Continuar para o destino solicitado</Link>}
       </CardContent>
     </Card>
-    <Card data-portal-glass className={styles.keysCard}>
+    <Card data-auth-block className={styles.keysCard}>
       <CardHeader><CardTitle>Chaves de acesso</CardTitle><CardDescription>Entre com Touch ID, Face ID, Windows Hello ou uma chave de segurança. A B2WIDE não recebe seus dados biométricos.</CardDescription></CardHeader>
       <CardContent className="flex flex-col gap-5">
         <form className={styles.keysForm} onSubmit={e => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get('name') ?? '').trim(); void guard(async () => {
@@ -149,15 +148,15 @@ export function SecuritySettings({ enabled: initialEnabled, hasPassword: initial
           const result = await authClient.passkey.addPasskey({ name });
           if (result.error) throw result.error;
           await loadKeys(); setMessage('Chave de acesso cadastrada.');
-        }); }}><FieldGroup><Field><FieldLabel htmlFor="passkey-name">Nome da chave de acesso</FieldLabel><Input id="passkey-name" name="name" placeholder="Meu computador" maxLength={80} required disabled={busy} /></Field><Button type="submit" disabled={busy}>Cadastrar chave de acesso</Button></FieldGroup></form>
-        {keysLoading ? <p role="status">Carregando suas chaves…</p> : passkeys.length === 0 ? <p>Nenhuma chave de acesso cadastrada.</p> : <ul className="flex flex-col gap-4">{passkeys.map(key => <li key={key.id} className="flex flex-wrap items-center justify-between gap-3">
+        }); }}><AuthField id="passkey-name" name="name" label="Nome da chave de acesso" placeholder="Meu computador" maxLength={80} required disabled={busy} /><AuthSubmit arrow={false} disabled={busy}>Cadastrar chave de acesso</AuthSubmit></form>
+        {keysLoading ? <p role="status">Carregando suas chaves…</p> : passkeys.length === 0 ? <p>Nenhuma chave de acesso cadastrada.</p> : <ul className={styles.keyList}>{passkeys.map(key => <li key={key.id}>
           <span>{key.name || 'Chave de acesso'}</span>
-          {pendingDelete === key.id ? <div className="flex gap-2"><Button size="sm" variant="secondary" disabled={busy} onClick={() => void guard(async () => {
+          {pendingDelete === key.id ? <div className={styles.keyActions}><AuthSecondary className={styles.inlineButton} disabled={busy} onClick={() => void guard(async () => {
             const result = await authClient.passkey.deletePasskey({ id: key.id });
             if (result.error) throw result.error;
             setPendingDelete(null); await loadKeys(); setMessage('Chave de acesso removida.');
-          })}>Confirmar remoção</Button><Button size="sm" variant="ghost" onClick={() => setPendingDelete(null)}>Cancelar</Button></div>
-            : <Button size="sm" variant="secondary" disabled={busy} onClick={() => setPendingDelete(key.id)}>Remover</Button>}
+          })}>Confirmar remoção</AuthSecondary><AuthSecondary className={styles.inlineButton} onClick={() => setPendingDelete(null)}>Cancelar</AuthSecondary></div>
+            : <AuthSecondary className={styles.inlineButton} disabled={busy} onClick={() => setPendingDelete(key.id)}>Remover</AuthSecondary>}
         </li>)}</ul>}
       </CardContent>
     </Card>

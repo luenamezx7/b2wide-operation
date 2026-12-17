@@ -25,11 +25,8 @@ import {
   Check,
   AlertTriangle,
 } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AuthError, AuthField, AuthSecondary, AuthSubmit } from '@/components/auth/AuthFields';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SkeletonReveal } from '@/components/ui/skeleton-reveal';
 import { LogoutButton } from '@/components/LogoutButton';
@@ -62,7 +59,7 @@ function AccountShell({ children, email, loading = false }: { children?: ReactNo
   return <AuthShell mode="scroll" header={<PageHeader accountOnly>{email && <><span className="page-session-email">{email}</span><LogoutButton /></>}</PageHeader>}><div className={`interior-page ${styles.shell}`}>
     <main className={`page-container account-content ${styles.content}`} id="main-content">
       <div className={`page-intro ${styles.intro}`}><h1 className="page-title">Minha conta</h1><p>Seu espaço para cuidar dos seus dados e do acesso à B2WIDE.</p></div>
-      <SkeletonReveal loading={loading} skeleton={<Card data-portal-glass className={styles.card} role="status" aria-label="Carregando sua conta"><CardHeader><Skeleton className="h-6 w-40" /><Skeleton className="h-4 w-64 max-w-full" /></CardHeader><CardContent className="flex flex-col gap-4"><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><span className="sr-only">Carregando sua conta…</span></CardContent></Card>}>
+      <SkeletonReveal loading={loading} skeleton={<Card data-auth-block className={styles.card} role="status" aria-label="Carregando sua conta"><CardHeader><Skeleton className="h-6 w-40" /><Skeleton className="h-4 w-64 max-w-full" /></CardHeader><CardContent className="flex flex-col gap-4"><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><span className="sr-only">Carregando sua conta…</span></CardContent></Card>}>
         {children}
       </SkeletonReveal>
     </main>
@@ -116,8 +113,8 @@ export default function ContaPage() {
   if (!profile) {
     return (
       <AccountShell>
-        <Alert variant="destructive" className={styles.card}><AlertTriangle aria-hidden="true" /><AlertTitle>Erro ao carregar</AlertTitle><AlertDescription>{loadError ? 'Não foi possível carregar seus dados. Tente novamente.' : 'Seus dados não estão disponíveis no momento.'}</AlertDescription></Alert>
-        <Button onClick={() => { setLoading(true); setRequestKey(key => key + 1); }} variant="secondary" size="sm">Tentar novamente</Button>
+        <div data-auth-block className={styles.loadError} role="alert"><AlertTriangle aria-hidden="true" /><div><strong>Erro ao carregar</strong><p>{loadError ? 'Não foi possível carregar seus dados. Tente novamente.' : 'Seus dados não estão disponíveis no momento.'}</p></div></div>
+        <AuthSecondary className={styles.inlineButton} onClick={() => { setLoading(true); setRequestKey(key => key + 1); }}>Tentar novamente</AuthSecondary>
       </AccountShell>
     );
   }
@@ -126,19 +123,17 @@ export default function ContaPage() {
     <AccountShell email={profile.email}>
       <div className={styles.grid}>
         <section aria-labelledby="profile-title" className={styles.profile}>
-          <Card data-portal-glass className={styles.card}>
+          <Card data-auth-block className={styles.card}>
             <CardHeader className={styles.cardHead}>
               <div><CardTitle id="profile-title">Seu perfil</CardTitle><CardDescription>Informações para identificar e contatar você.</CardDescription></div>
-              <Button variant="secondary" size="sm" onClick={() => { setEditingProfile(!editingProfile); setSaveError(''); }}><Pencil data-icon="inline-start" aria-hidden="true" />{editingProfile ? 'Cancelar' : 'Editar'}</Button>
+              {!editingProfile && <AuthSecondary className={styles.inlineButton} onClick={() => { setEditingProfile(true); setSaveError(''); }}><Pencil size={15} aria-hidden="true" />Editar</AuthSecondary>}
             </CardHeader>
             <CardContent>
-              {editingProfile ? <form action={handleProfileSubmit}>
-                <FieldGroup className={styles.formFields}>
-                  <Field><FieldLabel htmlFor="fullName">Nome completo</FieldLabel><Input id="fullName" name="fullName" defaultValue={profile.fullName} className="field-input" required /></Field>
-                  <Field><FieldLabel htmlFor="phone">Telefone</FieldLabel><Input id="phone" name="phone" defaultValue={profile.phone} placeholder="(11) 98765-4321" className="field-input" /></Field>
-                </FieldGroup>
-                {saveError && <Alert variant="destructive" className={styles.saveError}><AlertDescription>{saveError}</AlertDescription></Alert>}
-                <div className={styles.formActions}><Button type="submit" variant="primary" size="sm" disabled={isPending}>{isPending ? 'Salvando…' : 'Salvar alterações'}</Button><Button type="button" variant="secondary" size="sm" onClick={() => setEditingProfile(false)}>Cancelar</Button></div>
+              {editingProfile ? <form action={handleProfileSubmit} className={styles.form}>
+                <AuthField id="fullName" name="fullName" label="Nome completo" defaultValue={profile.fullName} autoComplete="name" required />
+                <AuthField id="phone" name="phone" label="Telefone" type="tel" defaultValue={profile.phone} placeholder="(11) 98765-4321" autoComplete="tel" />
+                {saveError && <AuthError id="profile-feedback">{saveError}</AuthError>}
+                <div className={styles.formActions}><AuthSubmit arrow={false} loading={isPending} disabled={isPending}>{isPending ? 'Salvando…' : 'Salvar alterações'}</AuthSubmit><AuthSecondary onClick={() => setEditingProfile(false)}>Cancelar</AuthSecondary></div>
               </form> : <dl className={styles.details}>
                 <div><dt><Mail aria-hidden="true" /> E-mail</dt><dd>{profile.email}</dd></div>
                 <div><dt><Phone aria-hidden="true" /> Telefone</dt><dd>{profile.phone || 'Não informado'}</dd></div>
@@ -148,7 +143,7 @@ export default function ContaPage() {
           </Card>
         </section>
         <section aria-labelledby="security-title" className={styles.security}>
-          <Card data-portal-glass className={styles.card}>
+          <Card data-auth-block className={styles.card}>
             <CardHeader><CardTitle id="security-title">Segurança</CardTitle><CardDescription>O essencial sobre o acesso à sua conta.</CardDescription></CardHeader>
             <CardContent className={styles.securityContent}>
               <div className={styles.statusRow}><ShieldCheck aria-hidden="true" /><div><strong>E-mail {profile.emailConfirmed ? 'confirmado' : 'não confirmado'}</strong><p>{profile.emailConfirmed ? 'Seu endereço foi verificado.' : 'Confirme seu endereço para proteger sua conta.'}</p></div>{profile.emailConfirmed && <Check aria-hidden="true" />}</div>
@@ -159,7 +154,7 @@ export default function ContaPage() {
           </Card>
         </section>
         <section aria-labelledby="privacy-title" className={styles.privacy}>
-          <Card data-portal-glass className={styles.card}>
+          <Card data-auth-block className={styles.card}>
             <CardHeader><CardTitle id="privacy-title">Privacidade e seus dados</CardTitle><CardDescription>Você mantém o controle das suas informações.</CardDescription></CardHeader>
             <CardContent className={styles.privacyContent}><p>Consulte seus dados, solicite uma correção, portabilidade ou exclusão conforme a LGPD. Suas informações são protegidas e acessíveis apenas à equipe autorizada.</p><Link href="/privacidade">Conhecer nossa política de privacidade <span aria-hidden="true">↗</span></Link></CardContent>
           </Card>

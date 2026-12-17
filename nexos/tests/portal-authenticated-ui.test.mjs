@@ -12,7 +12,7 @@ const site = new URL(process.env.PORTAL_UI_URL || 'http://localhost:3100');
 assert.ok(['localhost', '127.0.0.1'].includes(site.hostname), 'Este teste só pode abrir a aplicação local.');
 const output = 'test-results/portal-authenticated-ui';
 
-test('local customer portal renders glass with an authorized disposable session', { timeout: 120000 }, async () => {
+test('local customer portal renders one glass sheet with flat blocks for an authorized disposable session', { timeout: 120000 }, async () => {
   const pool = createPool();
   const email = `portal-ui-${randomUUID()}@example.test`;
   const password = `Test-${randomUUID()}-Aa1!`;
@@ -49,24 +49,30 @@ test('local customer portal renders glass with an authorized disposable session'
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(new URL('/conta', site).href);
       await expect(page.getByRole('heading', { name: 'Minha conta', exact: true })).toBeVisible();
-      await expect(page.locator('[data-silk-background]')).toHaveAttribute('data-silk-state', 'static');
+      await expect(page.locator('[data-auth-sheet]')).toHaveCount(1);
+      await expect(page.locator('canvas')).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Seu perfil', exact: true })).toBeVisible();
-      await expect(page.locator('[data-portal-glass]:visible')).toHaveCount(3);
+      await expect(page.locator('[data-auth-sheet] [data-auth-block]:visible')).toHaveCount(3);
+      await expect(page.locator('[data-auth-sheet] .page-footer')).toHaveCount(1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-      const material = await page.locator('[data-portal-glass]:visible').first().evaluate(element => ({ background: getComputedStyle(element).backgroundColor, filter: getComputedStyle(element).backdropFilter, color: getComputedStyle(element).color }));
-      assert.notEqual(material.background, 'rgb(255, 255, 255)');
-      assert.ok(material.filter.includes('blur'));
+      // No glass on glass: blocks inside the sheet are flat.
+      const material = await page.locator('[data-auth-block]:visible').first().evaluate(element => ({ background: getComputedStyle(element).backgroundColor, filter: getComputedStyle(element).backdropFilter, radius: getComputedStyle(element).borderTopLeftRadius }));
+      assert.deepEqual(material, { background: 'rgba(255, 255, 255, 0.04)', filter: 'none', radius: '20px' });
       await page.screenshot({ path: `${output}/account-${width}.png`, fullPage: true });
       await page.getByRole('button', { name: 'Editar', exact: true }).click();
+      await expect(page.getByLabel('Nome completo', { exact: true })).toHaveCSS('border-top-left-radius', '999px');
+      await expect(page.getByLabel('Nome completo', { exact: true })).toHaveCSS('height', '48px');
       await page.getByLabel('Nome completo', { exact: true }).fill('Nome em edição');
       await expect(page.getByLabel('Nome completo', { exact: true })).toBeFocused();
-      await page.getByRole('button', { name: 'Cancelar', exact: true }).last().click();
+      await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Editar', exact: true })).toBeVisible();
       await page.goto(new URL('/portal/seguranca', site).href);
       await expect(page.getByRole('heading', { name: 'Segurança da conta', exact: true })).toBeVisible();
       await expect(page.getByText('Nenhuma chave de acesso cadastrada.', { exact: true })).toBeVisible();
-      await expect(page.locator('[data-portal-glass]:visible')).toHaveCount(3);
-      await expect(page.locator('[data-silk-background]')).toHaveCount(1);
+      await expect(page.locator('[data-auth-sheet] [data-auth-block]:visible')).toHaveCount(3);
+      await expect(page.locator('[data-auth-sheet]')).toHaveCount(1);
+      await expect(page.getByLabel('Nova senha', { exact: true })).toHaveCSS('border-top-left-radius', '999px');
+      await expect(page.getByRole('button', { name: 'Trocar senha', exact: true })).toHaveCSS('background-color', 'rgb(255, 63, 159)');
       await page.getByLabel('Nova senha', { exact: true }).fill('Ainda-nao-salvar-123!');
       await expect(page.getByLabel('Nova senha', { exact: true })).toBeFocused();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -81,7 +87,7 @@ test('local customer portal renders glass with an authorized disposable session'
     await expect.poll(() => typeof release).toBe('function');
     release();
     await expect(page.getByText('Erro ao carregar', { exact: true })).toBeVisible();
-    await expect(page.locator('[data-silk-background]')).toHaveCount(1);
+    await expect(page.locator('[data-auth-sheet]')).toHaveCount(1);
     await page.unroute('**/api/account/profile');
     await page.route('**/api/account/profile', route => route.fulfill({ json: profile }));
     await page.getByRole('button', { name: 'Tentar novamente', exact: true }).click();

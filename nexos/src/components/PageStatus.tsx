@@ -3,13 +3,16 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PageFooter, PageHeader } from './PageChrome';
 import { ScrollReveal } from './ScrollReveal';
 
-/** Branded status layout, also used when a protected page cannot load its session. */
-export function PageStatus({ label, title, description, alert = false }: {
-  label: string; title: string; description: string; alert?: boolean;
+/**
+ * Branded status layout, also used when a protected page cannot load its session.
+ * `header={false}` when the page already draws it (e.g. inside `AuthShell`).
+ */
+export function PageStatus({ label, title, description, alert = false, header = true }: {
+  label: string; title: string; description: string; alert?: boolean; header?: boolean;
 }) {
   return (
     <div className="interior-page">
-      <PageHeader />
+      {header && <PageHeader />}
       <main className="page-narrow page-status" id="main-content">
         <ScrollReveal preset="card" className="page-panel page-status-panel">
           <p className="page-kicker">B2WIDE / {label}</p>

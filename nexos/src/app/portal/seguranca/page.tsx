@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 export default async function SegurancaPage({ searchParams }: { searchParams: Promise<{ callbackUrl?: string | string[] }> }) {
   const access = await getUserAccess();
   if (!access.ok) {
-    if (access.status === 503) return <AuthShell mode="scroll" header={<PageHeader accountOnly />}><PageStatus label="Segurança da conta" title="Serviço temporariamente indisponível" description="Não foi possível verificar sua sessão." alert /></AuthShell>;
+    if (access.status === 503) return <AuthShell mode="scroll" header={<PageHeader accountOnly />}><PageStatus label="Segurança da conta" title="Serviço temporariamente indisponível" description="Não foi possível verificar sua sessão." alert header={false} /></AuthShell>;
     redirect('/portal/acesso?callbackUrl=/portal/seguranca');
   }
   const accounts = await getAuth().api.listUserAccounts({ headers: await headers() });

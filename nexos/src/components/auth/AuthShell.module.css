@@ -98,6 +98,50 @@
 /* Cartões antigos dentro da folha não ganham um segundo vidro. */
 .sheet :global([data-auth-card]) { border: 0; background: transparent; box-shadow: none; }
 
+/* Folha rolável (conta, segurança, legais): a folha dá o recuo, o conteúdo ocupa a largura dela. */
+.shell[data-auth-shell='scroll'] .sheet :global(:is(.interior-page, .page-narrow, .page-container, .page-footer)) { width: 100%; max-width: none; min-height: 0; margin-inline: 0; }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-intro) { padding-block: 8px 28px; border: 0; background: transparent; box-shadow: none; }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-intro > p:not(.page-kicker)) { color: var(--ink-muted); }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-kicker) { color: var(--pink-soft); }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-footer) { margin-top: 32px; padding-bottom: 0; border-top: 1px solid rgb(255 255 255 / 10%); }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-footer :is(p, a)) { color: var(--ink-muted); }
+.shell[data-auth-shell='scroll'] .sheet :global(.page-footer a:hover) { color: #fff; }
+
+/* Blocos dentro da folha: sem vidro sobre vidro, só um tom e um fio. */
+.sheet :global(:is([data-auth-block], .page-panel)) {
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 4%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Botão principal e links de texto do site seguem as peças da folha. */
+.sheet :global(.btn-primary-nex) { min-height: 48px; border: 0; border-radius: 999px; background: var(--pink); color: #fff; }
+.sheet :global(.btn-primary-nex:hover) { background: var(--pink); filter: brightness(1.08); }
+.sheet :global(.btn-primary-nex:focus-visible) { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
+.sheet :global(.page-text-link) { color: var(--pink-soft); }
+
+/* Abas dos documentos legais em pílula; a ativa em rosa. */
+.sheet :global(.page-tab) {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--ink-muted);
+}
+.sheet :global(.page-tab:hover) { border-color: rgb(255 255 255 / 30%); background: rgb(255 255 255 / 8%); color: #fff; }
+.sheet :global(.page-tab[aria-current='page']) { border-color: var(--pink-soft); background: rgb(255 63 159 / 14%); color: #fff; }
+.sheet :global(.page-tab:focus-visible) { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .sheet :global(.legal-document) { padding: 20px; }
+}
+@media (forced-colors: active) {
+  .sheet :global(:is([data-auth-block], .page-panel, .page-tab)) { border: 1px solid CanvasText; }
+}
+
 @media (max-width: 767px) {
   .shell { --sheet-radius: 24px; --sheet-pad: 20px; }
   .shell[data-auth-shell='fixed'] { --sheet-top: 22vh; }
