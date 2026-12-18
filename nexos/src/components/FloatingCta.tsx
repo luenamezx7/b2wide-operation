@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { MetallicCta } from '@/components/ui/metallic-cta';
 import { useCookieConsent } from '@/components/cookie-consent';
 import styles from './FloatingCta.module.css';
 
 /**
- * Phone-only call to action pinned to the bottom edge, in thumb reach. It waits until
+ * Phone-only call to action: a compact dark-glass pill centred on the bottom edge. It waits until
  * the visitor has scrolled past the hero, steps aside for the cookie banner, and
  * leaves the footer uncovered.
  */
@@ -30,9 +29,11 @@ export function FloatingCta({ href, label }: { href: string; label: string }) {
   const shown = hasDecided && pastHero && !footerInView;
   return (
     <div className={styles.dock} data-floating-cta data-shown={shown} inert={!shown}>
-      <MetallicCta href={href} target="_blank" rel="noopener noreferrer" className={styles.cta}>
-        <MessageCircle size={18} aria-hidden="true" />{label}
-      </MetallicCta>
+      {/* Compact on purpose: the brand name is the whole message; the full label stays for assistive tech. */}
+      <a href={href} target="_blank" rel="noopener noreferrer" className={styles.cta} aria-label={label}>
+        <span className={styles.badge} aria-hidden="true"><MessageCircle size={17} strokeWidth={2.2} /></span>
+        <span aria-hidden="true">WhatsApp</span>
+      </a>
     </div>
   );
 }
