@@ -1,5 +1,5 @@
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; max-width: 100%; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.button:active { transform: translateY(1px) scale(0.985); }
+.button:active { transform: translateY(1px); }
 .button:focus-visible { outline: 2px solid var(--display-rose); outline-offset: 4px; }
 .button:disabled { opacity: 0.45; cursor: not-allowed; }
 .surface { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; border-radius: inherit; background: var(--action-gradient); }

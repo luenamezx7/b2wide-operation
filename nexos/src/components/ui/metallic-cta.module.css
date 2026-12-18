@@ -14,7 +14,7 @@
   transition: transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms cubic-bezier(.22, 1, .36, 1);
 }
 .cta:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / 14%), 0 3px 5px rgb(0 0 0 / 45%), 0 16px 32px -12px rgb(255 63 159 / 85%); }
-.cta:active { transform: translateY(1px) scale(.98); box-shadow: 0 1px 0 rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 50%), 0 6px 14px -10px rgb(255 63 159 / 60%); transition-duration: 110ms; }
+.cta:active { transform: translateY(1px); box-shadow: 0 1px 0 rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 50%), 0 6px 14px -10px rgb(255 63 159 / 60%); transition-duration: 110ms; }
 .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .icon { width: 44px; min-height: 44px; height: 44px; padding: 0; }

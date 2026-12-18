@@ -14,6 +14,7 @@ import { LocaleProvider } from '@/lib/locale';
 import { RouteLoadingProgress } from '@/components/RouteLoadingProgress';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { FluidDetails } from '@/components/FluidDetails';
+import { SpringPress } from '@/components/SpringPress';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -75,6 +76,7 @@ export default function RootLayout({
           <LocaleProvider><RouteLoadingProgress /><ScrollProgress /><SmoothScrollProvider>
             <SiteAtmosphere />
             <FluidDetails />
+            <SpringPress />
             <div className="site-shell"><CookieConsentProvider>{children}</CookieConsentProvider></div>
           </SmoothScrollProvider></LocaleProvider>
       </body>

@@ -146,7 +146,7 @@ export function Header() {
     }}>
       <div ref={panelRef} className={styles.mobilePanel} data-navigation-glass="panel">
          <NavigationGlass variant="panel" />
-         <div className={styles.mobileHeading}><span id="mobile-menu-title">{t('Explore a B2WIDE')}</span><button type="button" className={styles.closeButton} data-navigation-glass="control" aria-label={t('Fechar menu')} onClick={closeMenu}><NavigationGlass /><X size={22} /></button></div>
+         <div className={styles.mobileHeading}><span id="mobile-menu-title">{t('Explore a B2WIDE')}</span><button type="button" className={styles.closeButton} data-navigation-glass="control" aria-label={t('Fechar menu')} onClick={closeMenu}><NavigationGlass /><span className={styles.closeGlyph} aria-hidden="true"><X size={22} /></span></button></div>
          <div className={styles.mobileContent} data-mobile-menu-scroll>
           <nav aria-label={t('Navegação móvel')} className={styles.mobileNav}>
             {NAV_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}

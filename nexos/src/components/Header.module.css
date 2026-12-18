@@ -71,15 +71,19 @@
 .avatarButton:hover { border-color: var(--glass-line-hover); }
 .avatar { width: 34px; height: 34px; }
 .header :is(button, a):focus-visible, .popup :is(button, a):focus-visible, .mobileDialog :is(button, a, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 6px; }
-.menuButton { display: none; width: 44px; height: 44px; place-items: center; border-radius: 14px; transition: transform 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms; -webkit-tap-highlight-color: transparent; }
-.menuButton:active { transform: scale(.92); }
+/* Spring easings (--spring-*) live on :root in styles/transitions.css. */
+/* Press and hover scale come from components/SpringPress (the `scale` property). */
+.menuButton { display: none; width: 44px; height: 44px; place-items: center; border-radius: 14px; transition: transform 600ms var(--spring-snappy), background-color 160ms; -webkit-tap-highlight-color: transparent; }
 /* Two refined strokes (long + short) that fold into an X. Transform-only. */
-.menuGlyph { position: relative; width: 20px; height: 12px; }
-.menuGlyph > span { position: absolute; left: 0; width: 20px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 340ms cubic-bezier(.22, 1, .36, 1); }
+.menuGlyph { position: relative; width: 20px; height: 12px; transition: transform 1100ms var(--spring-heavy); }
+.menuGlyph > span { position: absolute; left: 0; width: 20px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 600ms var(--spring-snappy); }
 .menuGlyph > span:first-child { top: 2px; }
 /* The short stroke stays right-aligned: scaled about its centre, then shifted. */
 .menuGlyph > span:last-child { bottom: 2px; transform: translateX(3.8px) scaleX(.62); }
-@media (hover: hover) { .menuButton:hover .menuGlyph > span:last-child { transform: none; } }
+@media (hover: hover) {
+  .menuButton:hover .menuGlyph > span:last-child { transform: none; }
+  .menuButton:hover .menuGlyph > span:first-child { transform: translateX(-2px); }
+}
 .menuButton[aria-expanded='true'] .menuGlyph > span:first-child { transform: translateY(3.25px) rotate(45deg) scaleX(.8); }
 .menuButton[aria-expanded='true'] .menuGlyph > span:last-child { transform: translateY(-3.25px) rotate(-45deg) scaleX(.8); }
 .popup { width: 244px; padding: 8px; border: 1px solid var(--border); background: var(--popover); color: var(--popover-foreground); font-family: var(--font-sans); box-shadow: 0 20px 60px -24px #00000099; }
@@ -102,14 +106,36 @@
 @starting-style { .mobileDialog[open]::backdrop { opacity: 0; } }
 /* The surface itself owns the backdrop; no animated filtered ancestor. */
 .mobilePanel { opacity: 0; transform: scale(.94); transform-origin: calc(100% - var(--trigger-inset) - 22px) calc(var(--menu-row) / 2); pointer-events: none; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 170ms cubic-bezier(.4, 0, 1, 1); --panel-open-dur: 240ms; --panel-close-dur: 160ms; --panel-ease: cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; width: min(100%, 380px); max-height: 100%; overflow: hidden; margin-left: auto; border-radius: 22px; border: 1px solid var(--border); background: var(--popover); box-shadow: 0 24px 80px #00000055; }
-.mobilePanel[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; transition: opacity 200ms cubic-bezier(.22, 1, .36, 1), transform 340ms cubic-bezier(.22, 1, .36, 1); }
+.mobilePanel[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), transform 900ms var(--spring-bouncy); }
+/* Opening: the panel grows out of the trigger and overshoots a touch; the rows
+   follow one by one on their own spring. Closing stays short and unbouncy. */
+.mobilePanel { --panel-from: translate3d(6px, -10px, 0) scale(.86); }
+.mobilePanel:not([data-open="true"]) { transform: var(--panel-from); }
+.mobilePanel :is(.mobileHeading > span, .mobileNav > *, .expandedAccount) { transition: opacity 120ms ease-in; }
+.mobilePanel:not([data-open="true"]) :is(.mobileHeading > span, .mobileNav > *, .expandedAccount) { opacity: 0; }
+.mobilePanel[data-open="true"] :is(.mobileHeading > span, .mobileNav > *, .expandedAccount) { animation: menuRowIn 600ms var(--spring-snappy) backwards; animation-delay: calc(70ms + var(--row, 0) * 38ms); }
+.mobileHeading > span { --row: 0; }
+.mobileNav > :nth-child(1) { --row: 1; } .mobileNav > :nth-child(2) { --row: 2; } .mobileNav > :nth-child(3) { --row: 3; }
+.mobileNav > :nth-child(4) { --row: 4; } .mobileNav > :nth-child(5) { --row: 5; } .mobileNav > :nth-child(6) { --row: 6; }
+.expandedAccount { --row: 7; }
+@keyframes menuRowIn { from { opacity: 0; translate: 0 16px; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
 .mobileContent { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 18px 16px; }
 .mobileHeading { position: relative; flex-shrink: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--menu-row); margin: 0 18px; padding: 0; border-bottom: 1px solid var(--border); background: transparent; font: 600 11px/1.4 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
-.closeButton { display: grid; place-items: center; width: 44px; height: 44px; margin-right: calc(var(--trigger-inset) - 18px); border-radius: 14px; color: var(--foreground); transition: transform 160ms cubic-bezier(.22, 1, .36, 1); }
-.closeButton:active { transform: scale(.92); }
+.closeButton { display: grid; place-items: center; width: 44px; height: 44px; margin-right: calc(var(--trigger-inset) - 18px); border-radius: 14px; color: var(--foreground); transition: transform 600ms var(--spring-snappy); }
+/* The X carries weight: it swings in when the panel opens, and a hover spins it
+   a quarter turn that overshoots and settles back. */
+.closeGlyph { display: grid; place-items: center; transform: rotate(-135deg) scale(.5); transition: transform 1100ms var(--spring-heavy); }
+.mobilePanel[data-open="true"] .closeGlyph { transform: none; transition-delay: 40ms; }
+@media (hover: hover) { .mobilePanel[data-open="true"] .closeButton:hover .closeGlyph { transform: rotate(90deg); transition-delay: 0ms; } }
+.mobilePanel[data-open="true"] .closeButton:active .closeGlyph { transform: rotate(90deg) scale(.9); transition-delay: 0ms; }
 .mobileNav { display: flex; flex-direction: column; padding-top: 8px; }
 .mobileNav > a:not(.mobileContactAction) { display: flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: 8px; font: 550 16px/1.25 var(--font-sans); }
+.mobileNav > a:not(.mobileContactAction) { transition: background-color 160ms, translate 600ms var(--spring-snappy); }
 .mobileNav > a:not(.mobileContactAction):hover { background: color-mix(in srgb, var(--color-ink) 7%, transparent); }
+@media (hover: hover) { .mobileNav > a:not(.mobileContactAction):hover { translate: 6px 0; } }
+.mobileNav > a:not(.mobileContactAction):active { translate: 3px 0; transition-duration: 160ms, 110ms; }
+.mobileContactAction svg { transition: transform 600ms var(--spring-snappy); }
+@media (hover: hover) { .mobileContactAction:hover svg { transform: translate(3px, -3px); } }
 /* Beats the panel's global link colour (:root [data-navigation-glass="panel"] a). */
 .mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction { color: #0a0c12; }
 .mobileNav > .mobileContactAction { min-height: 48px; margin-top: 12px; padding-inline: 20px; }
@@ -139,7 +165,7 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .surface { background: #0b0d14; } }
 @media (prefers-reduced-transparency: reduce) { .surface { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0b0d14; } .mobileDialog::backdrop { backdrop-filter: none; background: var(--popover); } }
 @media (forced-colors: active) { .surface { background: Canvas; backdrop-filter: none; -webkit-backdrop-filter: none; } .ring { border-color: CanvasText; box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .surface, .ring, .header[data-scrolled='true'] .ring, .bar, .menuButton, .menuGlyph > span, .avatar, .mobileDialog::backdrop { transition: none; } .mobilePanel, .mobilePanel[data-open="true"] { animation: none; transition: none !important; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .surface, .ring, .header[data-scrolled='true'] .ring, .bar, .menuButton, .menuGlyph > span, .avatar, .mobileDialog::backdrop { transition: none; } .mobilePanel, .mobilePanel[data-open="true"] { animation: none; transition: none !important; transform: none; } .mobilePanel :is(.mobileHeading > span, .mobileNav > *, .expandedAccount), .closeGlyph, .mobileNav > a { animation: none !important; transition: none !important; transform: none !important; translate: none !important; } }
 
 
 .accountSlot[data-account-state="error"] .guestActions { gap: 0; }
