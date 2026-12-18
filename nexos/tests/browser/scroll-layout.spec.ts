@@ -42,7 +42,6 @@ for (const viewport of [
     expect(stripBox.y).toBeGreaterThan(product.y);
     expect(await page.locator('[data-home-experience="nfc"]').evaluate(element => parseFloat(getComputedStyle(element).borderTopLeftRadius))).toBe(viewport.width < 768 ? 24 : 32);
     expect(await page.locator('[data-home-experience="nfc"]').evaluate(element => getComputedStyle(element, '::before').maskImage)).toContain('120px');
-    expect(await page.locator('#contact [role="group"]').count()).toBe(0);
     expect(await strip.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
     const headerRadius = await page.locator('header[role="banner"]').evaluate(element => parseFloat(getComputedStyle(element).borderTopLeftRadius));
     expect(headerRadius).toBeGreaterThanOrEqual(26);

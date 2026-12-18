@@ -16,11 +16,12 @@ async function openLanding(page: Page, theme: 'light' | 'dark' | 'system' = 'dar
   }
 }
 
-test('plate has commercial contact and the diagnostic quiz appears in the contact section', async ({ page }) => {
+test('plate has commercial contact and the hero CTA opens the diagnostic quiz', async ({ page }) => {
   await openLanding(page);
   await expect(page.getByRole('complementary', { name: 'Descubra como usar sua placa' })).toHaveCount(0);
   await expect(page.locator('#showcase').getByRole('link', { name: 'Entender mais' })).toHaveAttribute('href', /^https:\/\/wa.me\//);
-  await expect(page.locator('#contact').getByRole('button', { name: 'Começar quiz' })).toBeVisible();
+  await page.locator('#hero').getByRole('link', { name: 'Conversar sobre meu negócio' }).click();
+  await expect(page.locator('#diagnostic-quiz')).toBeVisible();
 });
 
 test('services show all cards without filters and lead to the commercial team', async ({ page }) => {
@@ -132,36 +133,6 @@ test('mobile hero prioritizes the title and two actions beside the B2WIDE lockup
   }
 });
 
-test('the current journey and diagnostic quiz submit the lead once', async ({ page }) => {
-  await page.route('**/api/security/config', route => route.fulfill({ json: { required: false, configured: false, siteKey: '' } }));
-  await page.route('**/api/contact', route => route.fulfill({ json: { ok: true } }));
-  await openLanding(page);
-  const order = await page.evaluate(() => ['hero', 'fisico-digital', 'showcase', 'services', 'plate-management', 'widechat', 'delivery-process', 'mascot-solutions', 'proof', 'plans', 'testimonials', 'faq', 'contact', 'cta-final'].map(id => document.getElementById(id)?.getBoundingClientRect().top ?? -1));
-  expect(order.every((top, index) => index === 0 || top > order[index - 1])).toBe(true);
-  await expect(page.locator('#proof')).toContainText('Clientes fundadores');
-  await expect(page.locator('#proof li')).toHaveCount(0);
-  await expect(page.locator('#plans article')).toHaveCount(0);
-  await expect(page.locator('#plans')).toContainText('Cada projeto tem objetivos próprios');
-  await expect(page.locator('#plans').getByRole('link', { name: 'Agendar conversa' })).toHaveAttribute('href', '#contact');
-  await expect(page.locator('#plans')).not.toContainText('A partir de');
-  await expect(page.locator('#mascot-solutions article, #mascot-solutions blockquote')).toHaveCount(0);
-  await expect(page.locator('#testimonials')).not.toContainText('Quem está por trás da B2WIDE');
-  await expect(page.locator('footer')).not.toContainText('LinkedIn');
-  await expect(page.locator('main')).not.toContainText('[PLACEHOLDER]');
-  await page.locator('#hero').getByRole('link', { name: 'Conversar sobre meu negócio' }).click();
-  await expect(page.locator('#contact')).toBeInViewport();
-  const form = page.locator('#contact form');
-  await form.getByLabel('Nome').fill('Teste Contato');
-  await form.getByLabel('E-mail').fill('teste@example.com');
-  await form.getByLabel('Telefone').fill('11999999999');
-  await form.getByRole('button', { name: 'Começar quiz' }).click();
-  for (let index = 0; index < 8; index++) {
-    await page.locator('#contact [role="group"] button').first().click();
-    await page.locator('#contact').getByRole('button', { name: index === 7 ? 'Enviar respostas' : 'Próxima pergunta' }).click();
-  }
-  await expect(page.locator('#contact').getByRole('status')).toContainText('Respostas enviadas');
-});
-
 for (const theme of ['dark'] as const) {
   test(`${theme} mobile: hero CTAs fit and page has no horizontal overflow`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
@@ -179,7 +150,7 @@ for (const theme of ['dark'] as const) {
     await openLanding(page, theme);
     for (const width of [390, 768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const id of ['proof', 'plans', 'widechat', 'contact', 'cta-final']) {
+      for (const id of ['proof', 'plans', 'widechat', 'cta-final']) {
         const section = page.locator(`#${id}`);
         await section.scrollIntoViewIfNeeded();
         const bounds = await section.boundingBox();

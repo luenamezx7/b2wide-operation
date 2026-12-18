@@ -22,7 +22,7 @@
     "test:entry:browser": "playwright test --config playwright.entry.config.ts",
     "test:email": "node --use-system-ca --import tsx scripts/test-email.ts",
     "typecheck": "tsc --noEmit",
-    "test:unit": "node --conditions=react-server --import tsx --test tests/quiz-recommendation.test.mjs tests/diagnosis.test.mjs tests/full-motion-css.test.mjs tests/profile-validation.test.mjs"
+    "test:unit": "node --conditions=react-server --import tsx --test tests/diagnosis.test.mjs tests/full-motion-css.test.mjs tests/profile-validation.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

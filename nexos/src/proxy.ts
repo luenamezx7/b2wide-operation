@@ -7,7 +7,7 @@ import { ENTRY_PATH, entryCookies, entryNetworkMoved, isEntryProtectedPath, read
 import { trustedClientAddress } from './lib/rate-limit';
 
 // Rotas mutantes que exigem mesma origem (defesa em profundidade antes dos handlers).
-const ORIGIN_PROTECTED = ['/api/auth', '/api/account', '/api/contact'];
+const ORIGIN_PROTECTED = ['/api/auth', '/api/account'];
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function getNonce(): string {

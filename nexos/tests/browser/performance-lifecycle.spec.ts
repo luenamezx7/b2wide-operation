@@ -37,8 +37,6 @@ test('o Topography pausa fora da tela e reutiliza o canvas ao voltar', async ({ 
 test('a navegação do header chega à seção sem disputa com o progresso de scroll', async ({ page }) => {
   await page.goto('/#hero');
   await expect(page.locator('html')).toHaveClass(/lenis/);
-  await page.getByRole('banner').getByRole('link', { name: 'Agendar conversa', exact: true }).click();
-  await expect.poll(() => page.locator('#contact').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop || '0'))), { timeout: 20000 }).toBeLessThan(4);
   await page.getByRole('link', { name: 'B2WIDE, início', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY), { timeout: 20000 }).toBeLessThan(4);
 });
@@ -50,8 +48,6 @@ test('CPU limitada usa scroll nativo sem desligar as animações da página', as
   await page.goto('/#hero');
   await expect(page.locator('html')).not.toHaveClass(/lenis/);
   await expect(page.locator('header [data-brand-way]')).toHaveCSS('animation-name', /way-gradient/);
-  await page.getByRole('banner').getByRole('link', { name: 'Agendar conversa', exact: true }).click();
-  await expect.poll(() => page.locator('#contact').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop || '0'))), { timeout: 20000 }).toBeLessThan(4);
 });
 
 test('o gradual blur fica apenas nas bordas da tela, sem blur entre seções', async ({ page }) => {
