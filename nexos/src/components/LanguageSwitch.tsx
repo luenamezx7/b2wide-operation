@@ -24,7 +24,7 @@ export function LanguageSwitch({ open, onOpenChange }: { open?: boolean; onOpenC
       <span>{current.code.toUpperCase()}</span>
       <ChevronDown size={13} aria-hidden="true" />
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" sideOffset={14} className={styles.menu} data-navigation-glass="panel">
+    <DropdownMenuContent align="end" sideOffset={14} positionMethod="fixed" className={styles.menu} data-navigation-glass="panel">
       <NavigationGlass variant="panel" />
       <DropdownMenuGroup>
         {languages.map(language => <DropdownMenuItem key={language.code} className={styles.option} onClick={() => setLocale(language.code)} aria-current={locale === language.code ? 'true' : undefined}>

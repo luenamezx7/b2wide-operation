@@ -38,7 +38,7 @@ export function HeaderAccount({ expanded = false, onNavigate, open, onOpenChange
       <button type="button" onClick={() => void logout()} disabled={busy}>{t(busy ? 'Saindo…' : 'Sair da conta')}</button>
     </> : <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger className={styles.avatarButton} data-navigation-glass="control" aria-label={t('Abrir opções da conta')}><NavigationGlass />{avatar}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={14} className={styles.popup} data-navigation-glass="panel">
+      <DropdownMenuContent align="end" sideOffset={14} positionMethod="fixed" className={styles.popup} data-navigation-glass="panel">
         <NavigationGlass variant="panel" />
         <DropdownMenuGroup>
           <p className={styles.userName}>{user.name || t('Sua conta')}</p>
