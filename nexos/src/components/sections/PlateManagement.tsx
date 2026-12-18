@@ -1,9 +1,9 @@
-import { ArrowUpRight, CheckCheck, Mic, MoreVertical, Paperclip, Phone, ShieldCheck, Smile } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { commercialHref } from '@/lib/commercial';
 import { useLocale } from '@/lib/locale';
 import styles from './PlateManagement.module.css';
 
-/** The commercial team can discuss available destination changes over WhatsApp. */
+/** Shows the B2WIDE change panel, where a plate's destination is swapped (illustrative data). */
 export function PlateManagement() {
   const { t } = useLocale();
   return <section id="plate-management" data-home-experience="plate-management" aria-labelledby="plate-management-title" className={styles.section}>
@@ -13,22 +13,36 @@ export function PlateManagement() {
             <p>{t('Precisa de outro destino para sua placa? Fale com a B2WIDE no WhatsApp para conferir as opções disponíveis.')}</p>
           <a href={commercialHref(t('Olá! Quero trocar o link da minha placa.'))} target="_blank" rel="noopener noreferrer" className="btn-primary-nex">{t('Trocar o link da minha placa')} <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-        <div className={styles.preview} data-journey-visual role="img" aria-label={t('Conversa sobre a troca do destino da placa pelo WhatsApp comercial')}>
-          <div className={styles.previewHead}>
-            <span className={styles.avatar} aria-hidden="true">B2</span>
-            <span className={styles.contact}><strong>{t('B2WIDE · comercial')}</strong><small>{t('Atendimento B2WIDE')}</small></span>
-            <Phone size={18} aria-hidden="true" /><MoreVertical size={19} aria-hidden="true" />
+        <div className={styles.preview} data-journey-visual role="img" aria-label={t('Painel de alteração da B2WIDE trocando o destino da placa para o WhatsApp')}>
+          <div className={styles.panelTop}>
+            <span className={styles.wordmark} aria-hidden="true"><span>b2</span><b>wide</b></span>
+            <span className={styles.pill}>{t('Minha placa')}</span>
+            <span className={styles.ghostButton}>{t('Sair')}</span>
           </div>
-          <div className={styles.chat}>
-            <span className={styles.dateLabel}>{t('Hoje')}</span>
-            <p className={`${styles.message} ${styles.outgoing}`}>{t('Oi! Troquei meu cardápio. Dá para atualizar o link da placa?')}<span className={styles.messageMeta}>10:24 <CheckCheck size={14} aria-hidden="true" /></span></p>
-             <p className={`${styles.message} ${styles.incoming}`}>{t('Pode mandar o novo link? Vou conferir as opções disponíveis para a sua placa.')}<span className={styles.messageMeta}>10:24</span></p>
-            <p className={`${styles.message} ${styles.outgoing}`}>{t('Aqui está o link novo.')}<span className={styles.messageMeta}>10:25 <CheckCheck size={14} aria-hidden="true" /></span></p>
-             <p className={`${styles.message} ${styles.incoming}`}>{t('Recebi! Nossa equipe vai verificar e te orientar sobre os próximos passos.')}<span className={styles.messageMeta}>10:25</span></p>
+          <div className={styles.panelBody}>
+            <div className={styles.card}>
+              <p className={styles.muted}>{t('Olá, Café Jardim! Sua placa abre:')}</p>
+              <p className={styles.destNow}>cafejardim.com.br/cardapio</p>
+              <p className={styles.muted}>{t('Última alteração: 02/12/2026, 10:24')}</p>
+            </div>
+            <div className={styles.card}>
+              <h3 className={styles.cardTitle}>{t('Mudar destino')}</h3>
+              <div className={styles.tabs}>
+                <span>{t('Site / link')}</span>
+                <span className={styles.tabActive}>WhatsApp</span>
+                <span>Instagram</span>
+                <span>{t('Telefone')}</span>
+              </div>
+              <span className={styles.label}>{t('Número com DDD')}</span>
+              <span className={`${styles.field} ${styles.fieldFocus}`}>(11) 98765-4321<span className={styles.caret} /></span>
+              <span className={styles.label}>{t('Mensagem inicial (opcional)')}</span>
+              <span className={`${styles.field} ${styles.placeholder}`}>{t('Olá! Vim pela placa')}</span>
+              <p className={styles.willOpen}>{t('Vai abrir:')} https://wa.me/5511987654321</p>
+              <span className={styles.saveButton}>{t('Salvar novo destino')}</span>
+            </div>
           </div>
-          <div className={styles.chatCompose}><span className={styles.composeField}><Smile size={18} aria-hidden="true" /><span>{t('Mensagem')}</span><Paperclip size={18} aria-hidden="true" /></span><span className={styles.composeMic}><Mic size={18} aria-hidden="true" /></span></div>
-           <div className={styles.previewFoot}><ShieldCheck size={16} aria-hidden="true" /> {t('Precisa de outro link? Fale com a nossa equipe.')}</div>
-      </div>
+          <div className={styles.previewFoot}><ShieldCheck size={16} aria-hidden="true" /> {t('Painel B2WIDE · exemplo ilustrativo')}</div>
+        </div>
     </div>
   </section>;
 }
