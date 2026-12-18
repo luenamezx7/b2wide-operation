@@ -104,7 +104,7 @@ export function MenuScene() {
 export function NfcScene() {
   const { t } = useLocale();
   return <div className={`${styles.scene} ${styles.nfc}`} data-preview="nfc" data-scene-shell>
-    <div className={styles.nfcPlate}><Image src="/placas/nfc-google.svg" alt={t('Placa NFC de avaliação no Google')} fill sizes="(max-width: 767px) 150px, 230px" /></div>
+    <div className={styles.nfcPlate}><Image src="/placas/nfc-google.webp" alt={t('Placa NFC de avaliação no Google')} fill sizes="(max-width: 767px) 150px, 230px" /></div>
     <span className={styles.ring} data-nfc-signal aria-hidden="true" /><span className={`${styles.ring} ${styles.ringOuter}`} data-nfc-signal aria-hidden="true" />
     <div className={styles.nfcPhone} data-nfc-phone>
       <span className={styles.island} />
