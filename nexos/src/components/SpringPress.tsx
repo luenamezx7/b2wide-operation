@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { SPRING_SNAPPY, springValues } from '@/lib/spring';
+import { motionMedia } from '@/lib/motion-policy';
 
 /**
  * One physical feel for everything clickable: press sinks fast, release springs
@@ -72,7 +73,7 @@ const rest = (el: HTMLElement) => (hovered.has(el) ? amplitude(el).hover : 1);
 export function SpringPress() {
   useEffect(() => {
     // Interaction feedback honours the visitor's real OS setting (see postcss-full-motion.cjs).
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionMedia('(prefers-reduced-motion: reduce)');
     const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let pressed: HTMLElement | null = null;
 

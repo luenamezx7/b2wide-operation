@@ -29,7 +29,7 @@ test('scripts read the motion preference only through the central policy', () =>
   const src = new URL('../src/', import.meta.url);
   // The diagnostics panel reports the visitor's real preference on purpose.
   const allowed = new Set(['lib/motion-policy.ts', 'components/MotionDiagnostics.tsx']);
-  const offenders = readdirSync(src, { recursive: true })
+  const offenders = readdirSync(src, { recursive: true }).map(file => file.replaceAll('\\', '/'))
     .filter(file => /\.(tsx?|jsx?)$/.test(file) && !file.includes('.generated.') && !allowed.has(file))
     .filter(file => {
       const code = readFileSync(new URL(file, src), 'utf8');
