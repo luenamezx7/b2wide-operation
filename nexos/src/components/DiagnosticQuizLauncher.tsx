@@ -1,0 +1,70 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
+import { useLocale } from '@/lib/locale';
+import { commercialHref } from '@/lib/commercial';
+import { diagnosticMessage } from '@/config/solutions';
+
+type Quiz = ComponentType<{ open: boolean; onClose: () => void }>;
+
+const SELECTOR = 'a[data-cta-solution="diagnostico"], a[href$="#contact"]';
+
+let pending: Promise<Quiz> | null = null;
+/** One shared download; a failed one is forgotten so the next click retries. */
+function loadQuiz(): Promise<Quiz> {
+  pending ??= import('./DiagnosticQuiz').then(module => module.default).catch(error => { pending = null; throw error; });
+  return pending;
+}
+
+/**
+ * Diagnostic CTAs stay real WhatsApp links (they work without JS and with
+ * modified clicks). A plain click opens the quiz instead, loaded on demand.
+ */
+export function DiagnosticQuizLauncher() {
+  const { t } = useLocale();
+  const [Quiz, setQuiz] = useState<Quiz | null>(null);
+  const [open, setOpen] = useState(false);
+  // A new session per opening: no half-answered quiz survives a reopen.
+  const [session, setSession] = useState(0);
+  const fallback = useRef(commercialHref(t(diagnosticMessage)));
+  useEffect(() => { fallback.current = commercialHref(t(diagnosticMessage)); }, [t]);
+
+  const show = useCallback((href?: string) => {
+    loadQuiz().then(component => {
+      setQuiz(() => component);
+      setSession(current => current + 1);
+      setOpen(true);
+    }).catch(() => {
+      // Never strand the visitor: without the quiz, the link still talks to the team.
+      window.open(href && href.startsWith('http') ? href : fallback.current, '_blank', 'noopener');
+    });
+  }, []);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>(SELECTOR) : null;
+      if (!link || link.closest('#diagnostic-quiz')) return;
+      event.preventDefault();
+      link.focus({ preventScroll: true });
+      show(link.href);
+    };
+    const warm = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest(SELECTOR)) loadQuiz().catch(() => {});
+    };
+    const fromHash = () => { if (location.hash === '#contact') show(); };
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+      window.removeEventListener('hashchange', fromHash);
+    };
+  }, [show]);
+
+  return Quiz ? <Quiz key={session} open={open} onClose={() => setOpen(false)} /> : null;
+}

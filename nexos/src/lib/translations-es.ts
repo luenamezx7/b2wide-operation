@@ -882,4 +882,10 @@ export const es: Record<string, string> = {
   "Vai abrir:": "Abrirá:",
   "Salvar novo destino": "Guardar nuevo destino",
   "Painel B2WIDE · exemplo ilustrativo": "Panel B2WIDE · ejemplo ilustrativo",
+  "Fechar": "Cerrar",
+  "Refazer": "Rehacer",
+  "Pular e falar direto": "Saltar y hablar ahora",
+  "Seu diagnóstico": "Tu diagnóstico",
+  "Orientação inicial; a equipe confirma com você no WhatsApp.": "Orientación inicial; el equipo la confirma contigo por WhatsApp.",
+  "Diagnóstico do seu negócio": "Diagnóstico de tu negocio",
 };

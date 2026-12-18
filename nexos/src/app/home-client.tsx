@@ -19,6 +19,7 @@ import { OffscreenSections } from '@/components/OffscreenSections';
 import { useLocale } from '@/lib/locale';
 import { BusinessComparison } from '@/components/sections/BusinessComparison';
 import { MotionDiagnosticsLoader } from '@/components/MotionDiagnosticsLoader';
+import { DiagnosticQuizLauncher } from '@/components/DiagnosticQuizLauncher';
 import { HeadingScrollMotion } from '@/components/HeadingScrollMotion';
 import { EdgeSpring } from '@/components/EdgeSpring';
 import { MiniSites } from '@/components/sections/MiniSites';
@@ -91,6 +92,7 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
       <EdgeSpring />
       <OffscreenSections />
       <MotionDiagnosticsLoader />
+      <DiagnosticQuizLauncher />
       {entrance.visible && <BrandEntrance nonce={nonce} key={entrance.key} onComplete={handleEntranceComplete} />}
       <div>
          <a href="#main-content" className="skip-link">{t('Pular para o conteúdo')}</a>

@@ -1,0 +1,101 @@
+/* Diagnostic quiz: bottom sheet on phones, centred panel on larger screens. */
+.dialog {
+  --quiz-pink: var(--lime-400, #ff3f9f);
+  --quiz-lime: #d9fe9a;
+  --quiz-line: rgb(255 255 255 / 12%);
+  width: min(560px, 100% - 48px);
+  max-width: none;
+  max-height: min(760px, 100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #15171d, #0e1015);
+  color: #f4f5f2;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+.dialog[open] { display: flex; animation: quizIn 900ms var(--spring-bouncy, cubic-bezier(.2, .9, .2, 1.1)) both; }
+.dialog[open][data-closing] { animation: quizOut 160ms ease-in forwards; }
+.dialog::backdrop { background: rgb(4 5 8 / 58%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dialog[open]::backdrop { animation: backdropIn 260ms ease-out both; }
+.dialog[open][data-closing]::backdrop { animation: backdropOut 160ms ease-in forwards; }
+
+.panel { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 0 24px; }
+.title { margin: 0; color: rgb(244 245 242 / 64%); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.close { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--quiz-line); border-radius: 50%; background: rgb(255 255 255 / 5%); color: inherit; cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease; }
+.close:hover { border-color: rgb(255 255 255 / 26%); background: rgb(255 255 255 / 10%); }
+
+.progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 16px 24px 0; }
+.progress span { height: 4px; border-radius: 99px; background: rgb(255 255 255 / 12%); transition: background-color 300ms ease; }
+.progress span[data-state='done'] { background: rgb(255 255 255 / 55%); }
+.progress span[data-state='current'] { background: var(--quiz-pink); box-shadow: 0 0 12px rgb(255 63 159 / 55%); }
+
+.body { flex: 1 1 auto; min-height: 0; padding: 22px 24px 8px; overflow-y: auto; overscroll-behavior: contain; animation: stepIn 600ms var(--spring-snappy, ease-out) both; }
+.step { margin: 0 0 8px; color: rgb(244 245 242 / 56%); font-size: 13px; font-weight: 500; }
+.heading { margin: 0 0 18px; font-size: clamp(21px, 2.6vw, 26px); font-weight: 650; line-height: 1.2; letter-spacing: -.01em; outline: none; overflow-wrap: anywhere; }
+
+.options { display: grid; gap: 10px; }
+.option { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid var(--quiz-line); border-radius: 16px; background: rgb(255 255 255 / 4%); color: inherit; font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease; overflow-wrap: anywhere; }
+.option:hover { border-color: rgb(255 255 255 / 28%); background: rgb(255 255 255 / 8%); }
+.option[aria-pressed='true'] { border-color: var(--quiz-pink); background: rgb(255 63 159 / 12%); }
+.letter { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 9px; color: rgb(244 245 242 / 72%); font-size: 12px; font-weight: 700; }
+.option[aria-pressed='true'] .letter { border-color: var(--quiz-pink); background: var(--quiz-pink); color: #fff; }
+
+.solutions { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.solutions li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--quiz-line); border-radius: 14px; background: rgb(255 255 255 / 4%); font-size: 15px; font-weight: 600; }
+.solutions li[data-main] { border-color: rgb(217 254 154 / 35%); background: rgb(217 254 154 / 7%); font-size: 17px; }
+.solutions li > i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--quiz-lime); box-shadow: 0 0 12px rgb(217 254 154 / 70%); }
+.solutions li:not([data-main]) > i { background: rgb(217 254 154 / 55%); box-shadow: none; }
+.devTag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px 4px 8px; border: 1px solid #d9fe9a40; border-radius: 999px; background: #d9fe9a12; color: var(--quiz-lime); font-size: 10.5px; font-style: normal; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.devTag b { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--quiz-lime); box-shadow: 0 0 10px #d9fe9a; }
+.devTag b::after { content: ''; position: absolute; inset: -3px; border: 1px solid var(--quiz-lime); border-radius: 50%; animation: devPulse 2.2s ease-out infinite; }
+.text { margin: 0 0 12px; color: rgb(244 245 242 / 86%); font-size: 15.5px; line-height: 1.6; }
+.note { margin: 0; color: rgb(244 245 242 / 50%); font-size: 13px; line-height: 1.5; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 24px 22px; border-top: 1px solid rgb(255 255 255 / 6%); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; }
+.ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: none; color: rgb(244 245 242 / 78%); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
+.ghost:hover:not(:disabled) { background: rgb(255 255 255 / 7%); color: #fff; }
+.ghost:disabled { opacity: .35; cursor: default; }
+.skip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: rgb(244 245 242 / 72%); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 28%); text-underline-offset: 4px; transition: color 180ms ease, text-decoration-color 180ms ease; }
+.skip:hover { color: #fff; text-decoration-color: currentColor; }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--quiz-pink); color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; box-shadow: 0 10px 30px rgb(255 63 159 / 35%); transition: box-shadow 200ms ease, filter 200ms ease; }
+.primary:hover { filter: brightness(1.06); box-shadow: 0 12px 36px rgb(255 63 159 / 48%); }
+
+:is(.close, .option, .ghost, .skip, .primary):focus-visible, .heading:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.heading:focus:not(:focus-visible) { outline: none; }
+
+@keyframes quizIn { from { opacity: 0; transform: translateY(24px) scale(.96); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes quizOut { to { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes backdropIn { from { opacity: 0; } }
+@keyframes backdropOut { to { opacity: 0; } }
+@keyframes stepIn { from { opacity: 0; translate: 0 14px; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+@keyframes devPulse { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
+
+/* Phones: a bottom sheet that clears the home indicator. */
+@media (max-width: 767px) {
+  .dialog { width: 100%; max-height: 92dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: 24px 24px 0 0; }
+  .header { padding: 14px 14px 0 20px; }
+  .progress { padding: 14px 20px 0; }
+  .body { padding: 18px 20px 6px; }
+  .heading { font-size: 21px; }
+  .option { min-height: 52px; padding: 11px 14px; font-size: 14.5px; }
+  .footer { padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .actions { display: contents; }
+  .primary { order: 3; flex: 1 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open], .dialog[open][data-closing], .body { animation: none; }
+  .dialog[open][data-closing] { opacity: 0; }
+  .devTag b::after { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .dialog { border: 1px solid CanvasText; }
+  .option[aria-pressed='true'], .progress span[data-state='current'] { outline: 2px solid Highlight; }
+  .primary { border: 1px solid ButtonText; }
+}

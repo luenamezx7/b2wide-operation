@@ -12,6 +12,7 @@ module.exports = () => ({
         '/src/components/Header.module.css',
         '/src/components/LanguageSwitch.module.css',
         '/src/components/auth/LoginForm.module.css',
+        '/src/components/DiagnosticQuiz.module.css',
       ].some(path => file?.endsWith(path))) return;
       const alternatives = list.comma(rule.params).flatMap(query => {
         if (/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(query)) return [];
