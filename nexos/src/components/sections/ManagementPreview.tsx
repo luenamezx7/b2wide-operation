@@ -113,6 +113,7 @@ export function ManagementPreview() {
   return <div ref={rootRef} className={styles.preview} data-management-preview data-visible={visible || undefined}>
     <div className={styles.top}>
       <span className={styles.brand}>controle<span> · B2WIDE</span></span>
+      <span className={styles.devTag}><i aria-hidden="true" />{t('Em desenvolvimento')}</span>
       <span className={styles.search} aria-hidden="true"><Search size={14} />{t('Buscar cliente, venda…')}</span>
       <span className={styles.topRight}>
         <span className={styles.period}><CalendarDays size={14} aria-hidden="true" />{t('Novembro')} 2026</span>
