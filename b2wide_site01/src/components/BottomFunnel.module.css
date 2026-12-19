@@ -23,9 +23,9 @@
 .header { margin-bottom: 32px; }
 
 /* FAQ */
-.faqSection { --color-ink: #000000; --text-secondary: #494950; --text-tertiary: #626269; --bottom-muted: #494950; --bottom-surface: #f1f1f3; --bottom-raised: #fff; --bottom-line: #d9d9df; --bottom-accent: #a8175f; --surface-edge: #dedee2; --detail-text: #a8175f; --detail-accent: #a8175f; --detail-ink: #fff; --gradient-heading: linear-gradient(105deg, #000000, #45454c); --ring: #a8175f; background: #f8f8fa; color: var(--color-ink); color-scheme: light; }
-:global(.dark) .faqSection { --bottom-accent: #a8175f; }
-:global(.landing-page) .faqSection .heading .accent { color: #a8175f; -webkit-text-fill-color: #a8175f; }
+.faqSection { --color-ink: #000000; --text-secondary: #494950; --text-tertiary: #626269; --bottom-muted: #494950; --bottom-surface: #f1f1f3; --bottom-raised: #fff; --bottom-line: #d9d9df; --bottom-accent: #1376ff; --surface-edge: #dedee2; --detail-text: #1376ff; --detail-accent: #1376ff; --detail-ink: #fff; --gradient-heading: linear-gradient(105deg, #000000, #45454c); --ring: #1376ff; background: #f8f8fa; color: var(--color-ink); color-scheme: light; }
+:global(.dark) .faqSection { --bottom-accent: #1376ff; }
+:global(.landing-page) .faqSection .heading .accent { color: #1376ff; -webkit-text-fill-color: #1376ff; }
 .faqList { display: grid; gap: 12px; min-width: 0; }
 .faqItem { border: 1px solid var(--bottom-line); border-radius: 20px; background: color-mix(in srgb, var(--bottom-surface) 82%, transparent); overflow: hidden; box-shadow: inset 0 1px 0 var(--surface-edge); transition: border-color 200ms, background-color 200ms; }
 .faqItem:hover { border-color: color-mix(in srgb, var(--bottom-accent) 24%, var(--bottom-line)); }

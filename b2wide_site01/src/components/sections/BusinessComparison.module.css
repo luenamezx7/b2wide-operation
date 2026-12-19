@@ -27,20 +27,20 @@
   padding: clamp(26px, 3vw, 40px);
   border-radius: 28px;
   background:
-    radial-gradient(120% 80% at 100% 0%, #ff3f9f2e, transparent 60%),
+    radial-gradient(120% 80% at 100% 0%, #22a7ff2e, transparent 60%),
     radial-gradient(90% 70% at 0% 100%, #b9ef7518, transparent 60%),
-    #120a0f;
-  box-shadow: 0 0 0 1px #ff3f9f55, 0 40px 90px -40px #ff3f9f88, inset 0 1px 0 #ffffff1c;
+    #0a0f12;
+  box-shadow: 0 0 0 1px #22a7ff55, 0 40px 90px -40px #22a7ff88, inset 0 1px 0 #ffffff1c;
 }
-.withCard::before { content: ''; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(140deg, #ff3f9f, #ffffff22 40%, #b9ef75); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.withCard::before { content: ''; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(140deg, #22a7ff, #ffffff22 40%, #b9ef75); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .withCard .sideLabel { color: #fff; }
-.withCard .sideLabel svg { color: #ff80bc; }
-.withCard .sideHint { color: #e7b8cf; }
+.withCard .sideLabel svg { color: #47b4ff; }
+.withCard .sideHint { color: #9ad8ff; }
 .withList { display: grid; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
 .withList li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 16px; border: 1px solid #ffffff14; border-radius: 18px; background: #ffffff08; }
 .withList strong { display: block; color: #fff; font: 600 clamp(17px, 1.6vw, 20px)/1.25 var(--font-display); letter-spacing: -.02em; }
-.withList small { display: block; margin-top: 6px; color: #d9c3cf; font-size: 13.5px; line-height: 1.55; }
-.withIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #ff3f9f26; color: #ff80bc; }
+.withList small { display: block; margin-top: 6px; color: #1376ff; font-size: 13.5px; line-height: 1.55; }
+.withIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #22a7ff26; color: #47b4ff; }
 .withIcon[data-tone='1'] { background: #b9ef7522; color: #c6ef9c; }
 .withIcon[data-tone='2'] { background: #c9b5f622; color: #d5c1ff; }
 .withCheck { margin-top: 2px; color: #b9ef75; }
@@ -52,7 +52,7 @@
   mask-image: linear-gradient(100deg, #000 50%, transparent 88%), linear-gradient(to bottom, #000 60%, transparent 94%);
   mask-composite: intersect; }
 .hand img { object-fit: contain; filter: drop-shadow(0 30px 40px rgb(0 0 0 / 55%)); }
-.withSide::after { content: ''; position: absolute; z-index: 0; left: 18%; right: 18%; bottom: 4%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, #ff3f9f40, transparent); filter: blur(10px); pointer-events: none; }
+.withSide::after { content: ''; position: absolute; z-index: 0; left: 18%; right: 18%; bottom: 4%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, #22a7ff40, transparent); filter: blur(10px); pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .withCard { animation: offerFloat 6s ease-in-out infinite; }

@@ -62,7 +62,7 @@
 .guestActions { position: relative; display: flex; align-items: center; gap: 8px; }
 .accountLink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; flex: 0 0 auto; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--glass-control); font: 600 13px/1.4 var(--font-sans); color: var(--color-ink); transition: color 200ms, border-color 200ms; white-space: nowrap; }
 .accountLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* WhatsApp is the page's main action: the pink metallic pill (ui/metallic-cta). */
+.header [data-metallic-cta], .mobileDialog [data-metallic-cta] { --cta-face: linear-gradient(#eaffff, #c6ebff); color: #0a0c12; }
 .header .contactAction { flex: 0 0 auto; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .mobileContactAction { margin-top: 16px; justify-content: space-between; }
 .accountLink:hover { color: var(--color-ink); border-color: var(--glass-line-hover); }

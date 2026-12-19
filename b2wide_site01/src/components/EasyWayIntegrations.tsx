@@ -47,8 +47,8 @@ export function EasyWayIntegrations() {
     <div ref={ref} className={styles.diagram} data-integrations data-active={active || undefined} data-hot={hot ?? undefined}>
       <svg className={styles.web} viewBox="0 0 400 400" aria-hidden="true">
         <defs>
-          <radialGradient id="ezw-core" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ff3f9f" stopOpacity=".55" /><stop offset="1" stopColor="#ff3f9f" stopOpacity="0" /></radialGradient>
-          <linearGradient id="ezw-link" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff3f9f" /><stop offset=".5" stopColor="#c9b5f6" /><stop offset="1" stopColor="#b9ef75" /></linearGradient>
+          <radialGradient id="ezw-core" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#22a7ff" stopOpacity=".55" /><stop offset="1" stopColor="#22a7ff" stopOpacity="0" /></radialGradient>
+          <linearGradient id="ezw-link" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#22a7ff" /><stop offset=".5" stopColor="#c9b5f6" /><stop offset="1" stopColor="#b9ef75" /></linearGradient>
         </defs>
         <circle cx={C} cy={C} r="150" fill="url(#ezw-core)" className={styles.aura} />
         <g className={styles.orbitA}><circle cx={C} cy={C} r="108" className={styles.orbit} /></g>

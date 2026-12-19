@@ -33,7 +33,7 @@
 
 .dark {
   --color-canvas: #000000;
-  --color-ink: #f8f7f8;
+  --color-ink: #eaffff;
   --color-glass: rgba(0, 0, 0, 0.72);
   --color-glass-strong: rgba(0, 0, 0, 0.9);
   --color-card: #000000;
@@ -47,17 +47,17 @@
   --bg-elevated: #000000;
   --border: #303036;
   /* Legacy variable names retained for component compatibility; all resolve to pink. */
-  --purple-300: #ffaad8;
-  --purple-400: #ff3f9f;
-  --purple-500: #ff67b4;
-  --purple-600: #e6197d;
-  --purple-700: #ad125d;
-  --purple-900: #42132c;
-  --lime-300: #ffaad8;
-  --lime-400: #ff3f9f;
-  --lime-600: #e6197d;
+  --purple-300: #6dc5ff;
+  --purple-400: #22a7ff;
+  --purple-500: #47b4ff;
+  --purple-600: #1888ff;
+  --purple-700: #1376ff;
+  --purple-900: #132c42;
+  --lime-300: #6dc5ff;
+  --lime-400: #22a7ff;
+  --lime-600: #1888ff;
   --lime-glow: rgba(255, 255, 255, 0.16);
-  --text-primary: #f8f7f8;
+  --text-primary: #eaffff;
   --text-secondary: #bdbbc2;
   --text-muted: #99979f;
   --text-on-lime: #000000;
@@ -66,15 +66,15 @@
   --brand-lime-ink: #000000;
   --success: var(--brand-lime);
   --warning: #ffb020;
-  --error: #ff5c7a;
+  --error: #47b4ff;
   --info: #60a5fa;
-  --accent-pink: #ff3f9f;
+  --accent-pink: #22a7ff;
   /* Default highlight: a very light pink, used for text selection and focus accents. */
-  --highlight-soft: #ffe2f1;
-  --highlight-ink: #3a0a20;
+  --highlight-soft: #eaffff;
+  --highlight-ink: #0a203a;
   --gradient-hero: radial-gradient(65% 70% at 50% 0%, #000000 0%, #000000 42%, #000000 100%);
-  --gradient-brand: linear-gradient(125deg, #ff3f9f 0%, #ffaad8 55%, #ffffff 100%);
-  --gradient-lime: linear-gradient(125deg, #e6197d 0%, #ff67b4 58%, #ffffff 100%);
+  --gradient-brand: linear-gradient(125deg, #22a7ff 0%, #6dc5ff 55%, #ffffff 100%);
+  --gradient-lime: linear-gradient(125deg, #1888ff 0%, #47b4ff 58%, #ffffff 100%);
   --glow-purple: 0 0 40px rgba(255, 255, 255, 0.14);
   --glow-lime: 0 0 28px var(--lime-glow);
   --gradient-heading: linear-gradient(105deg, #ffffff, #d9d8dc);
@@ -88,7 +88,7 @@
   --pink-text: var(--purple-400);
   --yellow-text: var(--purple-300);
   --palette-cta: var(--lime-400);
-  --palette-cta-hover: #ff67b4;
+  --palette-cta-hover: #47b4ff;
   --palette-cta-ink: var(--text-on-lime);
   --palette-highlight: var(--text-primary);
   --palette-ink: var(--text-primary);
@@ -101,14 +101,14 @@
   --section-space: clamp(64px, 7vw, 104px);
   --surface-base: #ffffff;
   --surface-raised: #ffffff;
-  --surface-inset: #f7f4f7;
+  --surface-inset: #eaffff;
   --surface-line: rgb(0 0 0 / 14%);
   --surface-edge: rgb(255 255 255 / 90%);
   --surface-shadow: inset 0 1px 0 var(--surface-edge), 0 20px 60px -40px #00000045;
   --ambient-violet: rgb(255 255 255 / 5%);
   --ambient-blue: rgb(255 255 255 / 4%);
   --panel-ground: #ffffff;
-  --panel-alternate: #f7f4f7;
+  --panel-alternate: #eaffff;
   --panel-border: rgb(0 0 0 / 10%);
   --panel-rim: rgb(255 255 255 / 88%);
   --panel-halo: rgb(255 255 255 / 5%);
@@ -118,7 +118,7 @@
   --atmosphere-rim: rgb(255 255 255 / 10%);
   --hero-light-source: rgb(255 255 255 / 95%);
   --hero-light-glow: rgb(255 255 255 / 30%);
-  --electric-blue: #ff3f9f;
+  --electric-blue: #22a7ff;
   --type-section: clamp(34px, 4.4vw, 60px);
   --type-subheading: clamp(23px, 2.6vw, 32px);
   --type-body: 16px;
@@ -162,8 +162,8 @@
     inset 0 0 44px rgb(255 255 255 / 18%);
   --action-glass-background: linear-gradient(125deg, #ffffff80, #ffffff18 70%), rgb(255 255 255 / 5%);
   --action-glass-border: rgb(255 255 255 / 22%);
-  --action-lit-background: radial-gradient(ellipse at 50% 0%, #ffffff66, transparent 72%), linear-gradient(115deg, #e6197de8, #ad125df2 65%, #42132cf2);
-  --metallic-veil: linear-gradient(110deg, #e6197de6 0%, #000000e6 100%);
+  --action-lit-background: radial-gradient(ellipse at 50% 0%, #ffffff66, transparent 72%), linear-gradient(115deg, #1888ffe8, #1376fff2 65%, #132c42f2);
+  --metallic-veil: linear-gradient(110deg, #1888ffe6 0%, #000000e6 100%);
   --metallic-static-base: var(--visor-gradient);
   --metallic-static-veil: var(--action-gradient);
   --metallic-inner-shadow: #00000055;
@@ -237,7 +237,7 @@
   --atmosphere-rim: rgb(255 255 255 / 10%);
   --hero-light-source: rgb(255 255 255 / 52%);
   --hero-light-glow: rgb(255 255 255 / 28%);
-  --electric-blue: #ffaad8;
+  --electric-blue: #6dc5ff;
   --nex-pink: var(--visor-lilac);
   --nex-pink-hot: var(--visor-lilac);
   --nex-purple: var(--visor-violet);
@@ -256,7 +256,7 @@
   --metallic-inner-shadow: #00000055;
   --header-brand: var(--palette-ink);
   --header-glass-background: linear-gradient(125deg, #ffffff0f, transparent 52%), rgb(0 0 0 / 88%);
-  --header-glass-border: rgb(248 247 248 / 18%);
+  --header-glass-border: rgb(234 255 255 / 18%);
   --header-glass-filter: blur(8px) saturate(110%);
   --header-glass-shadow:
     inset 0 1px 0 #ffffff40,
@@ -1047,7 +1047,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
   --surface-glass: color-mix(in srgb, var(--palette-surface) 96%, transparent); --reading-glass: var(--surface-glass); --field-surface: var(--palette-surface);
   --panel-ground: var(--bg-card); --panel-alternate: var(--bg-elevated); --panel-border: var(--palette-border);
   --text-secondary: var(--palette-muted); --text-tertiary: var(--text-secondary); --muted-foreground: var(--palette-muted);
-  --border: #453747; --input: var(--palette-border); --ring: var(--palette-highlight);
+  --border: #374745; --input: var(--palette-border); --ring: var(--palette-highlight);
   --primary: var(--palette-action); --primary-foreground: var(--palette-ink); --secondary: var(--palette-surface);
   --accent: var(--bg-elevated); --accent-foreground: var(--palette-ink); --muted: var(--bg-card);
   --display-rose: var(--palette-ink); --display-purple: var(--palette-ink);
@@ -1061,7 +1061,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 /* The hero is the exception to the page-wide heading gradient: only its changing word glows. */
 .landing-page .hero-heading { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
 .landing-page .hero-heading .hero-title-line { color: #fff; -webkit-text-fill-color: #fff; }
-.landing-page .hero-heading [data-typing-word] > span:first-child { color: #ff67b4; -webkit-text-fill-color: #ff67b4; }
+.landing-page .hero-heading [data-typing-word] > span:first-child { color: #47b4ff; -webkit-text-fill-color: #47b4ff; }
 .landing-page .hero-heading [data-typing-word] .cursor { -webkit-text-fill-color: initial; }
 /* White highlights stay readable on the hero's dark background. */
 .hero-heading [data-accent-word] [data-blur-letter] { color: var(--heading-letter-color); }
@@ -1147,7 +1147,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 .landing-hero .hero-heading [data-typing-word] { text-align: center; }
 .landing-hero .hero-actions { justify-content: center; align-items: center; margin: 28px auto 0; }
 .hero-secondary-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 0; color: #fff; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
-.hero-secondary-action:focus-visible { outline: 2px solid #ff74bd; outline-offset: 6px; }
+.hero-secondary-action:focus-visible { outline: 2px solid #47b4ff; outline-offset: 6px; }
 @media (min-width: 768px) and (max-width: 1099px) { .landing-hero .hero-heading { font-size: clamp(38px, 6vw, 60px); } }
 @media (max-width: 767px) { .landing-hero .hero-container { padding-top: 112px; gap: 36px; } .landing-hero .hero-heading { font-size: clamp(34px, 8.7vw, 54px); } .landing-hero .hero-actions { width: 100%; } .landing-hero .hero-actions > :first-child { min-width: 0; width: 100%; } }
 

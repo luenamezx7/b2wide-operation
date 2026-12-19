@@ -1,4 +1,4 @@
-.section { --color-ink: #000; --text-secondary: #54545a; --palette-cta: #ff2994; --palette-cta-ink: #000; position: relative; overflow: clip; min-height: 100svh; padding: clamp(80px, 10vw, 144px) 24px; background: #f8f8fa; color: #000; color-scheme: light; scroll-margin-top: 104px; }
+.section { --color-ink: #000; --text-secondary: #54545a; --palette-cta: #1e99ff; --palette-cta-ink: #000; position: relative; overflow: clip; min-height: 100svh; padding: clamp(80px, 10vw, 144px) 24px; background: #f8f8fa; color: #000; color-scheme: light; scroll-margin-top: 104px; }
 .inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "copy visual" "action visual"; align-items: center; column-gap: clamp(40px, 6vw, 88px); row-gap: 28px; width: min(100%, 1160px); margin-inline: auto; }
 .copy { grid-area: copy; align-self: end; min-width: 0; }
 .action { grid-area: action; align-self: start; }
@@ -7,13 +7,13 @@
 .description { max-width: 44ch; margin-top: 24px; font-size: 16px; line-height: 1.75; color: #54545a; }
 .uses { display: grid; gap: 12px; padding: 0; margin: 28px 0 0; list-style: none; font-size: 14px; line-height: 1.5; }
 .uses li { display: flex; align-items: baseline; gap: 12px; }
-.uses li::before { content: ''; flex: 0 0 5px; height: 5px; border-radius: 50%; background: #ff2994; }
+.uses li::before { content: ''; flex: 0 0 5px; height: 5px; border-radius: 50%; background: #1e99ff; }
 .example { grid-area: visual; display: grid; justify-items: center; gap: 24px; min-width: 0; }
 .mockups { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1 / 1.08; }
 .phoneAnchor { position: absolute; top: 20px; left: 50%; width: min(49%, 252px); transform: translateX(-50%); }
 .phoneMotion { width: 100%; transform-origin: 50% 70%; }
 .leftPhone { z-index: 1; --preview-bg: #eaf0e8; --avatar-bg: #ceddc7; }
-.rightPhone { z-index: 2; --preview-bg: #f2e8ef; --avatar-bg: #e9c7da; }
+.rightPhone { z-index: 2; --preview-bg: #eaffff; --avatar-bg: #c6ebff; }
 .centerPhone { z-index: 3; }
 .phoneAnchor :global([data-iphone15pro]) {
   border-radius: 16% / 7.7%;

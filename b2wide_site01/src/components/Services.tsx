@@ -22,7 +22,7 @@ import styles from './Services.module.css';
  * resuming continues from the same point instead of skipping slides.
  */
 
-const waveColors = ['#ff3f9f', '#ffb8db', '#e92387', '#ff70b7'] as const;
+const waveColors = ['#22a7ff', '#9ad8ff', '#1e99ff', '#47b4ff'] as const;
 const SLIDE_MS = 4800;
 
 const slides = [

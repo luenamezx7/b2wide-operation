@@ -26,7 +26,7 @@ const subscribeReducedMotion = (onChange: () => void) => {
 };
 const getReducedMotion = () => motionMedia('(prefers-reduced-motion: reduce)').matches;
 const avatarWord = { pt: 'Presença', en: 'Presence', es: 'Presencia' } as const;
-// Wide value range inside the brand pink (deep magenta → hot pink → blush)
+// Wide value range inside the brand blue palette
 // so the moving spots read clearly inside the letters.
 const presenceColors: [number, number, number][] = [
   [176 / 255, 10 / 255, 94 / 255], [1, 63 / 255, 159 / 255],
@@ -77,7 +77,7 @@ export const Hero = forwardRef<HTMLElement, { className?: string }>(function Her
       <motion.div className="hero-container" data-hero-scroll>
         <div className="hero-copy">
            <p className={styles.eyebrow} data-hero-enter>
-             <GlowingBadge variant="neutral" className={styles.eyebrowBadge} dotColor="#ff3f9f" glowColor="rgb(255 63 159 / 28%)">{t('GESTÃO · ATENDIMENTO · PRESENÇA DIGITAL')}</GlowingBadge>
+             <GlowingBadge variant="neutral" className={styles.eyebrowBadge} dotColor="#22a7ff" glowColor="rgb(34 167 255 / 28%)">{t('GESTÃO · ATENDIMENTO · PRESENÇA DIGITAL')}</GlowingBadge>
            </p>
              <h1 id="hero-title" data-heading-static data-hero-enter className="hero-heading">
                <span className="hero-title-line">{heroSentence[locale][0]}<span className={styles.titleAccent}>{heroSentence[locale][1]}</span>{heroSentence[locale][2]}</span>{' '}

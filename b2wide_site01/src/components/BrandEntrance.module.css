@@ -52,7 +52,7 @@
 /* The light band is as wide as the logo and travels from fully left to fully right. */
 .shine i {
   position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 22%, rgb(255 190 224 / 55%) 40%, #fff 50%, rgb(255 190 224 / 55%) 60%, transparent 78%);
+  background: linear-gradient(105deg, transparent 22%, rgb(154 216 255 / 55%) 40%, #fff 50%, rgb(154 216 255 / 55%) 60%, transparent 78%);
   will-change: transform;
   animation: brand-shine 1300ms cubic-bezier(.45, 0, .25, 1) 850ms both;
 }

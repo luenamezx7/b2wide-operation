@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils';
 import { MetallicShaderMount, type MetallicShaderUniforms } from './metallic-button';
 import styles from './metallic-cta.module.css';
 
-/** Site pink (#ff3f9f) run through the shared metallic shader: dark rose bands, white sheen. */
-const PINK_METAL: MetallicShaderUniforms = {
-  colorBack: '#c81a72', colorTint: '#ffe3f1', repetition: 4, softness: 0.5, angle: 45,
+/** Site blue (#22a7ff) run through the shared metallic shader: dark blue bands, white sheen. */
+const BLUE_METAL: MetallicShaderUniforms = {
+  colorBack: '#1376ff', colorTint: '#eaffff', repetition: 4, softness: 0.5, angle: 45,
   scale: 8, distortion: 0, shiftRed: 0.3, shiftBlue: 0,
 };
 const SPEED = { idle: 0.35, hover: 0.9, press: 1.6 };
@@ -20,7 +20,7 @@ export interface MetallicCtaProps extends AnchorHTMLAttributes<HTMLAnchorElement
 }
 
 /**
- * A raised pink pill whose rim is a live metallic ring (WebGL), with a ripple on press.
+ * A raised blue pill whose rim is a live metallic ring (WebGL), with a ripple on press.
  * It renders a real link, so it works as the WhatsApp call to action anywhere.
  */
 export const MetallicCta = forwardRef<HTMLAnchorElement, MetallicCtaProps>(function MetallicCta({ href, children, shape = 'pill', className, onPointerDown, ...props }, forwardedRef) {
@@ -46,7 +46,7 @@ export const MetallicCta = forwardRef<HTMLAnchorElement, MetallicCtaProps>(funct
       const start = () => {
         idle = undefined;
         if (!visible || document.hidden || mount) return;
-        mount = new MetallicShaderMount(rim, PINK_METAL, speed());
+        mount = new MetallicShaderMount(rim, BLUE_METAL, speed());
         rim.dataset.renderMode = 'webgl';
       };
       idle = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(start, { timeout: 2000 }) : window.setTimeout(start, 600);

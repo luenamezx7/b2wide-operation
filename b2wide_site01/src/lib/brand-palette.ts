@@ -4,13 +4,13 @@ export const SITE_PALETTE = {
   surface: '#110e15',
   card: '#19151d',
   elevated: '#28212c',
-  border: '#453747',
-  action: '#e6197d',
-  actionHover: '#ff3f9f',
-  cta: '#ff3f9f',
-  highlight: '#fbf7fa',
-  ink: '#fbf7fa',
-  muted: '#c9bbc9',
+  border: '#374745',
+  action: '#1888ff',
+  actionHover: '#22a7ff',
+  cta: '#22a7ff',
+  highlight: '#eaffff',
+  ink: '#eaffff',
+  muted: '#1376ff',
 } as const;
 
 export const VISOR_PALETTE = {

@@ -91,7 +91,7 @@ export default function GradualBlur({
   saturation = 1,
   tint = 'transparent',
   bloom = 0,
-  bloomColor = 'var(--visor-lilac, #ffaad8)',
+  bloomColor = 'var(--visor-lilac, #6dc5ff)',
   autoHide = false,
   scrollSpring = false,
   container,

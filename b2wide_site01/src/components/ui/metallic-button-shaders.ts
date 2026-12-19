@@ -1,4 +1,4 @@
-// Shader supplied for MetallicButton; pink/violet tint replaces the silver finish.
+// Shader supplied for MetallicButton; blue tint replaces the silver finish.
 export const VERTEX_SHADER = `#version 300 es
 precision mediump float;
 layout(location = 0) in vec4 a_position;
@@ -147,10 +147,10 @@ void main(){
   float b=getColorChanges(color1.b,color2.b,stripe_b,w,blur+fwidth(stripe_b),bump,u_colorTint.b);
   vec3 color=vec3(r,g,b);
   // Keep the supplied reflections but color the metal with the B2WIDE palette.
-  vec3 finish=mix(u_colorTint.rgb,vec3(.55,.18,.89),smoothstep(.25,.75,uv.x));
+  vec3 finish=mix(u_colorTint.rgb,vec3(.07,.46,1.),smoothstep(.25,.75,uv.x));
   float luminance=dot(color,vec3(.299,.587,.114));
   color=mix(finish*.38,finish,luminance);
-  color=mix(color,vec3(1.,.79,.93),pow(luminance,8.)*.58);
+  color=mix(color,vec3(.92,1.,1.),pow(luminance,8.)*.58);
   color*=opacity;
   vec3 bgColor=u_colorBack.rgb*u_colorBack.a;
   color+=bgColor*(1.-opacity);

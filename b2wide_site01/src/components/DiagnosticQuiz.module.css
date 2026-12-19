@@ -1,6 +1,6 @@
 /* Diagnostic quiz: bottom sheet on phones, centred panel on larger screens. */
 .dialog {
-  --quiz-pink: var(--lime-400, #ff3f9f);
+  --quiz-pink: var(--lime-400, #22a7ff);
   --quiz-lime: #d9fe9a;
   --quiz-line: rgb(255 255 255 / 12%);
   width: min(560px, 100% - 48px);
@@ -31,7 +31,7 @@
 .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 16px 24px 0; }
 .progress span { height: 4px; border-radius: 99px; background: rgb(255 255 255 / 12%); transition: background-color 300ms ease; }
 .progress span[data-state='done'] { background: rgb(255 255 255 / 55%); }
-.progress span[data-state='current'] { background: var(--quiz-pink); box-shadow: 0 0 12px rgb(255 63 159 / 55%); }
+.progress span[data-state='current'] { background: var(--quiz-pink); box-shadow: 0 0 12px rgb(34 167 255 / 55%); }
 
 .body { flex: 1 1 auto; min-height: 0; padding: 22px 24px 8px; overflow-y: auto; overscroll-behavior: contain; animation: stepIn 600ms var(--spring-snappy, ease-out) both; }
 .step { margin: 0 0 8px; color: rgb(244 245 242 / 56%); font-size: 13px; font-weight: 500; }
@@ -40,7 +40,7 @@
 .options { display: grid; gap: 10px; }
 .option { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid var(--quiz-line); border-radius: 16px; background: rgb(255 255 255 / 4%); color: inherit; font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease; overflow-wrap: anywhere; }
 .option:hover { border-color: rgb(255 255 255 / 28%); background: rgb(255 255 255 / 8%); }
-.option[aria-pressed='true'] { border-color: var(--quiz-pink); background: rgb(255 63 159 / 12%); }
+.option[aria-pressed='true'] { border-color: var(--quiz-pink); background: rgb(34 167 255 / 12%); }
 .letter { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 9px; color: rgb(244 245 242 / 72%); font-size: 12px; font-weight: 700; }
 .option[aria-pressed='true'] .letter { border-color: var(--quiz-pink); background: var(--quiz-pink); color: #fff; }
 
@@ -62,8 +62,8 @@
 .ghost:disabled { opacity: .35; cursor: default; }
 .skip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: rgb(244 245 242 / 72%); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 28%); text-underline-offset: 4px; transition: color 180ms ease, text-decoration-color 180ms ease; }
 .skip:hover { color: #fff; text-decoration-color: currentColor; }
-.primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--quiz-pink); color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; box-shadow: 0 10px 30px rgb(255 63 159 / 35%); transition: box-shadow 200ms ease, filter 200ms ease; }
-.primary:hover { filter: brightness(1.06); box-shadow: 0 12px 36px rgb(255 63 159 / 48%); }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--quiz-pink); color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; box-shadow: 0 10px 30px rgb(34 167 255 / 35%); transition: box-shadow 200ms ease, filter 200ms ease; }
+.primary:hover { filter: brightness(1.06); box-shadow: 0 12px 36px rgb(34 167 255 / 48%); }
 
 :is(.close, .option, .ghost, .skip, .primary):focus-visible, .heading:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .heading:focus:not(:focus-visible) { outline: none; }

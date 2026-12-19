@@ -6,7 +6,7 @@
 .digit:first-child { -webkit-mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); }
 .digit:last-child { -webkit-mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); }
 
-.kicker { margin: 8px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #ff3f9f; }
+.kicker { margin: 8px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #22a7ff; }
 .title { margin: 14px 0 0; font: 900 clamp(30px, 5vw, 52px)/1.05 var(--font-display), sans-serif; letter-spacing: -.035em; color: #f8f8fa; }
 .lead { max-width: 46ch; margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #babac2; }
 .path { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 20px 0 0; font-size: 13px; color: #8d8d97; }

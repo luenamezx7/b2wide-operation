@@ -10,8 +10,8 @@
   --glass-line: rgb(255 255 255 / 14%);
   --ink: #f4f4f6;
   --ink-muted: #c4c4cc;
-  --pink: #ff3f9f;
-  --pink-soft: #ffaad8;
+  --pink: #22a7ff;
+  --pink-soft: #6dc5ff;
   position: relative;
   isolation: isolate;
   color: var(--ink);
@@ -35,11 +35,11 @@
   --card-foreground: var(--ink);
   --field-surface: rgb(255 255 255 / 7%);
   --panel-ground: transparent;
-  --destructive: #ffb3c1;
-  --destructive-foreground: #ffb3c1;
+  --destructive: #9ad8ff;
+  --destructive-foreground: #9ad8ff;
   scrollbar-color: #55555f transparent;
 }
-.shell ::selection { background: #ff3f9f66; color: #fff; }
+.shell ::selection { background: #22a7ff66; color: #fff; }
 
 .shell[data-auth-shell='fixed'] { height: 100dvh; overflow: hidden; }
 .shell[data-auth-shell='scroll'] { --sheet-width: 720px; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -139,7 +139,7 @@
   color: var(--ink-muted);
 }
 .sheet :global(.page-tab:hover) { border-color: rgb(255 255 255 / 30%); background: rgb(255 255 255 / 8%); color: #fff; }
-.sheet :global(.page-tab[aria-current='page']) { border-color: var(--pink-soft); background: rgb(255 63 159 / 14%); color: #fff; }
+.sheet :global(.page-tab[aria-current='page']) { border-color: var(--pink-soft); background: rgb(34 167 255 / 14%); color: #fff; }
 .sheet :global(.page-tab:focus-visible) { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
 @media (max-width: 767px) {
   .sheet :global(.legal-document) { padding: 20px; }

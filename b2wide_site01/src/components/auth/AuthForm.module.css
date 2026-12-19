@@ -35,9 +35,9 @@
 }
 .pill::placeholder { color: #a3a3ad; opacity: 1; }
 .pill:hover:not(:disabled, [readonly]) { border-color: rgb(255 255 255 / 26%); }
-.pill:focus { outline: none; border-color: var(--pink-soft); box-shadow: 0 0 0 3px rgb(255 63 159 / 28%); }
+.pill:focus { outline: none; border-color: var(--pink-soft); box-shadow: 0 0 0 3px rgb(34 167 255 / 28%); }
 .pill[readonly] { opacity: .8; }
-.pill[aria-invalid='true'] { border-color: #ff8fa8; box-shadow: 0 0 0 3px rgb(255 90 130 / 18%); }
+.pill[aria-invalid='true'] { border-color: #6dc5ff; box-shadow: 0 0 0 3px rgb(71 180 255 / 18%); }
 .pill:-webkit-autofill, .pill:-webkit-autofill:hover, .pill:-webkit-autofill:focus {
   -webkit-text-fill-color: #fff;
   -webkit-box-shadow: 0 0 0 1000px #26262d inset;
@@ -87,13 +87,13 @@
 .submit:focus-visible, .secondary:focus-visible, .textButton:focus-visible, .reveal:focus-visible, .brand:focus-visible, .footer a:focus-visible { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
 
 /* Mensagens */
-.error { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 16px; border: 1px solid rgb(255 143 168 / 35%); border-radius: 18px; background: rgb(255 63 120 / 10%); font-size: 13px; line-height: 1.45; color: #ffc2cf; }
+.error { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 16px; border: 1px solid rgb(109 197 255 / 35%); border-radius: 18px; background: rgb(34 167 255 / 10%); font-size: 13px; line-height: 1.45; color: #9ad8ff; }
 .error svg { flex-shrink: 0; margin-top: 1px; }
 .message { margin: 0; padding: 12px 16px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 18px; background: rgb(255 255 255 / 5%); font-size: 13px; line-height: 1.45; color: #e4e4ea; }
 .recipient { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
 .recipient strong { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
 .sent { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.sentIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: rgb(255 63 159 / 14%); color: var(--pink-soft); }
+.sentIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: rgb(34 167 255 / 14%); color: var(--pink-soft); }
 
 /* Código de 6 dígitos no mesmo material */
 .code [role='group'] > div { border-radius: 16px; }

@@ -150,7 +150,7 @@ export function ManagementPreview() {
               </figcaption>
               <svg viewBox={`0 0 ${W} ${H}`} className={styles.chart} role="img" aria-label={t(area === 0 ? 'Gráfico de novos clientes por semana' : area === 1 ? 'Gráfico de vendas por mês' : 'Gráfico de receitas e despesas por mês')} preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id={`g${gradientId}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff3f9f" stopOpacity=".42" /><stop offset="1" stopColor="#ff3f9f" stopOpacity="0" /></linearGradient>
+                  <linearGradient id={`g${gradientId}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#22a7ff" stopOpacity=".42" /><stop offset="1" stopColor="#22a7ff" stopOpacity="0" /></linearGradient>
                   <linearGradient id={`b${gradientId}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d9fe9a" /><stop offset="1" stopColor="#7fae45" /></linearGradient>
                 </defs>
                 {[.25, .5, .75].map(f => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className={styles.gridLine} />)}

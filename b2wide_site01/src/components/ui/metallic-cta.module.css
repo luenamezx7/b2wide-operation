@@ -1,6 +1,6 @@
-/* Raised pink pill: a 2px metallic ring (WebGL canvas, CSS fallback) around a pink face. */
+/* Raised blue pill: a 2px metallic ring (WebGL canvas, CSS fallback) around a blue face. */
 .cta {
-  --cta-pink: #ff3f9f;
+  --cta-blue: #22a7ff;
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 22px; border-radius: 999px;
@@ -9,19 +9,19 @@
   box-shadow:
     0 1px 0 rgb(255 255 255 / 12%),
     0 2px 3px rgb(0 0 0 / 45%),
-    0 12px 26px -12px rgb(255 63 159 / 70%);
+    0 12px 26px -12px rgb(34 167 255 / 70%);
   transform: translateY(0);
   transition: transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms cubic-bezier(.22, 1, .36, 1);
 }
-.cta:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / 14%), 0 3px 5px rgb(0 0 0 / 45%), 0 16px 32px -12px rgb(255 63 159 / 85%); }
-.cta:active { transform: translateY(1px); box-shadow: 0 1px 0 rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 50%), 0 6px 14px -10px rgb(255 63 159 / 60%); transition-duration: 110ms; }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / 14%), 0 3px 5px rgb(0 0 0 / 45%), 0 16px 32px -12px rgb(34 167 255 / 85%); }
+.cta:active { transform: translateY(1px); box-shadow: 0 1px 0 rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 50%), 0 6px 14px -10px rgb(34 167 255 / 60%); transition-duration: 110ms; }
 .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .icon { width: 44px; min-height: 44px; height: 44px; padding: 0; }
 
 .rim {
   position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(135deg, #ffd3ea 0%, #c81a72 30%, #ff9ccd 52%, #8f0f50 74%, #ffc2e1 100%);
+  background: linear-gradient(135deg, #c6ebff 0%, #1376ff 30%, #6dc5ff 52%, #1376ff 74%, #9ad8ff 100%);
 }
 .rim canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; }
 
@@ -29,8 +29,8 @@
   position: absolute; inset: 2px; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none;
   background:
     radial-gradient(120% 90% at 50% -20%, rgb(255 255 255 / 38%) 0%, rgb(255 255 255 / 0%) 55%),
-    linear-gradient(180deg, #ff63b2 0%, var(--cta-pink) 52%, #e52b88 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), inset 0 -2px 4px rgb(120 0 60 / 35%);
+    var(--cta-face, linear-gradient(180deg, #47b4ff 0%, var(--cta-blue) 52%, #1376ff 100%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), inset 0 -2px 4px rgb(0 60 120 / 35%);
 }
 
 .label { position: relative; display: inline-flex; align-items: center; gap: 8px; }

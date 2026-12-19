@@ -42,7 +42,7 @@
 .button[data-pressed='true'] .circle, .button[data-fill-on-hover='true']:focus-visible .circle { background: var(--btn-fill-bg-hover); color: var(--btn-arrow-hover); }
 .button[data-pressed='true'] .enteringArrow, .button[data-fill-on-hover='true']:focus-visible .enteringArrow { transform: translateX(0) scale(1); }
 .button[data-pressed='true'] .leavingArrow, .button[data-fill-on-hover='true']:focus-visible .leavingArrow { transform: translateX(170%) scale(0); }
-.button:focus-visible { outline: 2px solid var(--palette-highlight, #ff74bd); outline-offset: 4px; }
+.button:focus-visible { outline: 2px solid var(--palette-highlight, #47b4ff); outline-offset: 4px; }
 @media (hover: hover) {
   .button[data-fill-on-hover='true']:hover .fill { clip-path: inset(0 round 999px); background: var(--btn-fill-bg-hover); }
   .button[data-fill-on-hover='true']:hover .fillLabel { clip-path: inset(0); color: var(--btn-fill-text-hover); }

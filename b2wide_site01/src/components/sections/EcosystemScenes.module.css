@@ -87,7 +87,7 @@
 /* ---------- NFC: Google review plate ---------- */
 .nfc { display: flex; align-items: center; }
 .nfcPlate { position: absolute; left: 2%; top: 50%; width: 46%; aspect-ratio: 1; overflow: hidden; border-radius: 2cqi; box-shadow: 0 30px 50px -24px #000, 0 0 0 1px #ffffff22; transform: translateY(-50%) rotate(-6deg); }
-.ring { position: absolute; left: 44%; top: 44%; width: 16cqi; height: 16cqi; border: 2px solid #ff3f9f; border-radius: 50%; opacity: 0; pointer-events: none; }
+.ring { position: absolute; left: 44%; top: 44%; width: 16cqi; height: 16cqi; border: 2px solid #22a7ff; border-radius: 50%; opacity: 0; pointer-events: none; }
 .ringOuter { left: 41%; top: 41%; width: 22cqi; height: 22cqi; }
 .nfcPhone { position: absolute; right: 6%; top: 50%; width: 38%; aspect-ratio: 9 / 18.5; overflow: hidden; border: 1.2cqi solid #111; border-radius: 6cqi; background: #fff; translate: 0 -50%; box-shadow: 0 30px 50px -24px #000; }
 .review { display: flex; flex-direction: column; gap: 1.2cqi; height: 100%; padding: 7cqi 2.6cqi 2.6cqi; color: #202124; font-size: 1.9cqi; }
@@ -104,9 +104,9 @@
 .reviewItem small { color: #5f6368; }
 .reviewAvatar { position: relative; flex-shrink: 0; width: 4.6cqi; height: 4.6cqi; overflow: hidden; border-radius: 50%; }
 .nfcNotice { position: absolute; left: 6%; bottom: 4%; display: flex; align-items: center; gap: 2cqi; padding: 2cqi 3cqi; border: 1px solid #ffffff2a; border-radius: 3cqi; background: #141414e8; color: #f4f2ef; font-size: 2.2cqi; backdrop-filter: blur(8px); }
-.nfcNotice svg { color: #ff3f9f; }
+.nfcNotice svg { color: #22a7ff; }
 .nfcNotice > span { display: grid; }
-.nfcNotice small { color: #a9a4a6; font-size: 1.8cqi; }
+.nfcNotice small { color: #1376ff; font-size: 1.8cqi; }
 
 /* ---------- Portfolio: Lia Moraes ---------- */
 .portfolio { display: flex; align-items: flex-end; padding-bottom: 4%; }

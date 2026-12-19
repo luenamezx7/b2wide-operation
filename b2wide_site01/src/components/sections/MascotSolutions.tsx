@@ -10,7 +10,7 @@ import styles from './MascotSolutions.module.css';
 import { useLocale } from '@/lib/locale';
 
 const SUPPORT_CARDS = [
-  { id: 'conversation', bg: '#ff168d', ink: '#000000', muted: '#4a0026', kicker: 'Primeira conversa', title: 'Vamos entender seu negócio.', description: 'Converse com a B2WIDE para escolher o que faz sentido para você.' },
+  { id: 'conversation', bg: '#1888ff', ink: '#000000', muted: '#00264a', kicker: 'Primeira conversa', title: 'Vamos entender seu negócio.', description: 'Converse com a B2WIDE para escolher o que faz sentido para você.' },
   { id: 'human', bg: '#ffffff', ink: '#111111', muted: '#5c5c63', kicker: 'Atendimento', title: 'Gente de verdade do outro lado.', description: 'Você fala com a equipe da B2WIDE pelo WhatsApp, sem fila de robô.' },
   { id: 'guidance', bg: '#000000', ink: '#ffffff', muted: '#b3b3b8', kicker: 'Placas', title: 'Orientação para usar sua placa.', description: 'Conte com a equipe para entender o acesso pelo NFC e QR Code.' },
   { id: 'scope', bg: '#7c3aed', ink: '#ffffff', muted: '#e3d6ff', kicker: 'Clareza', title: 'Tudo combinado antes de começar.', description: 'Escopo, etapas e valores alinhados com você, sem surpresa no caminho.' },

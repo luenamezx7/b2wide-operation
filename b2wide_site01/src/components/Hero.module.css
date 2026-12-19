@@ -5,8 +5,8 @@
 
 .titleAccent {
   font-style: italic;
-  color: #ff67b4;
-  -webkit-text-fill-color: #ff67b4;
+  color: #47b4ff;
+  -webkit-text-fill-color: #47b4ff;
 }
 
 .eyebrow {
@@ -90,7 +90,7 @@
   font: 800 clamp(88px, 10vw, 144px)/1.1 var(--font-display);
   letter-spacing: -.05em;
   white-space: nowrap;
-  color: #ffaad8;
+  color: #6dc5ff;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }

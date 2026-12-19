@@ -5,12 +5,12 @@
 .copy p { max-width: 55ch; color: var(--palette-muted); line-height: 1.7; }
 .copy :global(.btn-primary-nex) { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 18px; border-radius: 12px; }
 /* Replica of the client screen of the B2WIDE change panel (painel-placas-nfc, /painel). */
-.preview { --p-brand: #ff2d95; --p-card: #141416; --p-card2: #1b1b1f; --p-line: #2a2a30; --p-muted: #a1a1aa; overflow: hidden; border: 1px solid var(--glass-line); border-radius: 24px; background: #0a0a0b radial-gradient(520px 300px at 90% -10%, #ff2d9524, transparent 60%); color: #f4f4f5; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.45; box-shadow: var(--glass-shadow); }
+.preview { --p-brand: #1e99ff; --p-card: #141416; --p-card2: #1b1b1f; --p-line: #2a2a30; --p-muted: #a1a1aa; overflow: hidden; border: 1px solid var(--glass-line); border-radius: 24px; background: #0a0a0b radial-gradient(520px 300px at 90% -10%, #1e99ff24, transparent 60%); color: #f4f4f5; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.45; box-shadow: var(--glass-shadow); }
 .panelTop { display: flex; align-items: center; gap: 12px; margin: 12px; padding: 8px 9px 8px 16px; border: 1px solid var(--p-line); border-radius: 18px; background: #141416cc; }
 .wordmark { color: #fff; font-size: 21px; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
 .wordmark span { font-weight: 300; }
 .wordmark b { font-weight: 900; }
-.pill { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; padding: 4px 10px; border: 1px solid #ff2d958c; border-radius: 99px; background: #ff2d951f; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; padding: 4px 10px; border: 1px solid #1e99ff8c; border-radius: 99px; background: #1e99ff1f; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--p-brand); }
 .ghostButton { padding: 5px 11px; border: 1px solid var(--p-line); border-radius: 99px; background: var(--p-card2); font-size: 12px; font-weight: 700; }
 .panelBody { display: grid; gap: 12px; padding: 0 16px 16px; }

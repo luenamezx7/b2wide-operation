@@ -19,7 +19,7 @@ export function Ecosystem() {
   // eyebrow dot, index and a static corner light. Slight tonal steps keep the
   // stacked edges readable against each other.
   const accents: Record<string, string> = {
-    site: '#ff78bb', menu: 'var(--brand-lime)', nfc: '#ff3f9f', portfolio: '#cbbcf5', landing: '#f6e3a1', widechat: '#9fd3f5', suporte: 'var(--brand-lime)',
+    site: '#47b4ff', menu: 'var(--brand-lime)', nfc: '#22a7ff', portfolio: '#cbbcf5', landing: '#f6e3a1', widechat: '#9fd3f5', suporte: 'var(--brand-lime)',
   };
   const surfaces = ['#111111', '#151515', '#121212', '#161616', '#111111', '#141414', '#121212'];
   const cards = chapters.map((solution: Solution, index) => ({

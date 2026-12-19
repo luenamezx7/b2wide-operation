@@ -28,10 +28,10 @@
 .securityLink:hover, .privacyContent a:hover { text-decoration: underline; }
 .securityLink:focus-visible, .privacyContent a:focus-visible { outline: 2px solid var(--pink-soft); outline-offset: 3px; border-radius: 6px; }
 .privacyContent p { padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 10%); font-size: 14px; line-height: 1.7; }
-.loadError { display: flex; gap: 12px; padding: 20px; color: #ffc2cf; }
+.loadError { display: flex; gap: 12px; padding: 20px; color: #9ad8ff; }
 .loadError > svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .loadError strong { color: #fff; }
-.loadError p { margin-top: 4px; font-size: 14px; line-height: 1.5; color: #ffc2cf; }
+.loadError p { margin-top: 4px; font-size: 14px; line-height: 1.5; color: #9ad8ff; }
 .content > :global(button) { margin-top: 16px; }
 @media (max-width: 420px) {
   .cardHead { flex-wrap: wrap; }

@@ -6,7 +6,7 @@
   margin-top: clamp(40px, 6vw, 72px);
   pointer-events: none;
 }
-.cue[data-tone='dark'] { --cue: rgb(18 13 16 / 48%); }
+.cue[data-tone='dark'] { --cue: rgb(13 16 18 / 48%); }
 .cue svg { overflow: visible; animation: cueBob 2.2s cubic-bezier(.45, 0, .55, 1) infinite; animation-play-state: paused; }
 .cue[data-active='true'] svg { animation-play-state: running; }
 .cue path { stroke: var(--cue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

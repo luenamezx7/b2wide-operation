@@ -26,9 +26,9 @@ h1{margin:0 0 8px;font-size:clamp(24px,2.4vw,28px);font-weight:650;line-height:1
 p{margin:0;color:#c4c4cc;text-wrap:pretty}
 #challenge{min-height:70px;margin:24px 0 16px}
 #status{min-height:46px;font-size:14px}
-button{display:inline-flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;padding:0 22px;border:0;border-radius:999px;background:#ff3f9f;color:#fff;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;transition:filter 160ms ease}
+button{display:inline-flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;padding:0 22px;border:0;border-radius:999px;background:#22a7ff;color:#fff;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;transition:filter 160ms ease}
 button:hover{filter:brightness(1.08)}
-button:focus-visible{outline:2px solid #ffaad8;outline-offset:3px}
+button:focus-visible{outline:2px solid #6dc5ff;outline-offset:3px}
 [hidden]{display:none!important}
 small{display:block;margin-top:auto;padding-top:24px;font-size:12px;line-height:1.5;color:#a9a9b3;text-align:center}
 @media (max-width:767px){main{top:22vh;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border-inline:0;border-radius:24px 24px 0 0}}

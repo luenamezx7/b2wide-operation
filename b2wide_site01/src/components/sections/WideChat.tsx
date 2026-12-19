@@ -47,7 +47,7 @@ export function WideChat() {
   ];
   return <section id="widechat" aria-labelledby="widechat-title" className={styles.section}>
     <div className={styles.container}>
-      <div className={styles.top}><span>{t('Assistente administrativo com IA')}</span><GlowingBadge variant="neutral" className={styles.statusBadge} dotColor="#ff3f9f" glowColor="rgb(255 63 159 / 28%)">{t('Em desenvolvimento')}</GlowingBadge></div>
+      <div className={styles.top}><span>{t('Assistente administrativo com IA')}</span><GlowingBadge variant="neutral" className={styles.statusBadge} dotColor="#22a7ff" glowColor="rgb(34 167 255 / 28%)">{t('Em desenvolvimento')}</GlowingBadge></div>
       <PhoneScrollHero titleComponent={<div className={styles.intro}><p className={styles.name}><ScrollFillText lines={[widechat.name]} accent={{ text: 'Chat', className: styles.nameAccent }} /></p><h2 data-heading-static data-scroll-fill-heading id="widechat-title" className={styles.heading}><ScrollFillText lines={[t('Menos tarefas.'), t('Mais tempo para o negócio.')]} /></h2><ScrollReveal as="p" className={styles.description}>{t('Uma ideia para organizar tarefas pelo WhatsApp com apoio de IA. Você revisa cada documento antes de compartilhar.')}</ScrollReveal></div>}>
         <figure className={styles.mockup} data-journey-visual>
           {/* Each line slides in from its side of the phone as its chat message arrives. */}
