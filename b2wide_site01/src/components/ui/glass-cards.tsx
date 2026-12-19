@@ -109,7 +109,9 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         const trigger = timeline.scrollTrigger!;
         const stops = cards.map(card => Number(card.dataset.stackProgress));
         const spring = { ...SPRING_SNAPPY, zeta: .76 };
-        let drag: { id: number; x: number; start: number; index: number; width: number } | undefined;
+        // `axis` stays undecided until the gesture clearly moves; vertical gestures are
+        // released to native scroll so the drag can never fight (or trap) the page.
+        let drag: { id: number; x: number; y: number; axis?: 'x' | 'y'; start: number; index: number; width: number } | undefined;
         let frame = 0;
         const cancel = () => {
           cancelAnimationFrame(frame);
@@ -125,14 +127,18 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         const down = (event: PointerEvent) => {
           if (!event.isPrimary || event.button || (event.target as Element).closest('button,a,input')) return;
           cancel();
-          drag = { id: event.pointerId, x: event.clientX, start: timeline.progress(), index: Math.max(0, active), width: viewport.clientWidth };
-          viewport.setPointerCapture(event.pointerId);
-          event.preventDefault();
+          drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: timeline.progress(), index: Math.max(0, active), width: viewport.clientWidth };
         };
         const move = (event: PointerEvent) => {
           if (drag?.id !== event.pointerId) return;
           const dx = drag.x - event.clientX;
-          if (Math.abs(dx) < 5) return;
+          if (!drag.axis) {
+            const dy = drag.y - event.clientY;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+            drag.axis = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'x' : 'y';
+            if (drag.axis === 'y') { drag = undefined; return; }
+            viewport.setPointerCapture(event.pointerId);
+          }
           const next = stops[Math.max(0, Math.min(stops.length - 1, drag.index + Math.sign(dx)))];
           const fraction = Math.min(1, Math.abs(dx) / (drag.width * .55));
           seek(drag.start + (next - drag.start) * fraction);
@@ -140,9 +146,9 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         const release = (event: PointerEvent) => {
           if (drag?.id !== event.pointerId) return;
           const dx = drag.x - event.clientX;
-          const index = drag.index;
+          const { index, axis } = drag;
           cancel();
-          if (Math.abs(dx) < 5) return;
+          if (axis !== 'x') return;
           const from = timeline.progress();
           const step = Math.abs(dx) > 32 ? Math.sign(dx) : 0;
           const to = stops[Math.max(0, Math.min(stops.length - 1, index + step))];
@@ -160,6 +166,7 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         viewport.addEventListener('pointerdown', down, options);
         viewport.addEventListener('pointermove', move, options);
         viewport.addEventListener('pointerup', release, options);
+        viewport.addEventListener('pointercancel', cancel, options);
         viewport.addEventListener('lostpointercapture', () => { drag = undefined; }, options);
         window.addEventListener('wheel', cancel, { ...options, passive: true });
         window.addEventListener('keydown', cancel, options);

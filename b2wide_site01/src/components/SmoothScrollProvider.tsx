@@ -166,7 +166,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         instance = new Lenis({
           duration: 1.65, easing: t => 1 - Math.pow(1 - t, 3),
           smoothWheel: true, wheelMultiplier: .72,
-          syncTouch: true, touchMultiplier: .82, syncTouchLerp: .065, touchInertiaExponent: 1.55,
+          // Touch stays native: JS-driven touch scroll janks on phones and lets gesture
+          // handlers (the card drag) fight the page. Wheel keeps the smooth glide.
+          syncTouch: false,
           infinite: false, anchors: false, autoRaf: false, allowNestedScroll: true,
           respectReducedMotion: !FULL_MOTION,
           virtualScroll: input => {
