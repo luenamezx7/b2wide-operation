@@ -10,13 +10,13 @@
 
 .without { padding: clamp(24px, 3vw, 36px); border: 1px solid #ffffff1a; border-radius: var(--radius-surface); background: repeating-linear-gradient(135deg, #0e0e0e 0 12px, #111 12px 24px); color: #bdbdbd; }
 .without .sideLabel { color: #d6d6d6; }
-.without .sideLabel svg { padding: 3px; border-radius: 50%; background: #2a2a2a; color: #ff6b6b; width: 22px; height: 22px; }
+.without .sideLabel svg { padding: 3px; border-radius: var(--radius-control); background: #2a2a2a; color: #ff6b6b; width: 22px; height: 22px; }
 .withoutList { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; }
 .withoutList li { display: grid; gap: 6px; padding: 18px 0; border-top: 1px dashed #ffffff1f; }
 .withoutList small { color: #9a9a9a; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .withoutList li > span:not(.scattered) { color: #b4b4b4; font: 500 clamp(17px, 1.6vw, 20px)/1.3 var(--font-display); }
 .scattered { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.scattered i { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #ffffff1f; border-radius: 5px; background: #1a1a1a; color: #a3a3a3; font-size: 12px; font-style: normal; transform: rotate(-3deg); }
+.scattered i { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #ffffff1f; border-radius: var(--radius-control); background: #1a1a1a; color: #a3a3a3; font-size: 12px; font-style: normal; transform: rotate(-3deg); }
 .scattered i:nth-child(2) { transform: translateY(5px) rotate(3deg); }
 .scattered i:nth-child(3) { transform: translateY(-3px) rotate(-1.5deg); }
 .scattered svg { width: 12px; height: 12px; }
@@ -26,24 +26,15 @@
   position: relative; z-index: 2;
   padding: clamp(26px, 3vw, 40px);
   border-radius: var(--radius-surface);
-  background:
-    radial-gradient(120% 80% at 100% 0%, #22a7ff2e, transparent 60%),
-    radial-gradient(90% 70% at 0% 100%, #b9ef7518, transparent 60%),
-    #0a0f12;
-  box-shadow: 0 0 0 1px #22a7ff55, 0 40px 90px -40px #22a7ff88, inset 0 1px 0 #ffffff1c;
+  background: #151515;
+  border: 1px solid #ffffff26;
 }
-.withCard::before { content: ''; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(140deg, #22a7ff, #ffffff22 40%, #b9ef75); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .withCard .sideLabel { color: #fff; }
-.withCard .sideLabel svg { color: #47b4ff; }
 .withCard .sideHint { color: #9ad8ff; }
 .withList { display: grid; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
-.withList li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 16px; border: 1px solid #ffffff14; border-radius: var(--radius-surface); background: #ffffff08; }
+.withList li { padding: 16px; border: 1px solid #ffffff14; border-radius: var(--radius-surface); background: #ffffff08; }
 .withList strong { display: block; color: #fff; font: 600 clamp(17px, 1.6vw, 20px)/1.25 var(--font-display); letter-spacing: -.02em; }
-.withList small { display: block; margin-top: 6px; color: #1376ff; font-size: 13.5px; line-height: 1.55; }
-.withIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #22a7ff26; color: #47b4ff; }
-.withIcon[data-tone='1'] { background: #b9ef7522; color: #c6ef9c; }
-.withIcon[data-tone='2'] { background: #c9b5f622; color: #d5c1ff; }
-.withCheck { margin-top: 2px; color: #b9ef75; }
+.withList small { display: block; margin-top: 6px; color: #c6ebff; font-size: 13.5px; line-height: 1.55; }
 
 /* The gloved hand offers the card: palm under its lower edge, arm leaving the frame. */
 .hand { position: absolute; z-index: 1; left: 7.7%; bottom: 0; width: 90%; aspect-ratio: 1448 / 1086; pointer-events: none; /* Two fades intersected: the sleeve dissolves toward the right edge and the bottom, so the cut of the image never shows. */
@@ -52,14 +43,10 @@
   mask-image: linear-gradient(100deg, #000 50%, transparent 88%), linear-gradient(to bottom, #000 60%, transparent 94%);
   mask-composite: intersect; }
 .hand img { object-fit: contain; filter: drop-shadow(0 30px 40px rgb(0 0 0 / 55%)); }
-.withSide::after { content: ''; position: absolute; z-index: 0; left: 18%; right: 18%; bottom: 4%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, #22a7ff40, transparent); filter: blur(10px); pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .withCard { animation: offerFloat 6s ease-in-out infinite; }
-  .section:not([data-onscreen]) .withCard { animation-play-state: paused; }
   .section[data-comparison-ready='true'] .withList li { animation: winIn 650ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--pair-delay); }
   .section[data-comparison-ready='true'] .hand { animation: handIn 1100ms cubic-bezier(.22, 1, .36, 1) both; }
-  @keyframes offerFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
   @keyframes winIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
   @keyframes handIn { from { opacity: 0; transform: translateY(10%); } to { opacity: 1; transform: none; } }
 }
@@ -67,6 +54,5 @@
   .versus { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
-  .withList li { grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
-  .withCheck { display: none; }
+  .withList li { padding: 14px; }
 }
