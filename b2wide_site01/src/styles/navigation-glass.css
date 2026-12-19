@@ -45,11 +45,11 @@
   --night-glass-tint: rgb(8 10 18 / 82%);
   border-radius: var(--radius-surface);
 }
-:root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]) {
+:root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass], [data-metallic-cta]) {
   color: var(--color-ink);
   border-radius: var(--radius-control);
 }
-:root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]):is(:hover, [data-highlighted], :focus-visible) {
+:root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass], [data-metallic-cta]):is(:hover, [data-highlighted], :focus-visible) {
   background: rgb(201 211 238 / 9%);
   color: #fff;
 }

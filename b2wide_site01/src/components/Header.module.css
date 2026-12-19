@@ -44,7 +44,12 @@
 .guestActions { position: relative; display: flex; align-items: center; gap: 8px; }
 .accountLink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; flex: 0 0 auto; border: 1px solid var(--glass-line); border-radius: var(--radius-control); background: var(--glass-control); font: 600 13px/1.4 var(--font-sans); color: var(--color-ink); transition: color 200ms, border-color 200ms; white-space: nowrap; }
 .accountLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.header [data-metallic-cta], .mobileDialog [data-metallic-cta] { --cta-face: linear-gradient(#eaffff, #c6ebff); color: #0a0c12; }
+.header [data-metallic-cta] { --cta-face: linear-gradient(#eaffff, #c6ebff); color: #0a0c12; }
+.mobileDialog [data-metallic-cta] {
+  --cta-face:
+    linear-gradient(115deg, transparent 20%, #ffffffa6 32%, transparent 44%),
+    linear-gradient(180deg, #fff 0%, #eaffff 12%, #c6ebff 48%, #9ad8ff 52%, #c6ebff 78%, #eaffff 100%);
+}
 .header .contactAction { flex: 0 0 auto; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .mobileContactAction { margin-top: 16px; justify-content: space-between; }
 .accountLink:hover { color: var(--color-ink); border-color: var(--glass-line-hover); }
@@ -116,8 +121,6 @@
 .mobileNav > a:not(.mobileContactAction):active { translate: 3px 0; transition-duration: 160ms, 110ms; }
 .mobileContactAction svg { transition: transform 600ms var(--spring-snappy); }
 @media (hover: hover) { .mobileContactAction:hover svg { transform: translate(3px, -3px); } }
-/* Beats the panel's global link colour (:root [data-navigation-glass="panel"] a). */
-.mobileDialog .mobileNav > a.mobileContactAction.mobileContactAction { color: #0a0c12; }
 .mobileNav > .mobileContactAction { min-height: 48px; margin-top: 12px; padding-inline: 20px; }
 .mobileNav > .mobileContactAction > span:last-child { width: 100%; justify-content: space-between; }
 .expandedAccount { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; margin-top: 12px; border-top: 1px solid var(--border); font-size: 14px; }
