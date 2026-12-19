@@ -256,7 +256,8 @@
 
 
 .scene[data-home-experience='solutions'] {
-  background: #f5f3f1;
+  padding-bottom: clamp(24px, 4vw, 56px);
+  background: linear-gradient(#f5f3f1 85%, #f8f8fa);
   box-shadow: 0 -2px #f5f3f1, 0 2px #f8f8fa;
 }
 .scene[data-home-experience='solutions'] .scenery { display: none; }

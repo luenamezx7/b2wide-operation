@@ -29,8 +29,8 @@ const avatarWord = { pt: 'Presença', en: 'Presence', es: 'Presencia' } as const
 // Wide value range inside the brand blue palette
 // so the moving spots read clearly inside the letters.
 const presenceColors: [number, number, number][] = [
-  [176 / 255, 10 / 255, 94 / 255], [1, 63 / 255, 159 / 255],
-  [1, 222 / 255, 238 / 255], [1, 63 / 255, 159 / 255], [176 / 255, 10 / 255, 94 / 255],
+  [.38, .38, .38], [.72, .72, .72], [.98, .98, .98],
+  [.72, .72, .72], [.38, .38, .38],
 ];
 const heroSentence = {
   pt: ['Conectamos ', 'IA', ' ao seu negócio', 'e ampliamos seus ', 'resultados'],

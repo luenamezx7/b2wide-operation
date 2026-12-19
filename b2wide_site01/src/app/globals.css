@@ -1127,6 +1127,11 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 }
 .landing-page .about-surface-frame { background: #f8f8fa; }
 .landing-page .chapter-surface-frame { display: flow-root; background: #f8f8fa; }
+.landing-page .nfc-frame {
+  --nfc-gap: clamp(32px, 5vw, 72px);
+  padding-top: var(--nfc-gap);
+  background: linear-gradient(to bottom, #f8f8fa, #dedbd6 var(--nfc-gap), var(--bg-surface) calc(var(--nfc-gap) + var(--radius-surface))) top / 100% calc(var(--nfc-gap) + var(--radius-surface) + 2px) no-repeat, #f8f8fa;
+}
 .landing-page #faq + #cta-final {
   border-radius: var(--dark-section-radius);
   overflow: clip;

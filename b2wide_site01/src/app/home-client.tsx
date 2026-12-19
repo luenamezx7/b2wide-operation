@@ -108,7 +108,7 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
                   <Services selectedUse={selectedPlateUse} />
                </SectionBackground>
                <MiniSites />
-               <div className="chapter-surface-frame">
+               <div className="chapter-surface-frame nfc-frame">
                <SectionBackground index={0} scene="product" experience="nfc">
                   <HeroBrandStrip />
                   <PlacaNFCSection onSelectUse={setSelectedPlateUse} />

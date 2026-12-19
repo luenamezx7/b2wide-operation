@@ -93,12 +93,14 @@
   font: 800 clamp(88px, 10vw, 144px)/1.1 var(--font-display);
   letter-spacing: -.05em;
   white-space: nowrap;
-  color: #6dc5ff;
+  color: #bbb;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }
 
 .presenceShape {
+  opacity: .78;
+  filter: drop-shadow(0 1px 1px rgb(255 255 255 / 24%)) drop-shadow(0 5px 9px rgb(0 0 0 / 42%));
   position: relative;
   display: grid;
   grid-template-columns: auto;
@@ -107,8 +109,7 @@
 }
 
 .presenceShape > [data-shader-text] {
-  background: var(--gradient-brand);
-  background-size: 200% 100%;
+  background: linear-gradient(155deg, #888, #eee 42%, #aaa 64%, #777);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -130,6 +131,7 @@
 }
 .avatarWord[data-reduced-motion='true'] { opacity: 1 !important; }
 @media (forced-colors: active) {
+  .presenceShape { opacity: 1; filter: none; }
   .presenceShader { display: none !important; }
   .avatarWord, .presenceShape > [data-shader-text] {
     background: none;

@@ -1,4 +1,4 @@
-.section { --color-ink: #000; --text-secondary: #54545a; --palette-cta: #1e99ff; --palette-cta-ink: #000; position: relative; overflow: clip; width: 100%; border-radius: var(--radius-surface); margin-block: -1px; z-index: 1; padding: clamp(64px, 8vw, 112px) 24px; background: #fff9ef; color: #000; color-scheme: light; scroll-margin-top: 104px; }
+.section { --color-ink: #000; --text-secondary: #54545a; --palette-cta: #1e99ff; --palette-cta-ink: #000; position: relative; overflow: clip; width: 100%; border-radius: var(--radius-surface); padding: clamp(80px, 10vw, 144px) 24px; background: #fff9ef; color: #000; color-scheme: light; scroll-margin-top: 104px; }
 .inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "copy visual" "action visual"; align-items: center; column-gap: clamp(40px, 6vw, 88px); row-gap: 28px; width: min(100%, 1160px); margin-inline: auto; }
 .copy { grid-area: copy; align-self: end; min-width: 0; }
 .action { grid-area: action; align-self: start; }
