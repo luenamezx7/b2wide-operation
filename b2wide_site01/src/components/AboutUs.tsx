@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import styles from './AboutUs.module.css';
 import { ScrollReveal } from './ScrollReveal';
-import { EasyWayIntegrations } from './EasyWayIntegrations';
 import { landingEvidence } from '@/config/landing-evidence';
 import { useLocale } from '@/lib/locale';
 
@@ -18,10 +17,10 @@ export function AboutUs() {
         </ScrollReveal>
 
         <div className={styles.layout}>
-          <div className={styles.story}>
             <ScrollReveal as="h2" preset="title" id="about-title" className={styles.heading}>
               {t('Mais pontos de contato.')}<br /><span>{t('Menos caminhos perdidos.')}</span>
             </ScrollReveal>
+          <div className={styles.story}>
             <ScrollReveal as="p" delay={.08} className={styles.lead}>
               {t('A B2WIDE nasceu para aproximar negócios e clientes. Um interesse que começa na mesa, no balcão ou na recepção precisa encontrar um caminho simples para continuar.')}
             </ScrollReveal>
@@ -45,9 +44,6 @@ export function AboutUs() {
               </ScrollReveal>
             </div>
 
-          </div>
-          <div className={styles.identity}>
-            <ScrollReveal preset="image"><EasyWayIntegrations /></ScrollReveal>
           </div>
         </div>
         {landingEvidence.founder && <div className={styles.founders}><h3>{t('Quem está por trás da B2WIDE')}</h3><div className={styles.founderCard}><Image className={styles.founderPhoto} src={landingEvidence.founder.photo} alt={`${t('Foto de')} ${landingEvidence.founder.name}`} width={112} height={112} /><div><strong>{landingEvidence.founder.name}</strong><p>{t(landingEvidence.founder.role)}</p></div></div></div>}
