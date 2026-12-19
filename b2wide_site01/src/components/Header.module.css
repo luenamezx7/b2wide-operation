@@ -1,14 +1,7 @@
-/* ---------- Shell: rectangular at the top, floating capsule after the first scroll ----------
-   The <header> is a transparent, edge-to-edge fixed box. Its glass lives on .surface,
-   whose geometry never changes: the rectangle-to-capsule morph is a clip-path
-   transition, so it causes no reflow and no layout shift. The capsule rim and
-   elevation sit on .ring, a static layer that only fades. The controls keep the
-   same column in both states and travel down with a transform. */
 .header {
   --float-gap: 10px;
   --gutter: max(20px, calc((100% - var(--page-width)) / 2));
-  --morph: 520ms cubic-bezier(.22, 1, .36, 1);
-  --glass-tint: rgb(6 8 14 / 14%);
+  --glass-tint: rgb(5 7 13 / 85%);
   --capsule-radius: var(--radius-surface);
   position: fixed; inset: 0 0 auto; z-index: 50;
   padding-top: env(safe-area-inset-top);
@@ -16,37 +9,26 @@
   pointer-events: none;
 }
 .surface {
-  position: absolute; z-index: -1; inset: 0 0 calc(var(--float-gap) * -1);
+  position: absolute; z-index: -1; inset: calc(env(safe-area-inset-top) + var(--float-gap)) var(--gutter) calc(var(--float-gap) * -1);
   pointer-events: none;
   background: linear-gradient(135deg, rgb(200 212 255 / 7%), rgb(255 255 255 / 1%) 55%, rgb(180 196 240 / 5%)), var(--glass-tint);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
-  /* Geometry never changes: the clip morphs (no layout shift, no reflow). */
-  clip-path: inset(0 0 var(--float-gap) 0 round 0);
-  transition: clip-path var(--morph), background-color var(--morph);
+  border-radius: var(--capsule-radius);
 }
-/* Edge-to-edge state: a single hairline under the bar. */
-.surface::after { content: ''; position: absolute; inset: auto 0 var(--float-gap); height: 1px; background: rgb(206 216 240 / 12%); transition: opacity 200ms; }
-.header[data-scrolled='true'] { --glass-tint: rgb(8 10 18 / 38%); }
-.header[data-scrolled='true'] .surface { clip-path: inset(calc(env(safe-area-inset-top) + var(--float-gap)) var(--gutter) 0 var(--gutter) round var(--capsule-radius)); }
-.header[data-scrolled='true'] .surface::after { opacity: 0; }
-/* Capsule rim and elevation: static geometry, fades in as the clip lands. */
 .ring {
   position: absolute; z-index: -1; pointer-events: none;
   inset: calc(env(safe-area-inset-top) + var(--float-gap)) var(--gutter) calc(var(--float-gap) * -1);
   border: 1px solid rgb(206 216 240 / 20%); border-radius: var(--capsule-radius);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 18px 40px -22px rgb(0 0 0 / 70%), 0 2px 6px -2px rgb(0 0 0 / 30%);
-  opacity: 0; transition: opacity 160ms;
 }
-.header[data-scrolled='true'] .ring { opacity: 1; transition: opacity 280ms 200ms; }
 .bar {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
   width: min(calc(100% - 40px), var(--page-width)); min-height: 64px; margin-inline: auto; padding: 8px 12px 8px 20px;
   pointer-events: auto;
-  transition: transform var(--morph);
+  transform: translateY(var(--float-gap));
 }
-.header[data-scrolled='true'] .bar { transform: translateY(var(--float-gap)); }
 /* Controls sit on the header's own glass: no nested backdrop pass per control. */
 .header .bar [data-navigation-glass][data-navigation-glass='control'] {
   -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -95,17 +77,15 @@
 /* The panel opens over the header: its close control lands exactly where the
    trigger was, so the two-stroke glyph reads as turning into the panel's X.
    --menu-top / --menu-row mirror the bar geometry in each header state. */
-.mobileDialog { --menu-top: 4px; --menu-row: 52px; --menu-side: 10px; --trigger-inset: 6px; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: calc(env(safe-area-inset-top) + var(--menu-top)) max(var(--menu-side), env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(var(--menu-side), env(safe-area-inset-left)); border: 0; background: transparent; color: var(--foreground); }
-.mobileDialog[data-floating='true'] { --menu-top: 8px; --menu-row: 60px; }
+.mobileDialog { --menu-top: 8px; --menu-row: 60px; --menu-side: 10px; --trigger-inset: 6px; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: calc(env(safe-area-inset-top) + var(--menu-top)) max(var(--menu-side), env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(var(--menu-side), env(safe-area-inset-left)); border: 0; background: transparent; color: var(--foreground); }
 @media (min-width: 768px) {
-  .mobileDialog { --menu-top: 4px; --menu-row: 56px; --menu-side: 20px; --trigger-inset: 8px; }
-  .mobileDialog[data-floating='true'] { --menu-top: 10px; --menu-row: 64px; }
+  .mobileDialog { --menu-top: 10px; --menu-row: 64px; --menu-side: 20px; --trigger-inset: 8px; }
 }
 .mobileDialog::backdrop { background: #05070d66; opacity: 1; transition: opacity var(--panel-open-dur) var(--panel-ease); }
 .mobileDialog:has(.mobilePanel[data-open='false'])::backdrop { opacity: 0; transition-duration: var(--panel-close-dur); }
 @starting-style { .mobileDialog[open]::backdrop { opacity: 0; } }
 /* The surface itself owns the backdrop; no animated filtered ancestor. */
-.mobilePanel { opacity: 0; transform: scale(.94); transform-origin: calc(100% - var(--trigger-inset) - 22px) calc(var(--menu-row) / 2); pointer-events: none; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 170ms cubic-bezier(.4, 0, 1, 1); --panel-open-dur: 240ms; --panel-close-dur: 160ms; --panel-ease: cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; width: min(100%, 380px); max-height: 100%; overflow: hidden; margin-left: auto; border-radius: var(--radius-surface); border: 1px solid var(--border); background: var(--popover); box-shadow: 0 24px 80px #00000055; }
+.mobilePanel { opacity: 0; transform: scale(.94); transform-origin: calc(100% - var(--trigger-inset) - 22px) calc(var(--menu-row) / 2); pointer-events: none; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 170ms cubic-bezier(.4, 0, 1, 1); --panel-open-dur: 240ms; --panel-close-dur: 160ms; --panel-ease: cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; width: min(100%, var(--page-width)); max-height: 100%; overflow: hidden; margin-inline: auto; border-radius: var(--radius-surface); border: 1px solid var(--border); background: rgb(5 7 13 / 95%); backdrop-filter: blur(14px); box-shadow: 0 24px 80px #00000055; }
 .mobilePanel[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), transform 900ms var(--spring-bouncy); }
 /* Opening: the panel grows out of the trigger and overshoots a touch; the rows
    follow one by one on their own spring. Closing stays short and unbouncy. */
@@ -165,7 +145,7 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .surface { background: #0b0d14; } }
 @media (prefers-reduced-transparency: reduce) { .surface { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0b0d14; } .mobileDialog::backdrop { backdrop-filter: none; background: var(--popover); } }
 @media (forced-colors: active) { .surface { background: Canvas; backdrop-filter: none; -webkit-backdrop-filter: none; } .ring { border-color: CanvasText; box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .surface, .ring, .header[data-scrolled='true'] .ring, .bar, .menuButton, .menuGlyph > span, .avatar, .mobileDialog::backdrop { transition: none; } .mobilePanel, .mobilePanel[data-open="true"] { animation: none; transition: none !important; transform: none; } .mobilePanel :is(.mobileHeading > span, .mobileNav > *, .expandedAccount), .closeGlyph, .mobileNav > a { animation: none !important; transition: none !important; transform: none !important; translate: none !important; } }
+@media (prefers-reduced-motion: reduce) { .surface, .ring, .bar, .menuButton, .menuGlyph > span, .avatar, .mobileDialog::backdrop { transition: none; } .mobilePanel, .mobilePanel[data-open="true"] { animation: none; transition: none !important; transform: none; } .mobilePanel :is(.mobileHeading > span, .mobileNav > *, .expandedAccount), .closeGlyph, .mobileNav > a { animation: none !important; transition: none !important; transform: none !important; translate: none !important; } }
 
 
 .accountSlot[data-account-state="error"] .guestActions { gap: 0; }

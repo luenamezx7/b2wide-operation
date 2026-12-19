@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { NavigationGlass } from './NavigationGlass';
 import { MetallicCta } from './ui/metallic-cta';
@@ -23,21 +23,22 @@ const NAV_ITEMS = [
   { label: 'Dúvidas', href: '#faq' },
 ];
 
-const subscribeScrolled = (notify: () => void) => {
-  window.addEventListener('scroll', notify, { passive: true });
-  return () => window.removeEventListener('scroll', notify);
-};
-// Small hysteresis: float as soon as the visitor starts down, settle back only
-// at the very top, so the bar never flickers between states near 0.
-let floating = false;
-const getScrolled = () => (floating = floating ? window.scrollY > 2 : window.scrollY > 8);
-const getServerScrolled = () => false;
+const MOBILE_ITEMS = [
+  ...NAV_ITEMS.slice(0, 2),
+  { label: 'Mini-Sites', href: '#mini-sites' },
+  NAV_ITEMS[2],
+  { label: 'Comparativo', href: '#comparacao' },
+  { label: 'Como funciona', href: '#delivery-process' },
+  NAV_ITEMS[3],
+  { label: 'Sobre', href: '#testimonials' },
+  NAV_ITEMS[4],
+  { label: 'Instagram', href: '#instagram' },
+];
 
 export function Header() {
   const { t } = useLocale();
   const headerRef = useRef<HTMLElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const scrolled = useSyncExternalStore(subscribeScrolled, getScrolled, getServerScrolled);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closingMenu = useRef(false);
@@ -121,7 +122,7 @@ export function Header() {
   const contactHref = commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'));
 
   return <>
-    <header ref={headerRef} role="banner" className={styles.header} data-managed-section-links data-scrolled={scrolled} data-header-state="assembled" data-nav-surface="dark">
+    <header ref={headerRef} role="banner" className={styles.header} data-managed-section-links data-header-state="assembled" data-nav-surface="dark">
       <div className={styles.surface} aria-hidden="true" /><div className={styles.ring} aria-hidden="true" />
       <div className={styles.bar}>
         <a href="#hero" aria-label={t('B2WIDE, início')} className={styles.brand} onClick={event => { event.preventDefault(); navigate('#hero'); }}><BrandLogo surface="dark" /></a>
@@ -137,7 +138,7 @@ export function Header() {
         </div>
       </div>
     </header>
-    <dialog ref={dialogRef} id="mobile-navigation" className={styles.mobileDialog} data-floating={scrolled} aria-labelledby="mobile-menu-title" data-lenis-prevent onCancel={event => { event.preventDefault(); closeMenu(); }} onClose={() => { closeMenu(); if (!destination.current) triggerRef.current?.focus(); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(); }} onKeyDown={event => {
+    <dialog ref={dialogRef} id="mobile-navigation" className={styles.mobileDialog} aria-labelledby="mobile-menu-title" data-lenis-prevent onCancel={event => { event.preventDefault(); closeMenu(); }} onClose={() => { closeMenu(); if (!destination.current) triggerRef.current?.focus(); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(); }} onKeyDown={event => {
        if (event.key !== 'Tab') return;
        const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary,[tabindex="0"]')].filter(element => element.getClientRects().length > 0 && !element.closest('[inert]'));
       const first = controls[0], last = controls[controls.length - 1];
@@ -149,7 +150,7 @@ export function Header() {
          <div className={styles.mobileHeading}><span id="mobile-menu-title">{t('Explore a B2WIDE')}</span><button type="button" className={styles.closeButton} data-navigation-glass="control" aria-label={t('Fechar menu')} onClick={closeMenu}><NavigationGlass /><span className={styles.closeGlyph} aria-hidden="true"><X size={22} /></span></button></div>
          <div className={styles.mobileContent} data-mobile-menu-scroll>
           <nav aria-label={t('Navegação móvel')} className={styles.mobileNav}>
-            {NAV_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
+            {MOBILE_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
             <MetallicCta className={styles.mobileContactAction} href={contactHref} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></MetallicCta>
          </nav>
          <HeaderAccount expanded onNavigate={closeMenu} />

@@ -164,6 +164,7 @@ export const es: Record<string, string> = {
   'Landing Pages': 'Landing pages',
   'Cardápios Digitais': 'Menús digitales',
   'Placa NFC': 'Placa NFC',
+  'Comparativo': 'Comparativa',
   'Como funciona': 'Cómo funciona',
   'Planos': 'Planes',
   'Sobre': 'Acerca de',
