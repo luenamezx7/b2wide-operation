@@ -256,7 +256,7 @@
 
 
 .scene[data-home-experience='solutions'] {
-  padding-bottom: clamp(24px, 4vw, 56px);
+  padding-bottom: calc(clamp(40px, 6vw, 88px) + var(--radius-surface));
   background: linear-gradient(#f5f3f1 85%, #f8f8fa);
   box-shadow: 0 -2px #f5f3f1, 0 2px #f8f8fa;
 }

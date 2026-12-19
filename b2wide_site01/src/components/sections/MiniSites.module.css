@@ -167,3 +167,8 @@
 @media (forced-colors: active) {
   .phoneAnchor :global([data-iphone15pro]) { box-shadow: none; }
 }
+
+/* Seams: the card overlaps its neighbours by one radius, so its rounded corners
+   show the solutions canvas above and the black NFC surface below — never the
+   black page canvas through a gap. */
+.section { z-index: 1; margin-block: calc(-1 * var(--radius-surface)); }
