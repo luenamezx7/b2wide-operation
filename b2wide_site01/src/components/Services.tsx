@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play, Star } from 'lucide-react';
-import { GradientWave } from './ui/gradient-wave';
 import { ScrollFillText } from './ui/scroll-fill-headline';
 import { Button } from './ui/cnippet-button';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
@@ -22,7 +21,6 @@ import styles from './Services.module.css';
  * resuming continues from the same point instead of skipping slides.
  */
 
-const waveColors = ['#22a7ff', '#9ad8ff', '#1e99ff', '#47b4ff'] as const;
 const SLIDE_MS = 4800;
 
 const slides = [
@@ -137,7 +135,7 @@ export function Services({ className = '', selectedUse }: { className?: string; 
     // section was only reached when the visitor was already leaving it.
     const target = sectionRef.current?.querySelector('#services-carousel') ?? sectionRef.current;
     if (!target) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .4 });
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
     observer.observe(target);
     const visibility = () => setDocHidden(document.hidden);
     document.addEventListener('visibilitychange', visibility);
@@ -182,10 +180,8 @@ export function Services({ className = '', selectedUse }: { className?: string; 
     {/* The single clock. Visual progress bars mirror it with the same duration and play state.
         Reduced motion collapses CSS durations globally, so that mode uses one timeout instead. */}
     {!reduced && <span key={cycle} className={styles.clock} aria-hidden="true" onAnimationEnd={() => go(activeRef.current + 1, false)} />}
-    <GradientWave className={styles.wave} colors={waveColors} isPlaying={!presenting} noiseSpeed={.000008} noiseFrequency={[.00015, .0006]} deform={{ incline: .12, noiseAmp: 180, noiseFlow: 3 }} />
     <div className={styles.inner}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>{t('Presença digital')}</p>
         <h2 data-heading-static data-scroll-fill-heading id="services-title" className={styles.title}><ScrollFillText lines={[t('Sites, cardápios e páginas para o seu negócio.')]} /></h2>
         <p className={styles.lead}>{t('Páginas com a identidade do seu negócio, pensadas primeiro para o celular e organizadas para levar o visitante ao próximo passo.')}</p>
         <p className={styles.seo}>{t('Estrutura preparada para SEO e GEO, para ser encontrada no Google e nas buscas com IA, sem promessa de posição.')}</p>

@@ -113,23 +113,15 @@ function RatingChip({ site }: { site: Site }) {
   return <span className={styles.ratingChip}><GoogleG /><b>{site.rating}</b><Star aria-hidden="true" fill="currentColor" /><small>{site.count} {t('avaliações')}</small></span>;
 }
 
-/** Plate on a turntable: a porcelain disc tilted in perspective, a few stacked
- *  layers for thickness and the dish photo raised in two tiers for volume. */
 function Dish3D() {
-  return <div className={styles.dishStage} aria-hidden="true">
-    <span className={styles.dishGlow} />
+  return <div data-dish className={styles.dishStage} aria-hidden="true">
     <span className={styles.dishShadow} />
     <div className={styles.plateFloat}>
       <div className={styles.plate}>
-        <span className={styles.plateEdge} style={{ '--z': 3 } as CSSProperties} />
-        <span className={styles.plateEdge} style={{ '--z': 2 } as CSSProperties} />
-        <span className={styles.plateEdge} style={{ '--z': 1 } as CSSProperties} />
         <span className={styles.plateTop} />
         <span className={styles.plateFood} />
-        <span className={styles.plateMound} />
       </div>
     </div>
-    <span className={styles.steam}><i /><i /><i /></span>
   </div>;
 }
 
@@ -237,14 +229,19 @@ export function MiniSites() {
   /* The pages inside the phones only drift while the stage is on screen. */
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || reduced) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) stage.dataset.playing = 'true';
-      else delete stage.dataset.playing;
-    }, { rootMargin: '10% 0px' });
+    if (!stage || reduced || presenting) return;
+    const plate = stage.querySelector<HTMLElement>('[data-dish]');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-playing', entry.isIntersecting);
+    });
     observer.observe(stage);
-    return () => { observer.disconnect(); delete stage.dataset.playing; };
-  }, [reduced]);
+    if (plate) observer.observe(plate);
+    return () => {
+      observer.disconnect();
+      stage.removeAttribute('data-playing');
+      plate?.removeAttribute('data-playing');
+    };
+  }, [reduced, presenting]);
 
   useEffect(() => {
     if (presenting || reduced) return;

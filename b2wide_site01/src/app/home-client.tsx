@@ -118,9 +118,7 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
                <div className="chapter-surface-frame comparison-frame"><BusinessComparison /></div>
 
              <div className="chapter-surface-frame">
-             <SectionBackground index={4} scene="waves" experience="process">
                <DeliveryProcess />
-             </SectionBackground>
              </div>
              <SectionBackground index={3} experience="widechat"><WideChat /></SectionBackground>
              <SectionBackground index={5} experience="applications">
