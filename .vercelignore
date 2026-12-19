@@ -3,57 +3,57 @@
 .vercel/
 .specify/
 main
-nexos/.env*
-nexos/.vercel/
-nexos/.next/
-nexos/node_modules/
-nexos/.agents/
-nexos/.autohand/
-nexos/agent-skills/
-nexos/skills-lock.json
-nexos/test-results/
-nexos/playwright-report/
-nexos/coverage/
-nexos/nul
-nexos/*.zip
-nexos/figma*.json
-nexos/OTIMIZAÇÃO/
-nexos/design-/*
+b2wide_site01/.env*
+b2wide_site01/.vercel/
+b2wide_site01/.next/
+b2wide_site01/node_modules/
+b2wide_site01/.agents/
+b2wide_site01/.autohand/
+b2wide_site01/agent-skills/
+b2wide_site01/skills-lock.json
+b2wide_site01/test-results/
+b2wide_site01/playwright-report/
+b2wide_site01/coverage/
+b2wide_site01/nul
+b2wide_site01/*.zip
+b2wide_site01/figma*.json
+b2wide_site01/OTIMIZAÇÃO/
+b2wide_site01/design-/*
 # Reopen each parent before filtering its children for build-time imports.
-!nexos/design-/FONTES
-nexos/design-/FONTES/*
-!nexos/design-/FONTES/raithon_realm
-nexos/design-/FONTES/raithon_realm/*
-!nexos/design-/FONTES/raithon_realm/Raithon Realm Trial.otf
-!nexos/design-/FONTES/unbounded
-nexos/design-/FONTES/unbounded/*
-!nexos/design-/FONTES/unbounded/Unbounded-VariableFont_wght.ttf
-!nexos/design-/rebrand-nexos
-nexos/design-/rebrand-nexos/*
-!nexos/design-/rebrand-nexos/nexbotlogo.animated.svg
-!nexos/design-/rebrand-nexos/nexbotlogostatic.svg
-!nexos/design-/rebrand-nexos/ezwayghostblack1animated.svg
-!nexos/design-/rebrand-nexos/nfcs
-nexos/design-/rebrand-nexos/nfcs/*
-!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS
-nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/*
-!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/imgg1.png
-!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/imgg2.png
-!nexos/design-/rebrand-nexos/Glossy Black Flame Mascot1.png
-!nexos/design-/rebrand-nexos/download (1).png
-!nexos/design-/rebrand-nexos/download (2).png
-!nexos/design-/rebrand-nexos/download (3).png
-!nexos/design-/rebrand-nexos/download (4).png
-!nexos/design-/rebrand-nexos/Create_an_animated_3D_brand_f300f145_2K.jpg
-!nexos/design-/img-ref
-nexos/design-/img-ref/*
-!nexos/design-/img-ref/tigre_albino_capuz_fino.svg
-!nexos/design-/VIDEOS-IA
-nexos/design-/VIDEOS-IA/*
-!nexos/design-/VIDEOS-IA/tiger-pic-2k-purp.jpg
-nexos/PRINTS-IA/
-nexos/-/
+!b2wide_site01/design-/FONTES
+b2wide_site01/design-/FONTES/*
+!b2wide_site01/design-/FONTES/raithon_realm
+b2wide_site01/design-/FONTES/raithon_realm/*
+!b2wide_site01/design-/FONTES/raithon_realm/Raithon Realm Trial.otf
+!b2wide_site01/design-/FONTES/unbounded
+b2wide_site01/design-/FONTES/unbounded/*
+!b2wide_site01/design-/FONTES/unbounded/Unbounded-VariableFont_wght.ttf
+!b2wide_site01/design-/rebrand-nexos
+b2wide_site01/design-/rebrand-b2wide_site01/*
+!b2wide_site01/design-/rebrand-b2wide_site01/nexbotlogo.animated.svg
+!b2wide_site01/design-/rebrand-b2wide_site01/nexbotlogostatic.svg
+!b2wide_site01/design-/rebrand-b2wide_site01/ezwayghostblack1animated.svg
+!b2wide_site01/design-/rebrand-b2wide_site01/nfcs
+b2wide_site01/design-/rebrand-b2wide_site01/nfcs/*
+!b2wide_site01/design-/rebrand-b2wide_site01/nfcs/CONTEXT-AI-VIDEOS
+b2wide_site01/design-/rebrand-b2wide_site01/nfcs/CONTEXT-AI-VIDEOS/*
+!b2wide_site01/design-/rebrand-b2wide_site01/nfcs/CONTEXT-AI-VIDEOS/imgg1.png
+!b2wide_site01/design-/rebrand-b2wide_site01/nfcs/CONTEXT-AI-VIDEOS/imgg2.png
+!b2wide_site01/design-/rebrand-b2wide_site01/Glossy Black Flame Mascot1.png
+!b2wide_site01/design-/rebrand-b2wide_site01/download (1).png
+!b2wide_site01/design-/rebrand-b2wide_site01/download (2).png
+!b2wide_site01/design-/rebrand-b2wide_site01/download (3).png
+!b2wide_site01/design-/rebrand-b2wide_site01/download (4).png
+!b2wide_site01/design-/rebrand-b2wide_site01/Create_an_animated_3D_brand_f300f145_2K.jpg
+!b2wide_site01/design-/img-ref
+b2wide_site01/design-/img-ref/*
+!b2wide_site01/design-/img-ref/tigre_albino_capuz_fino.svg
+!b2wide_site01/design-/VIDEOS-IA
+b2wide_site01/design-/VIDEOS-IA/*
+!b2wide_site01/design-/VIDEOS-IA/tiger-pic-2k-purp.jpg
+b2wide_site01/PRINTS-IA/
+b2wide_site01/-/
 
-nexos/MODELO-WHITE/
+b2wide_site01/MODELO-WHITE/
 
-nexos/docs/
+b2wide_site01/docs/
