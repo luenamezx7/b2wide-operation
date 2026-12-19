@@ -15,7 +15,7 @@ if (!primary?.startsWith('worktree ')) {
   console.error('Não foi possível identificar o checkout principal compartilhado.');
   process.exit(1);
 }
-const app = realpathSync(join(primary.slice('worktree '.length), 'nexos'));
+const app = realpathSync(join(primary.slice('worktree '.length), 'b2wide_site01'));
 const next = join(app, 'node_modules/next/dist/bin/next');
 if (!existsSync(next)) {
   console.error(`Instale as dependências com npm ci em: ${app}`);
