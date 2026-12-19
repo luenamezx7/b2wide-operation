@@ -25,7 +25,7 @@
 .closingAvatar { position: absolute; left: 0; bottom: 0; translate: 0 5.5%; width: 20%; height: 92%; object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
 .wordmarkLink:focus-visible { outline: 2px solid var(--highlight-soft); outline-offset: 6px; }
 .wordmarkFrame { width: 100%; container-type: inline-size; }
-:global(.landing-page) :global(#brand-closing) h2.gradientWordmark { background: none; -webkit-background-clip: text; background-clip: text; color: #fff; -webkit-text-fill-color: #fff; font-size: 30cqi; line-height: .95; translate: 0 .12em; text-shadow: 0 -.035em .08em rgb(255 255 255 / 15%); }
+:global(.landing-page) :global(#brand-closing) h2.gradientWordmark { background: linear-gradient(to top, #c9cbd0 0%, #fff 55%); -webkit-background-clip: text; background-clip: text; color: #fff; -webkit-text-fill-color: transparent; font-size: 30cqi; line-height: .95; translate: 0 .12em; text-shadow: none; }
 :global(.landing-page) :global(#brand-closing) h2.gradientWordmark :is(span, sup) { color: inherit; -webkit-text-fill-color: inherit; }
 @supports (text-box: trim-end text alphabetic) {
   :global(.landing-page) :global(#brand-closing) h2.gradientWordmark {

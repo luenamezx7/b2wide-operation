@@ -1130,9 +1130,14 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 .landing-page .nfc-frame {
   /* MiniSites overlaps this frame by one radius: its cream corners sit on the
      black NFC surface, so the two read as stacked cards with no strip between. */
-  padding-top: clamp(28px, 4vw, 56px);
-  background: var(--bg-surface);
+  --nfc-gap: clamp(28px, 4vw, 56px);
+  padding-top: var(--nfc-gap);
+  padding-bottom: clamp(40px, 6vw, 88px);
+  /* Black only behind the overlap with MiniSites; below, the light canvas lets
+     the NFC card's rounded bottom read before the comparison card begins. */
+  background: linear-gradient(var(--bg-surface), var(--bg-surface)) top / 100% calc(var(--nfc-gap) + var(--radius-surface) + 2px) no-repeat, #f8f8fa;
 }
+.landing-page .nfc-frame > * { background: var(--bg-surface); border-radius: var(--radius-surface); overflow: clip; }
 .landing-page #faq + #cta-final {
   border-radius: var(--dark-section-radius);
   overflow: clip;
@@ -1281,7 +1286,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 
 /* Comparison → "De ponta a ponta": two dark blocks separated by a light gap,
    each with its own rounded edge, instead of touching borders. */
-.landing-page #comparacao { border-radius: 0 0 var(--dark-section-radius) var(--dark-section-radius); }
+.landing-page #comparacao { border-radius: var(--radius-surface); }
 .landing-page .comparison-frame + .chapter-surface-frame { padding-top: clamp(14px, 2vw, 24px); }
 
 /* Edge spring: the space revealed above the hero matches its black frame,

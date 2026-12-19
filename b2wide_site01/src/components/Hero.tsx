@@ -15,7 +15,6 @@ import Image from 'next/image';
 import styles from './Hero.module.css';
 import { rockSalt } from '@/lib/site-fonts';
 import { useHeroChoreography } from './use-hero-choreography';
-import { GlowingBadge } from './unlumen-ui/primitives/glowing-badge';
 import { ShaderBackground } from './ui/simplex-noise-bubblegum';
 
 const subscribeHydration = () => () => {};
@@ -76,9 +75,6 @@ export const Hero = forwardRef<HTMLElement, { className?: string }>(function Her
       <HeroBackground />
       <motion.div className="hero-container" data-hero-scroll>
         <div className="hero-copy">
-           <p className={styles.eyebrow} data-hero-enter>
-             <GlowingBadge variant="neutral" className={styles.eyebrowBadge} dotColor="#22a7ff" glowColor="rgb(34 167 255 / 28%)">{t('GESTÃO · ATENDIMENTO · PRESENÇA DIGITAL')}</GlowingBadge>
-           </p>
              <h1 id="hero-title" data-heading-static data-hero-enter className="hero-heading">
                <span className="hero-title-line">{heroSentence[locale][0]}<span className={styles.titleAccent}>{heroSentence[locale][1]}</span>{heroSentence[locale][2]}</span>{' '}
                <span className="hero-title-line">{heroSentence[locale][3]}<span className={styles.titleAccent}>{heroSentence[locale][4]}</span></span>
