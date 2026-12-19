@@ -31,7 +31,7 @@
 :root [data-navigation-glass]:is([data-navigation-glass='control'], [data-navigation-glass='panel']) { position: relative; }
 :root [data-navigation-glass='control'] {
   min-height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   transition: border-color 160ms, box-shadow 160ms;
 }
@@ -43,11 +43,11 @@
 }
 :root [data-navigation-glass][data-navigation-glass='panel'] {
   --night-glass-tint: rgb(8 10 18 / 82%);
-  border-radius: 24px;
+  border-radius: var(--radius-surface);
 }
 :root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]) {
   color: var(--color-ink);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 :root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]):is(:hover, [data-highlighted], :focus-visible) {
   background: rgb(201 211 238 / 9%);

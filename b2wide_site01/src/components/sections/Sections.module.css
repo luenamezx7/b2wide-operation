@@ -96,8 +96,8 @@
 .splitHeader .lead { margin-top: 0; max-width: 62ch; }
 @keyframes connection-breathe { 0%, 100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.03); } }
 @keyframes connection-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.segmented { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px; padding: 4px; border: 1px solid var(--surface-line); border-radius: 14px; width: 100%; background: var(--surface-inset); }
-.segmented label { position: relative; padding: 8px 10px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; flex: 1; white-space: nowrap; border-radius: 999px; font: 500 14px var(--font-sans); color: var(--text-secondary); cursor: pointer; transition: background .2s, color .2s; }
+.segmented { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px; padding: 4px; border: 1px solid var(--surface-line); border-radius: var(--radius-control); width: 100%; background: var(--surface-inset); }
+.segmented label { position: relative; padding: 8px 10px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; flex: 1; white-space: nowrap; border-radius: var(--radius-control); font: 500 14px var(--font-sans); color: var(--text-secondary); cursor: pointer; transition: background .2s, color .2s; }
 .segmented label[data-selected="true"] { background: var(--detail-accent); color: var(--detail-ink); box-shadow: 0 0 20px color-mix(in srgb, var(--detail-accent) 35%, transparent); }
 .segmented label:has(:focus-visible) { outline: 2px solid var(--landing-accent); outline-offset: 3px; }
 .segmented input { position: absolute; width: 1px; height: 1px; opacity: 0; }

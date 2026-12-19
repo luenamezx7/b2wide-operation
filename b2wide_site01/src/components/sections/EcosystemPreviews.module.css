@@ -4,10 +4,10 @@
 .scene button { cursor: pointer; font-family: inherit; }
 .scene button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .chatScene { display: flex; align-items: center; }
-.chatWindow { display: grid; grid-template-rows: 64px minmax(0, 1fr) 40px; width: 100%; height: min(96%, 418px); border: 1px solid #31516b24; border-radius: 22px; overflow: hidden; background: #f6fafc; color: #223e51; box-shadow: 0 22px 36px -28px #284d7666; }
+.chatWindow { display: grid; grid-template-rows: 64px minmax(0, 1fr) 40px; width: 100%; height: min(96%, 418px); border: 1px solid #31516b24; border-radius: var(--radius-surface); overflow: hidden; background: #f6fafc; color: #223e51; box-shadow: 0 22px 36px -28px #284d7666; }
 .chatHeader { display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid #31516b1a; }
 .chatHeader > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
-.chatAvatar { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #dbeaf3; }
+.chatAvatar { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control); background: #dbeaf3; }
 .chatHeader strong { display: block; font-size: 15px; font-weight: 650; }
 .chatHeader small { font-size: 9px; color: #49677c; }
 .chatContext { margin-left: auto; font-size: 9px; color: #49677c; }
@@ -46,7 +46,7 @@
 @media (max-width: 767px) {
   .chatWindow { height: 100%; grid-template-rows: 48px minmax(0, 1fr) 30px; border-radius: 16px; }
   .chatHeader { padding-inline: 12px; gap: 8px; }
-  .chatAvatar { width: 28px; height: 28px; border-radius: 9px; }
+  .chatAvatar { width: 28px; height: 28px; border-radius: var(--radius-control); }
   .chatHeader strong { font-size: 13px; }
   .chatHeader small, .chatContext { font-size: 8px; }
   .chatThread { padding: 12px; gap: 9px; }

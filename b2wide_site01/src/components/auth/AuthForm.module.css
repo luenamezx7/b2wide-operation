@@ -25,7 +25,7 @@
   height: 48px;
   padding: 0 18px;
   border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgb(255 255 255 / 7%);
   color: #fff;
   font: inherit;
@@ -46,7 +46,7 @@
 .hint { margin: 0; padding-left: 14px; font-size: 12px; line-height: 1.45; color: var(--ink-muted); }
 .passwordControl { position: relative; }
 .passwordInput { padding-right: 52px; }
-.reveal { position: absolute; top: 2px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--ink-muted); }
+.reveal { position: absolute; top: 2px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-control); color: var(--ink-muted); }
 .reveal:hover:not(:disabled) { color: #fff; background: rgb(255 255 255 / 8%); }
 .passwordMeta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding-inline: 14px 4px; }
 .capsLock { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #ffd38a; }
@@ -61,7 +61,7 @@
   width: 100%;
   min-height: 48px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -87,13 +87,13 @@
 .submit:focus-visible, .secondary:focus-visible, .textButton:focus-visible, .reveal:focus-visible, .brand:focus-visible, .footer a:focus-visible { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
 
 /* Mensagens */
-.error { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 16px; border: 1px solid rgb(109 197 255 / 35%); border-radius: 18px; background: rgb(34 167 255 / 10%); font-size: 13px; line-height: 1.45; color: #9ad8ff; }
+.error { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 16px; border: 1px solid rgb(109 197 255 / 35%); border-radius: var(--radius-surface); background: rgb(34 167 255 / 10%); font-size: 13px; line-height: 1.45; color: #9ad8ff; }
 .error svg { flex-shrink: 0; margin-top: 1px; }
-.message { margin: 0; padding: 12px 16px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 18px; background: rgb(255 255 255 / 5%); font-size: 13px; line-height: 1.45; color: #e4e4ea; }
+.message { margin: 0; padding: 12px 16px; border: 1px solid rgb(255 255 255 / 14%); border-radius: var(--radius-surface); background: rgb(255 255 255 / 5%); font-size: 13px; line-height: 1.45; color: #e4e4ea; }
 .recipient { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
 .recipient strong { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
 .sent { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.sentIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: rgb(34 167 255 / 14%); color: var(--pink-soft); }
+.sentIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-control); background: rgb(34 167 255 / 14%); color: var(--pink-soft); }
 
 /* Código de 6 dígitos no mesmo material */
 .code [role='group'] > div { border-radius: 16px; }

@@ -1,7 +1,7 @@
 .socialSection { --color-ink: #000000; --text-secondary: #4b4b52; --text-tertiary: #626269; --surface-line: #dedee2; --surface-base: #f2f2f4; --palette-highlight: #000000; width: 100%; padding: 72px 24px 88px; scroll-margin-top: 104px; background: #f8f8fa; color: var(--color-ink); color-scheme: light; text-align: center; }
 .socialInner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; max-width: 1160px; margin-inline: auto; }
 .socialCopy { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
-.socialIcon { position: relative; display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border: 1px solid var(--surface-line); border-radius: 18px; background: radial-gradient(ellipse at 100% 100%, var(--ambient-violet), transparent 80%), var(--surface-base); color: var(--palette-highlight); box-shadow: inset 0 1px 0 var(--surface-edge); }
+.socialIcon { position: relative; display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border: 1px solid var(--surface-line); border-radius: var(--radius-control); background: radial-gradient(ellipse at 100% 100%, var(--ambient-violet), transparent 80%), var(--surface-base); color: var(--palette-highlight); box-shadow: inset 0 1px 0 var(--surface-edge); }
 :global(.dark) .socialIcon { background: var(--surface-base); }
 .socialIcon svg { width: 27px; height: 27px; }
 .socialLabel { color: var(--text-tertiary); font: 13px/1.6 var(--font-sans); overflow-wrap: anywhere; }
@@ -20,7 +20,7 @@
 .closingCaption { position: absolute; top: clamp(64px, 8vw, 104px); left: 0; width: 100%; margin: 0; color: #bac4b7; font: 14px/1.7 var(--font-sans); text-align: center; }
 /* Optical half of the glyphs: the logo font includes space above its ink. */
 .wordmarkCrop { position: absolute; bottom: clamp(20px, 3.2vw, 48px); left: 50%; width: min(88%, 1200px); transform: translateX(-50%); }
-.wordmarkLink { display: block; width: 72%; margin-left: 20%; border-radius: 8px; text-decoration: none; cursor: pointer; }
+.wordmarkLink { display: block; width: 72%; margin-left: 20%; border-radius: var(--radius-control); text-decoration: none; cursor: pointer; }
 /* Align visible artwork, accounting for the PNG's transparent margins and the logo's font metrics. */
 .closingAvatar { position: absolute; left: 0; bottom: 4%; width: 20%; height: 92%; object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
 .wordmarkLink:focus-visible { outline: 2px solid var(--highlight-soft); outline-offset: 6px; }
@@ -32,7 +32,7 @@
   .socialSection { padding: 64px 24px 72px; }
   .socialInner { gap: 24px; }
   .socialCopy { gap: 14px; align-items: center; }
-  .socialIcon { width: 44px; height: 44px; border-radius: 14px; }
+  .socialIcon { width: 44px; height: 44px; border-radius: var(--radius-control); }
   .socialIcon svg { width: 23px; height: 23px; }
   .socialInner > :last-child { width: 100%; }
   .socialButton { width: 100%; }

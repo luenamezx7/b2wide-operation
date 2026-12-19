@@ -44,7 +44,7 @@
 .attachment small { margin-top: 2px; color: #becbd0; font-size: 9px; }
 .attachmentCaption { margin-top: 5px; }
 .chatCompose { display: flex; align-items: center; gap: 5px; padding: 7px 7px 12px; background: #000000; }
-.composeField { display: flex; align-items: center; flex: 1; gap: 7px; min-width: 0; padding: 7px 9px; border-radius: 18px; background: #202c33; color: #aebdc2; }
+.composeField { display: flex; align-items: center; flex: 1; gap: 7px; min-width: 0; padding: 7px 9px; border-radius: var(--radius-surface); background: #202c33; color: #aebdc2; }
 .composeField > span { flex: 1; }
 .composeMic { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--brand-lime); color: var(--brand-lime-ink); }
 .mockup figcaption { color: var(--text-tertiary); font-size: 13px; line-height: 1.6; text-align: center; }

@@ -95,9 +95,10 @@
   --palette-muted: var(--text-secondary);
   --brand-action: var(--palette-action);
   --page-width: 1216px;
-  --radius-control: 12px;
-  --radius-card: 24px;
-  --radius-feature: 32px;
+  --radius-surface: clamp(24px, 3vw, 36px);
+  --radius-control: 999px;
+  --radius-card: var(--radius-surface);
+  --radius-feature: var(--radius-surface);
   --section-space: clamp(64px, 7vw, 104px);
   --surface-base: #ffffff;
   --surface-raised: #ffffff;
@@ -112,7 +113,7 @@
   --panel-border: rgb(0 0 0 / 10%);
   --panel-rim: rgb(255 255 255 / 88%);
   --panel-halo: rgb(255 255 255 / 5%);
-  --panel-radius: clamp(20px, 2.5vw, 32px);
+  --panel-radius: var(--radius-surface);
   --atmosphere-violet: rgb(255 255 255 / 8%);
   --atmosphere-lilac: rgb(255 255 255 / 12%);
   --atmosphere-rim: rgb(255 255 255 / 10%);
@@ -860,7 +861,7 @@ select.field-input option {
    Native dialog occupies the top layer; no additional z-index scale is needed. */
 /* The canvas already covers the viewport. A transparent backdrop lets the home
    appear continuously through the fade instead of flashing a solid colour. */
-:is(.landing-page, .service-page) .skip-link { position: fixed; top: 12px; left: 12px; z-index: 901; transform: translateY(-160%); padding: 12px 20px; background: var(--color-ink); color: var(--color-canvas); border-radius: 8px; }
+:is(.landing-page, .service-page) .skip-link { position: fixed; top: 12px; left: 12px; z-index: 901; transform: translateY(-160%); padding: 12px 20px; background: var(--color-ink); color: var(--color-canvas); border-radius: var(--radius-control); }
 :is(.landing-page, .service-page) .skip-link:focus { transform: translateY(0); }
 @media (max-width: 1023px) { .hero-container { padding-inline: 32px; } }
 @media (max-width: 767px) {
@@ -904,16 +905,16 @@ select.field-input option {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
   width: min(calc(100% - 40px), var(--page-width)); min-height: 66px;
   margin: 16px auto 0; padding: 8px 20px;
-  border: 1px solid var(--header-glass-border); border-radius: 30px;
+  border: 1px solid var(--header-glass-border); border-radius: var(--radius-surface);
   background: var(--header-glass-background); color: var(--color-ink);
   -webkit-backdrop-filter: var(--header-glass-filter); backdrop-filter: var(--header-glass-filter);
   box-shadow: var(--header-glass-shadow);
 }
 .page-header-brand { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; }
-.page-skip-link { position: absolute; top: 8px; left: 8px; z-index: 1; transform: translateY(-200%); border-radius: 8px; padding: 12px 20px; background: var(--color-ink); color: var(--color-canvas); }
+.page-skip-link { position: absolute; top: 8px; left: 8px; z-index: 1; transform: translateY(-200%); border-radius: var(--radius-control); padding: 12px 20px; background: var(--color-ink); color: var(--color-canvas); }
 .page-skip-link:focus { transform: none; }
 .page-header-nav { display: flex; align-items: center; gap: 8px; }
-.page-header-nav a, .page-back-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--text-secondary); font-size: 13px; font-weight: 600; transition: color 200ms ease, background-color 200ms ease; }
+.page-header-nav a, .page-back-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-secondary); font-size: 13px; font-weight: 600; transition: color 200ms ease, background-color 200ms ease; }
 .page-header-nav a:is(:hover, [aria-current='page']), .page-back-link:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, transparent); }
 .page-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 100%; }
 .page-header-actions > .page-session-email { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); font: 11px var(--font-mono); }
@@ -930,7 +931,7 @@ select.field-input option {
 .page-kicker { color: var(--text-tertiary); font: 500 14px/1.6 var(--font-sans); }
 .page-panel { border: 1px solid var(--panel-border); border-radius: var(--radius-feature); background: var(--panel-ground); box-shadow: var(--surface-shadow); }
 .page-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 0 24px; }
-.page-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary); background: var(--color-glass); font-size: 13px; font-weight: 500; transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
+.page-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--text-secondary); background: var(--color-glass); font-size: 13px; font-weight: 500; transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
 .page-tab:is(:hover, [aria-current='page']) { color: var(--primary); border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, var(--color-canvas)); }
 .legal-document { display: flex; flex-direction: column; gap: 32px; padding: clamp(24px, 4vw, 40px); margin-bottom: 48px; }
 .legal-document h2 { font-size: var(--type-subheading); line-height: 1.25; }
@@ -956,7 +957,7 @@ select.field-input option {
   .interior-page :where(main[id], section[id]) { scroll-margin-top: 160px; }
 }
 @media (max-width: 767px) {
-  .page-header { width: calc(100% - 24px); top: max(12px, env(safe-area-inset-top)); margin-top: 12px; padding-inline: 12px; gap: 8px; border-radius: 26px; }
+  .page-header { width: calc(100% - 24px); top: max(12px, env(safe-area-inset-top)); margin-top: 12px; padding-inline: 12px; gap: 8px; border-radius: var(--radius-surface); }
   .page-container, .page-narrow, .page-footer { width: calc(100% - 32px); }
   .page-back-link { width: 44px; padding: 0; }
   .page-back-link > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1118,7 +1119,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 @media (max-width: 767px) { .landing-hero .hero-container { gap: 32px; padding: 116px 24px 56px; } .landing-hero .hero-heading { font-size: clamp(36px, 9vw, 54px); } .landing-hero .hero-description { font-size: 15px; } }
 
 /* Round only the top of a dark chapter immediately following a light one. */
-.landing-page { --solution-card-width: 640px; --dark-section-radius: 32px; --hero-handoff-surface: #000000; background: #f8f8fa; }
+.landing-page { --solution-card-width: 640px; --dark-section-radius: var(--radius-surface); --hero-handoff-surface: #000000; background: #f8f8fa; }
 .landing-page [data-home-experience='real-estate-video'] + [data-home-experience='plate-management'],
 .landing-page [data-home-experience='process'] {
   border-radius: var(--dark-section-radius) var(--dark-section-radius) 0 0;
@@ -1136,7 +1137,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
   border-radius: var(--dark-section-radius) var(--dark-section-radius) 0 0;
   overflow: clip;
 }
-@media (max-width: 767px) { .landing-page { --dark-section-radius: 24px; } }
+@media (max-width: 767px) { .landing-page { --dark-section-radius: var(--radius-surface); } }
 
 /* Management-led opening: the first message stays readable without animation. */
 .landing-hero .hero-container { max-width: 960px; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 32px; padding-bottom: var(--hero-tail-space, 72px); z-index: auto; }

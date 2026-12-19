@@ -5,7 +5,7 @@
   min-width: 0;
   min-height: 520px;
   height: 560px;
-  border-radius: 28px;
+  border-radius: var(--radius-surface);
   isolation: isolate;
   background: var(--glass-color);
   color: var(--glass-ink);
@@ -38,7 +38,7 @@
 .titleWord { display: inline-block; }
 .titleWord > span { display: inline-block; }
 .intro > p { max-width: 31ch; margin: 20px 0 0; color: rgb(244 242 239 / 70%); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
-.badge { display: inline-flex; align-items: center; width: fit-content; padding: 5px 10px; margin-bottom: 16px; border: 1px solid color-mix(in srgb, var(--glass-accent) 55%, transparent); color: var(--glass-accent); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.4; }
+.badge { display: inline-flex; align-items: center; width: fit-content; padding: 5px 10px; margin-bottom: 16px; border: 1px solid color-mix(in srgb, var(--glass-accent) 55%, transparent); color: var(--glass-accent); border-radius: var(--radius-control); font-size: 11px; font-weight: 600; line-height: 1.4; }
 .details { position: relative; min-width: 0; min-height: 0; height: 100%; max-height: 100%; }
 .card[data-solution='portfolio'] .content, .card[data-solution='suporte'] .content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 32px; }
 /* Two-column heading for the wide card only; phones stack like every other card. */
@@ -60,7 +60,7 @@
   height: var(--chapter-height);
   margin: 24px auto 0;
   overflow: clip;
-  border-radius: 28px;
+  border-radius: var(--radius-surface);
 }
 .viewport:global([data-stacked='true']) .stack { position: relative; display: block; height: 100%; }
 .viewport:global([data-stacked='true']) .card {
@@ -76,7 +76,7 @@
 .viewport:global([data-stacked='true'][data-stack-near='true']) .card { will-change: transform; }
 .viewport:global([data-stacked='true']) .content { min-height: 0; }
 @media (max-width: 767px) {
-  .card { min-height: 560px; height: 640px; border-radius: 22px; }
+  .card { min-height: 560px; height: 640px; border-radius: var(--radius-surface); }
   .content, .card[data-solution] .content {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -91,7 +91,7 @@
   .intro > p { max-width: 40ch; margin-top: 12px; font-size: 14px; line-height: 1.5; }
   .badge { margin-bottom: 12px; font-size: 10px; }
   .eyebrow { margin-bottom: 12px; font-size: 11px; }
-  .viewport:global([data-stacked='true']) { margin-top: 20px; border-radius: 22px; }
+  .viewport:global([data-stacked='true']) { margin-top: 20px; border-radius: var(--radius-surface); }
 }
 @media (max-height: 740px) {
   .content { padding: 24px 28px; gap: 24px; }

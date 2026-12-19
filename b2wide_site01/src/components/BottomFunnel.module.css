@@ -27,7 +27,7 @@
 :global(.dark) .faqSection { --bottom-accent: #1376ff; }
 :global(.landing-page) .faqSection .heading .accent { color: #1376ff; -webkit-text-fill-color: #1376ff; }
 .faqList { display: grid; gap: 12px; min-width: 0; }
-.faqItem { border: 1px solid var(--bottom-line); border-radius: 20px; background: color-mix(in srgb, var(--bottom-surface) 82%, transparent); overflow: hidden; box-shadow: inset 0 1px 0 var(--surface-edge); transition: border-color 200ms, background-color 200ms; }
+.faqItem { border: 1px solid var(--bottom-line); border-radius: var(--radius-surface); background: color-mix(in srgb, var(--bottom-surface) 82%, transparent); overflow: hidden; box-shadow: inset 0 1px 0 var(--surface-edge); transition: border-color 200ms, background-color 200ms; }
 .faqItem:hover { border-color: color-mix(in srgb, var(--bottom-accent) 24%, var(--bottom-line)); }
 .faqItem[open] { border-color: color-mix(in srgb, var(--bottom-accent) 45%, var(--bottom-line)); background: radial-gradient(ellipse at 100% 0%, var(--ambient-violet), transparent 80%), var(--bottom-raised); }
 :global(.dark) .faqItem[open] { background: var(--bottom-raised); }
@@ -37,7 +37,7 @@
 .faqTrigger:focus-visible { outline: 2px solid var(--bottom-accent); outline-offset: -2px; }
 .faqIndex { display: none; flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; color: var(--bottom-muted); letter-spacing: 0.08em; }
 .faqQuestion { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
-.faqIcon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; border: 1px solid var(--bottom-line); background: color-mix(in srgb, var(--color-ink) 4%, transparent); color: var(--bottom-muted); transition: border-color 200ms, color 200ms, transform 300ms var(--ease-fluid, ease); }
+.faqIcon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--radius-control); border: 1px solid var(--bottom-line); background: color-mix(in srgb, var(--color-ink) 4%, transparent); color: var(--bottom-muted); transition: border-color 200ms, color 200ms, transform 300ms var(--ease-fluid, ease); }
 .faqItem[open] .faqIcon { border-color: var(--detail-accent); background: var(--detail-accent); color: var(--detail-ink); transform: rotate(180deg); }
 .faqPanel { overflow: hidden; }
 .faqAnswer { padding: 0 20px 20px; margin-top: 0; }

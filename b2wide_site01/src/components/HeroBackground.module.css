@@ -5,7 +5,7 @@
   overflow: hidden;
   pointer-events: none;
   background: #141414;
-  border-radius: 40px;
+  border-radius: var(--radius-surface);
 }
 
 .image {
@@ -44,7 +44,7 @@
 @media (max-width: 767px) {
   .background {
     inset: 8px 8px 24px;
-    border-radius: 28px;
+    border-radius: var(--radius-surface);
   }
   .image { object-position: 56% 50%; }
 }

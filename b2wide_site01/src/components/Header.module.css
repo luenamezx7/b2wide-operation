@@ -9,7 +9,7 @@
   --gutter: max(20px, calc((100% - var(--page-width)) / 2));
   --morph: 520ms cubic-bezier(.22, 1, .36, 1);
   --glass-tint: rgb(6 8 14 / 14%);
-  --capsule-radius: 24px;
+  --capsule-radius: var(--radius-surface);
   position: fixed; inset: 0 0 auto; z-index: 50;
   padding-top: env(safe-area-inset-top);
   color: var(--color-ink);
@@ -60,20 +60,20 @@
 .actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; min-width: max-content; }
 .accountSlot { position: relative; width: 96px; flex: 0 0 96px; display: flex; min-height: 44px; justify-content: flex-end; align-items: center; }
 .guestActions { position: relative; display: flex; align-items: center; gap: 8px; }
-.accountLink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; flex: 0 0 auto; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--glass-control); font: 600 13px/1.4 var(--font-sans); color: var(--color-ink); transition: color 200ms, border-color 200ms; white-space: nowrap; }
+.accountLink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; flex: 0 0 auto; border: 1px solid var(--glass-line); border-radius: var(--radius-control); background: var(--glass-control); font: 600 13px/1.4 var(--font-sans); color: var(--color-ink); transition: color 200ms, border-color 200ms; white-space: nowrap; }
 .accountLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .header [data-metallic-cta], .mobileDialog [data-metallic-cta] { --cta-face: linear-gradient(#eaffff, #c6ebff); color: #0a0c12; }
 .header .contactAction { flex: 0 0 auto; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .mobileContactAction { margin-top: 16px; justify-content: space-between; }
 .accountLink:hover { color: var(--color-ink); border-color: var(--glass-line-hover); }
 .accountSkeleton { width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--color-ink) 9%, transparent); }
-.avatarButton { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--glass-line); border-radius: 12px; background: var(--glass-control); }
+.avatarButton { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--glass-line); border-radius: var(--radius-control); background: var(--glass-control); }
 .avatarButton:hover { border-color: var(--glass-line-hover); }
 .avatar { width: 34px; height: 34px; }
 .header :is(button, a):focus-visible, .popup :is(button, a):focus-visible, .mobileDialog :is(button, a, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 6px; }
 /* Spring easings (--spring-*) live on :root in styles/transitions.css. */
 /* Press and hover scale come from components/SpringPress (the `scale` property). */
-.menuButton { display: none; width: 44px; height: 44px; place-items: center; border-radius: 14px; transition: transform 600ms var(--spring-snappy), background-color 160ms; -webkit-tap-highlight-color: transparent; }
+.menuButton { display: none; width: 44px; height: 44px; place-items: center; border-radius: var(--radius-control); transition: transform 600ms var(--spring-snappy), background-color 160ms; -webkit-tap-highlight-color: transparent; }
 /* Two refined strokes (long + short) that fold into an X. Transform-only. */
 .menuGlyph { position: relative; width: 20px; height: 12px; transition: transform 1100ms var(--spring-heavy); }
 .menuGlyph > span { position: absolute; left: 0; width: 20px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 600ms var(--spring-snappy); }
@@ -105,7 +105,7 @@
 .mobileDialog:has(.mobilePanel[data-open='false'])::backdrop { opacity: 0; transition-duration: var(--panel-close-dur); }
 @starting-style { .mobileDialog[open]::backdrop { opacity: 0; } }
 /* The surface itself owns the backdrop; no animated filtered ancestor. */
-.mobilePanel { opacity: 0; transform: scale(.94); transform-origin: calc(100% - var(--trigger-inset) - 22px) calc(var(--menu-row) / 2); pointer-events: none; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 170ms cubic-bezier(.4, 0, 1, 1); --panel-open-dur: 240ms; --panel-close-dur: 160ms; --panel-ease: cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; width: min(100%, 380px); max-height: 100%; overflow: hidden; margin-left: auto; border-radius: 22px; border: 1px solid var(--border); background: var(--popover); box-shadow: 0 24px 80px #00000055; }
+.mobilePanel { opacity: 0; transform: scale(.94); transform-origin: calc(100% - var(--trigger-inset) - 22px) calc(var(--menu-row) / 2); pointer-events: none; transition: opacity 150ms cubic-bezier(.4, 0, 1, 1), transform 170ms cubic-bezier(.4, 0, 1, 1); --panel-open-dur: 240ms; --panel-close-dur: 160ms; --panel-ease: cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; width: min(100%, 380px); max-height: 100%; overflow: hidden; margin-left: auto; border-radius: var(--radius-surface); border: 1px solid var(--border); background: var(--popover); box-shadow: 0 24px 80px #00000055; }
 .mobilePanel[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), transform 900ms var(--spring-bouncy); }
 /* Opening: the panel grows out of the trigger and overshoots a touch; the rows
    follow one by one on their own spring. Closing stays short and unbouncy. */
@@ -121,7 +121,7 @@
 @keyframes menuRowIn { from { opacity: 0; translate: 0 16px; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
 .mobileContent { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 18px 16px; }
 .mobileHeading { position: relative; flex-shrink: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--menu-row); margin: 0 18px; padding: 0; border-bottom: 1px solid var(--border); background: transparent; font: 600 11px/1.4 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
-.closeButton { display: grid; place-items: center; width: 44px; height: 44px; margin-right: calc(var(--trigger-inset) - 18px); border-radius: 14px; color: var(--foreground); transition: transform 600ms var(--spring-snappy); }
+.closeButton { display: grid; place-items: center; width: 44px; height: 44px; margin-right: calc(var(--trigger-inset) - 18px); border-radius: var(--radius-control); color: var(--foreground); transition: transform 600ms var(--spring-snappy); }
 /* The X carries weight: it swings in when the panel opens, and a hover spins it
    a quarter turn that overshoots and settles back. */
 .closeGlyph { display: grid; place-items: center; transform: rotate(-135deg) scale(.5); transition: transform 1100ms var(--spring-heavy); }
@@ -129,7 +129,7 @@
 @media (hover: hover) { .mobilePanel[data-open="true"] .closeButton:hover .closeGlyph { transform: rotate(90deg); transition-delay: 0ms; } }
 .mobilePanel[data-open="true"] .closeButton:active .closeGlyph { transform: rotate(90deg) scale(.9); transition-delay: 0ms; }
 .mobileNav { display: flex; flex-direction: column; padding-top: 8px; }
-.mobileNav > a:not(.mobileContactAction) { display: flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: 8px; font: 550 16px/1.25 var(--font-sans); }
+.mobileNav > a:not(.mobileContactAction) { display: flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: var(--radius-control); font: 550 16px/1.25 var(--font-sans); }
 .mobileNav > a:not(.mobileContactAction) { transition: background-color 160ms, translate 600ms var(--spring-snappy); }
 .mobileNav > a:not(.mobileContactAction):hover { background: color-mix(in srgb, var(--color-ink) 7%, transparent); }
 @media (hover: hover) { .mobileNav > a:not(.mobileContactAction):hover { translate: 6px 0; } }
@@ -157,7 +157,7 @@
 }
 @media (max-width: 767px) {
   .header { --float-gap: 8px; --gutter: 10px; }
-  .header { --capsule-radius: 22px; }
+  .header { --capsule-radius: var(--radius-surface); }
   .bar { width: calc(100% - 20px); min-height: 60px; padding: 6px 6px 6px 14px; }
   .actions .accountSlot { display: none; }
   .mobileContent { padding: 8px 16px 16px; }

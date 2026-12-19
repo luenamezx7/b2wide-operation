@@ -8,7 +8,7 @@
 .sideLabel { display: flex; align-items: center; gap: 8px; font: 600 clamp(20px, 2vw, 26px)/1.1 var(--font-display); letter-spacing: -.03em; }
 .sideHint { margin-top: 6px; color: #9a9a9a; font-size: 13px; }
 
-.without { padding: clamp(24px, 3vw, 36px); border: 1px solid #ffffff1a; border-radius: 24px; background: repeating-linear-gradient(135deg, #0e0e0e 0 12px, #111 12px 24px); color: #bdbdbd; }
+.without { padding: clamp(24px, 3vw, 36px); border: 1px solid #ffffff1a; border-radius: var(--radius-surface); background: repeating-linear-gradient(135deg, #0e0e0e 0 12px, #111 12px 24px); color: #bdbdbd; }
 .without .sideLabel { color: #d6d6d6; }
 .without .sideLabel svg { padding: 3px; border-radius: 50%; background: #2a2a2a; color: #ff6b6b; width: 22px; height: 22px; }
 .withoutList { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; }
@@ -25,7 +25,7 @@
 .withCard {
   position: relative; z-index: 2;
   padding: clamp(26px, 3vw, 40px);
-  border-radius: 28px;
+  border-radius: var(--radius-surface);
   background:
     radial-gradient(120% 80% at 100% 0%, #22a7ff2e, transparent 60%),
     radial-gradient(90% 70% at 0% 100%, #b9ef7518, transparent 60%),
@@ -37,7 +37,7 @@
 .withCard .sideLabel svg { color: #47b4ff; }
 .withCard .sideHint { color: #9ad8ff; }
 .withList { display: grid; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
-.withList li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 16px; border: 1px solid #ffffff14; border-radius: 18px; background: #ffffff08; }
+.withList li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 16px; border: 1px solid #ffffff14; border-radius: var(--radius-surface); background: #ffffff08; }
 .withList strong { display: block; color: #fff; font: 600 clamp(17px, 1.6vw, 20px)/1.25 var(--font-display); letter-spacing: -.02em; }
 .withList small { display: block; margin-top: 6px; color: #1376ff; font-size: 13.5px; line-height: 1.55; }
 .withIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #22a7ff26; color: #47b4ff; }

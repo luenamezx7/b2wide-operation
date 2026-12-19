@@ -116,7 +116,7 @@
 /* Blocos dentro da folha: sem vidro sobre vidro, só um tom e um fio. */
 .sheet :global(:is([data-auth-block], .page-panel)) {
   border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 20px;
+  border-radius: var(--radius-surface);
   background: rgb(255 255 255 / 4%);
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -124,7 +124,7 @@
 }
 
 /* Botão principal e links de texto do site seguem as peças da folha. */
-.sheet :global(.btn-primary-nex) { min-height: 48px; border: 0; border-radius: 999px; background: var(--pink); color: #fff; }
+.sheet :global(.btn-primary-nex) { min-height: 48px; border: 0; border-radius: var(--radius-control); background: var(--pink); color: #fff; }
 .sheet :global(.btn-primary-nex:hover) { background: var(--pink); filter: brightness(1.08); }
 .sheet :global(.btn-primary-nex:focus-visible) { outline: 2px solid var(--pink-soft); outline-offset: 3px; }
 .sheet :global(.page-text-link) { color: var(--pink-soft); }
@@ -134,7 +134,7 @@
   min-height: 40px;
   padding: 8px 16px;
   border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgb(255 255 255 / 4%);
   color: var(--ink-muted);
 }

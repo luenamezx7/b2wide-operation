@@ -17,7 +17,7 @@
   padding: 12px var(--af-text-right) 12px var(--af-pad);
   overflow: hidden;
   border: 1px solid var(--btn-bg);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--btn-bg);
   color: var(--btn-text);
   font: 600 var(--btn-font-size, 14px)/1.35 var(--font-sans, sans-serif);

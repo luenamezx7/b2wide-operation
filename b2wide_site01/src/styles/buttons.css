@@ -2,7 +2,7 @@
 @theme inline {
   --color-destructive-foreground: var(--destructive-foreground);
 }
-:root { --destructive-foreground: var(--color-red-700); --button-radius: 999px; }
+:root { --destructive-foreground: var(--color-red-700); --button-radius: var(--radius-control); }
 .dark { --destructive-foreground: var(--color-red-400); }
 
 .cnippet-button {

@@ -4,7 +4,7 @@
 :global(.landing-page) .proof { --color-ink: #000000; --text-secondary: #494950; background: #f8f8fa; color: var(--color-ink); color-scheme: light; }
 .proof p { margin-bottom: 20px; font-size: 15px; font-weight: 650; }
 .proof ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; list-style: none; }
-.proof li { display: grid; gap: 6px; padding: 18px 22px; border: 1px solid var(--surface-line); border-radius: 18px; background: var(--surface-raised); }
+.proof li { display: grid; gap: 6px; padding: 18px 22px; border: 1px solid var(--surface-line); border-radius: var(--radius-surface); background: var(--surface-raised); }
 .proof span { color: var(--text-secondary); font-size: 15px; }
 .founderInvite { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .founderInvite strong { font: 700 clamp(20px, 2.5vw, 30px)/1.2 var(--font-display); }
