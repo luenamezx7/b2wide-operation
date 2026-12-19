@@ -8,13 +8,13 @@ import { useScrollContext } from '../SmoothScrollProvider';
 import styles from './glass-cards.module.css';
 import { createStableViewport } from '@/lib/scroll-profile';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
+import { SPRING_SNAPPY, springProgress } from '@/lib/spring';
 import { createCardStory } from '../sections/ecosystem-card-motion';
 
 export interface GlassCardData {
   id: string;
   title: string;
   description: string;
-  category: string;
   color: string;
   ink?: string;
   accent?: string;
@@ -105,6 +105,64 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         timeline.addLabel('card-0', 1.35);
         cards.forEach((card, index) => { card.dataset.stackProgress = String(timeline.labels[`card-${index}`] / timeline.duration()); });
         cards[0].dataset.active = 'true';
+        // Drag horizontally through the same timeline as native vertical scroll.
+        const trigger = timeline.scrollTrigger!;
+        const stops = cards.map(card => Number(card.dataset.stackProgress));
+        const spring = { ...SPRING_SNAPPY, zeta: .76 };
+        let drag: { id: number; x: number; start: number; index: number; width: number } | undefined;
+        let frame = 0;
+        const cancel = () => {
+          cancelAnimationFrame(frame);
+          drag = undefined;
+        };
+        const seek = (progress: number) => {
+          const target = trigger.start + (trigger.end - trigger.start) * progress;
+          if (lenisRef.current) lenisRef.current.scrollTo(target, { immediate: true });
+          else window.scrollTo({ top: target, behavior: 'instant' });
+          trigger.getTween()?.progress(1);
+          timeline.progress(progress);
+        };
+        const down = (event: PointerEvent) => {
+          if (!event.isPrimary || event.button || (event.target as Element).closest('button,a,input')) return;
+          cancel();
+          drag = { id: event.pointerId, x: event.clientX, start: timeline.progress(), index: Math.max(0, active), width: viewport.clientWidth };
+          viewport.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        };
+        const move = (event: PointerEvent) => {
+          if (drag?.id !== event.pointerId) return;
+          const dx = drag.x - event.clientX;
+          if (Math.abs(dx) < 5) return;
+          const next = stops[Math.max(0, Math.min(stops.length - 1, drag.index + Math.sign(dx)))];
+          const fraction = Math.min(1, Math.abs(dx) / (drag.width * .55));
+          seek(drag.start + (next - drag.start) * fraction);
+        };
+        const release = (event: PointerEvent) => {
+          if (drag?.id !== event.pointerId) return;
+          const dx = drag.x - event.clientX;
+          const index = drag.index;
+          cancel();
+          if (Math.abs(dx) < 5) return;
+          const from = timeline.progress();
+          const step = Math.abs(dx) > 32 ? Math.sign(dx) : 0;
+          const to = stops[Math.max(0, Math.min(stops.length - 1, index + step))];
+          const start = performance.now();
+          const settle = (now: number) => {
+            const elapsed = now - start;
+            if (elapsed >= spring.duration) return seek(to);
+            seek(Math.max(0, Math.min(1, from + (to - from) * springProgress(spring, elapsed / 1000))));
+            frame = requestAnimationFrame(settle);
+          };
+          frame = requestAnimationFrame(settle);
+        };
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        viewport.addEventListener('pointerdown', down, options);
+        viewport.addEventListener('pointermove', move, options);
+        viewport.addEventListener('pointerup', release, options);
+        viewport.addEventListener('lostpointercapture', () => { drag = undefined; }, options);
+        window.addEventListener('wheel', cancel, { ...options, passive: true });
+        window.addEventListener('keydown', cancel, options);
         const revealFocus = (event: FocusEvent) => {
           const card = (event.target as HTMLElement).closest<HTMLElement>('[data-glass-card]');
           const index = card ? cards.indexOf(card) : -1;
@@ -112,18 +170,15 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
           viewport.scrollTop = 0;
           if (card!.dataset.active === 'true') return;
           const progress = timeline.labels[`card-${index}`] / timeline.duration();
-          const trigger = timeline.scrollTrigger!;
-          const target = trigger.start + (trigger.end - trigger.start) * progress;
-          const lenis = lenisRef.current;
-          if (lenis) lenis.scrollTo(target, { immediate: true });
-          else window.scrollTo({ top: target, behavior: 'instant' });
-          trigger.getTween()?.progress(1);
-          timeline.progress(progress);
+          cancel();
+          seek(progress);
         };
         stage.addEventListener('focusin', revealFocus);
         const near = new IntersectionObserver(([entry]) => { viewport.dataset.stackNear = String(entry.isIntersecting); }, { rootMargin: '50% 0px' });
         near.observe(stage);
         return () => {
+          controller.abort();
+          cancel();
           near.disconnect();
           delete viewport.dataset.stackNear;
           stage.removeEventListener('focusin', revealFocus);
@@ -147,7 +202,6 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
         <div className={styles.surface}>
           <div className={styles.content} data-glass-copy>
             <div className={styles.intro} data-card-intro>
-              <span className={styles.eyebrow} data-card-reveal><span className={styles.eyebrowDot} aria-hidden="true" />{item.category}<span className={styles.eyebrowIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></span>
               {item.badge && <span className={styles.badge} data-card-reveal>{item.badge}</span>}
               <h3 data-heading-static aria-label={item.title}>{item.title.split(' ').map((word, wordIndex) => <Fragment key={wordIndex}>{wordIndex > 0 && ' '}<span className={styles.titleWord} aria-hidden="true"><span data-card-reveal>{word}</span></span></Fragment>)}</h3>
               <p data-card-reveal>{item.description}</p>

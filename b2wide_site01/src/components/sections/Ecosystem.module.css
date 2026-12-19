@@ -1,4 +1,4 @@
-.section { --color-ink: #000000; --gradient-heading: linear-gradient(105deg, #000000, #414d51); padding: clamp(56px, 7vw, 96px) 24px; scroll-margin-top: 110px; background: #f5f3f1; color: #000000; }
+.section { position: relative; margin-top: calc(-1 * var(--radius-surface)); border-radius: var(--radius-surface) var(--radius-surface) 0 0; --color-ink: #000000; --gradient-heading: linear-gradient(105deg, #000000, #414d51); padding: clamp(56px, 7vw, 96px) 24px; scroll-margin-top: 110px; background: #f5f3f1; color: #000000; }
 .container { max-width: 1180px; margin: auto; }
 .stage > h2 { max-width: 19ch; margin: 20px auto 0; font: 650 clamp(32px, 4.5vw, 60px)/1.08 var(--font-display); letter-spacing: -.04em; text-align: center; }
 .lead { max-width: 60ch; margin: 24px auto 0; color: #59525d; font-size: 18px; line-height: 1.65; text-align: center; }

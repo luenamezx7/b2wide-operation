@@ -15,16 +15,10 @@ const chapters = chapterIds.map(id => publicSolutions.find(solution => solution.
 export function Ecosystem() {
   const { t } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
-  // Black, premium surfaces. Each card keeps its former hue as an accent only:
-  // eyebrow dot, index and a static corner light. Slight tonal steps keep the
-  // stacked edges readable against each other.
-  const accents: Record<string, string> = {
-    site: '#47b4ff', menu: 'var(--brand-lime)', nfc: '#22a7ff', portfolio: '#cbbcf5', landing: '#f6e3a1', widechat: '#9fd3f5', suporte: 'var(--brand-lime)',
-  };
   const surfaces = ['#111111', '#151515', '#121212', '#161616', '#111111', '#141414', '#121212'];
   const cards = chapters.map((solution: Solution, index) => ({
-    id: solution.id, title: t(solution.name), description: t(solution.need), category: t(solution.category),
-    color: surfaces[index % surfaces.length], ink: '#f4f2ef', accent: accents[solution.id],
+    id: solution.id, title: t(solution.name), description: t(solution.need),
+    color: surfaces[index % surfaces.length], ink: '#f4f2ef', accent: '#9ad8ff',
     badge: solution.availability === 'development' ? t('Em desenvolvimento') : undefined,
     children: <ChapterPreview solution={solution} />,
   }));
