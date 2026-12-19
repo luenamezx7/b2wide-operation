@@ -3,10 +3,8 @@
 import { motionMedia } from '@/lib/motion-policy';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { LOGO_B2_PATH, LOGO_VIEWBOX, LOGO_WIDE_PATH } from '@/lib/brand-logo-paths';
 import { useScrollContext } from './SmoothScrollProvider';
 import styles from './BrandEntrance.module.css';
-import { BrandSymbol } from './BrandSymbol';
 import { useLocale } from '@/lib/locale';
 import { recordMotion } from '@/lib/motion-diagnostics';
 
@@ -15,8 +13,6 @@ interface BrandEntranceProps {
   nonce?: string;
 }
 
-/** The shine is clipped to the letters themselves; a data URI needs no request. */
-const logoMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${LOGO_VIEWBOX}'><path d='${LOGO_B2_PATH}${LOGO_WIDE_PATH}'/></svg>`)}")`;
 
 /** Server-rendered cover prevents the hero flashing before the opening fade. */
 export const INTRO_SEEN_KEY = 'b2wide-intro-seen';
@@ -204,10 +200,8 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     >
       <div className={styles.stage}>
         <div role="img" aria-label="B2WIDE" className={styles.brandRow}>
-        <BrandSymbol className={styles.symbol} />
         <div className={styles.lockup}>
-          <svg className={styles.logo} viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={`${LOGO_B2_PATH}${LOGO_WIDE_PATH}`} /></svg>
-          <span className={styles.shine} style={{ maskImage: logoMask, WebkitMaskImage: logoMask }} aria-hidden="true"><i /></span>
+          b2wide
         </div>
         </div>
       </div>

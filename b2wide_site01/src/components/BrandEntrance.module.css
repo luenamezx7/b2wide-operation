@@ -42,7 +42,8 @@
 .lockup {
   position: relative;
   width: clamp(220px, 46vw, 440px);
-  aspect-ratio: 351 / 72;
+  font: 750 clamp(60px, 13vw, 124px)/1 var(--font-display), sans-serif;
+  color: #eaffff; text-align: center; letter-spacing: -.06em;
   will-change: opacity, transform;
   animation: brand-logo-enter 1200ms cubic-bezier(.16, 1, .3, 1) 80ms both;
   transition: transform var(--exit-duration) cubic-bezier(.4, 0, .2, 1);
