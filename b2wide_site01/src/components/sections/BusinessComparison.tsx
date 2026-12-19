@@ -50,7 +50,7 @@ export function BusinessComparison() {
           <div className={styles.hand} aria-hidden="true"><Image src="/media/maos-extend.png" alt="" fill sizes="(max-width: 767px) 90vw, 620px" /></div>
         </div>
       </div>
-      <div className={styles.close}><p>{t('Você escolhe as soluções. A gente alinha o escopo e acompanha a implementação.')}</p><Button size="xl" variant="secondary" render={<a href={commercialHref(t(diagnosticMessage))} target="_blank" rel="noopener noreferrer" />} data-cta-section="comparacao" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')}<ArrowUpRight size={18} aria-hidden="true" /></Button></div>
+      <div className={styles.close}><p>{t('Você escolhe as soluções. A gente alinha o escopo e acompanha a implementação.')}</p><Button size="xl" variant="secondary" render={<a href="#contact" data-whatsapp={commercialHref(t(diagnosticMessage))} />} data-cta-section="comparacao" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')}<ArrowUpRight size={18} aria-hidden="true" /></Button></div>
       <p className={styles.note}>{t('Soluções contratadas conforme a necessidade. Disponibilidade, integrações e condições são definidas para cada projeto.')}</p>
     </div>
   </section>;

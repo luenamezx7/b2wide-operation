@@ -19,7 +19,7 @@ export const config: SiteConfig = {
   hero: {
     headline: 'Seu negócio conectado em uma aproximação',
     subheadline: 'Converse com a B2WIDE sobre organização do negócio, atendimento e presença digital para a sua realidade.',
-    ctaPrimary: { label: 'Conversar sobre meu negócio', href: `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(whatsapp.message)}` },
+    ctaPrimary: { label: 'Conversar sobre meu negócio', href: '#contact' },
     ctaSecondary: { label: 'Conhecer as soluções', href: '#ecossistema' },
   },
   services: [

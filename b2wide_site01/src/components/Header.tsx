@@ -132,8 +132,8 @@ export function Header() {
         <div className={styles.actions}>
           <HeaderAccount open={dropdown === 'account'} onOpenChange={open => setDropdown(open ? 'account' : null)} />
           <LanguageSwitch open={dropdown === 'language'} onOpenChange={open => setDropdown(open ? 'language' : null)} />
-           <MetallicCta className={styles.contactAction} href={contactHref} target="_blank" rel="noopener noreferrer">{t('Conversar no WhatsApp')}</MetallicCta>
-           <MetallicCta shape="icon" className={styles.quickContact} href={contactHref} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><MessageCircle size={20} aria-hidden="true" /></MetallicCta>
+           <MetallicCta className={styles.contactAction} href="#contact" data-whatsapp={contactHref}>{t('Conversar no WhatsApp')}</MetallicCta>
+           <MetallicCta shape="icon" className={styles.quickContact} href="#contact" data-whatsapp={contactHref} aria-label={t('Conversar no WhatsApp')}><MessageCircle size={20} aria-hidden="true" /></MetallicCta>
            <button ref={triggerRef} type="button" className={styles.menuButton} data-navigation-glass="control" aria-label={t('Abrir menu')} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setDropdown(null); setMobileOpen(true); }}><span className={styles.menuGlyph} aria-hidden="true"><span /><span /></span></button>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function Header() {
          <div className={styles.mobileContent} data-mobile-menu-scroll>
           <nav aria-label={t('Navegação móvel')} className={styles.mobileNav}>
             {MOBILE_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
-            <MetallicCta className={styles.mobileContactAction} href={contactHref} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></MetallicCta>
+            <MetallicCta className={styles.mobileContactAction} href="#contact" data-whatsapp={contactHref} onClick={closeMenu}>{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></MetallicCta>
          </nav>
          <HeaderAccount expanded onNavigate={closeMenu} />
          </div>

@@ -30,7 +30,7 @@ export function FloatingCta({ href, label }: { href: string; label: string }) {
   return (
     <div className={styles.dock} data-floating-cta data-shown={shown} inert={!shown}>
       {/* Compact on purpose: the brand name is the whole message; the full label stays for assistive tech. */}
-      <a href={href} target="_blank" rel="noopener noreferrer" className={styles.cta} aria-label={label}>
+      <a href="#contact" data-whatsapp={href} className={styles.cta} aria-label={label}>
         <span className={styles.badge} aria-hidden="true"><MessageCircle size={17} strokeWidth={2.2} /></span>
         <span aria-hidden="true">WhatsApp</span>
       </a>

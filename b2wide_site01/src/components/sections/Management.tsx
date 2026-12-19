@@ -24,7 +24,7 @@ export function Management() {
       <div className={styles.demo} id="management-demo"><ManagementPreview /></div>
       <BenefitNote>{t('Você sabe quem atender, o que vender e quanto entra no caixa —')} <Scribble tone="lime">{t('sem planilha perdida')}</Scribble>.</BenefitNote>
       <div className={styles.action}>
-        <Button variant="secondary" size="xl" render={<a href={commercialHref(t(solution.message))} target="_blank" rel="noopener noreferrer" />} data-cta-section="gestao" data-cta-solution="gestao">{t(solution.cta)}</Button>
+        <Button variant="secondary" size="xl" render={<a href="#contact" data-whatsapp={commercialHref(t(solution.message))} />} data-cta-section="gestao" data-cta-solution="gestao">{t(solution.cta)}</Button>
       </div>
       <ScrollCue />
     </div>

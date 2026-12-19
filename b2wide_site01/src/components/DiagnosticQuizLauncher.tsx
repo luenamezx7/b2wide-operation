@@ -16,10 +16,7 @@ function loadQuiz(): Promise<Quiz> {
   return pending;
 }
 
-/**
- * Diagnostic CTAs stay real WhatsApp links (they work without JS and with
- * modified clicks). A plain click opens the quiz instead, loaded on demand.
- */
+/** The hash also opens the quiz when a contact link is opened in another tab. */
 export function DiagnosticQuizLauncher() {
   const { t } = useLocale();
   const [Quiz, setQuiz] = useState<Quiz | null>(null);
@@ -47,7 +44,10 @@ export function DiagnosticQuizLauncher() {
       if (!link || link.closest('#diagnostic-quiz')) return;
       event.preventDefault();
       link.focus({ preventScroll: true });
-      show(link.href);
+      const menu = link.closest('dialog[open]');
+      const launch = () => show(link.dataset.whatsapp);
+      if (menu) menu.addEventListener('close', launch, { once: true });
+      else launch();
     };
     const warm = (event: Event) => {
       if (event.target instanceof Element && event.target.closest(SELECTOR)) loadQuiz().catch(() => {});

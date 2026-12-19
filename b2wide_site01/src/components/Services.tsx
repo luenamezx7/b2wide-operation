@@ -202,7 +202,7 @@ export function Services({ className = '', selectedUse }: { className?: string; 
         </div>
 
         <div className={styles.actions}>
-          <Button size="xl" render={<a href={commercialHref(t('Olá! Quero conversar sobre um site, cardápio ou página para o meu negócio.'))} target="_blank" rel="noopener noreferrer" />} data-cta-section="services" data-cta-solution="site">{t('Conversar sobre minha página')}<ArrowUpRight aria-hidden="true" /></Button>
+          <Button size="xl" render={<a href="#contact" data-whatsapp={commercialHref(t('Olá! Quero conversar sobre um site, cardápio ou página para o meu negócio.'))} />} data-cta-section="services" data-cta-solution="site">{t('Conversar sobre minha página')}<ArrowUpRight aria-hidden="true" /></Button>
         </div>
       </div>
 

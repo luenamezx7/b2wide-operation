@@ -296,7 +296,7 @@ export function MiniSites() {
         </div>
       </div>
       <div className={styles.action}>
-        <Button size="xl" render={<a href={commercialHref(t('Olá! Quero um Mini-Site para apresentar meu catálogo e organizar os links da bio do Instagram.'))} target="_blank" rel="noopener noreferrer" />} data-cta-section="mini-sites" data-cta-solution="biolink">{t('Quero meu Mini-Site')}</Button>
+        <Button size="xl" render={<a href="#contact" data-whatsapp={commercialHref(t('Olá! Quero um Mini-Site para apresentar meu catálogo e organizar os links da bio do Instagram.'))} />} data-cta-section="mini-sites" data-cta-solution="biolink">{t('Quero meu Mini-Site')}</Button>
       </div>
     </div>
     <ScrollCue tone="dark" />

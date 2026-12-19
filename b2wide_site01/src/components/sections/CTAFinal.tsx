@@ -26,7 +26,7 @@ export function CTAFinal() {
         </div>
       </div>
         <div className={styles.ctaBottom}><ScrollReveal as="p">{t('Conte o que precisa organizar na sua rotina. Vamos conversar sobre gestão, atendimento e presença digital para o seu negócio.')}</ScrollReveal><ScrollReveal className={styles.ctaActions} delay={.1}>
-         <Button size="xl" variant="secondary" render={<a href={whatsapp} target="_blank" rel="noopener noreferrer" />} data-cta-section="cta-final" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')} <ArrowUpRight size={16} aria-hidden="true" /></Button>
+         <Button size="xl" variant="secondary" render={<a href="#contact" data-whatsapp={whatsapp} />} data-cta-section="cta-final" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')} <ArrowUpRight size={16} aria-hidden="true" /></Button>
       </ScrollReveal></div>
     </div>
   </section>;
