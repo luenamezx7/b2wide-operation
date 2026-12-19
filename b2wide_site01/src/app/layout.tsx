@@ -9,7 +9,7 @@ import { SiteAtmosphere } from '@/components/SiteAtmosphere';
 import { JsonLd } from '@/components/JsonLd';
 import { config } from '@/config';
 import { organizationData, pageMetadata, SITE_URL } from '@/lib/seo';
-import { googleSans, sora } from '@/lib/site-fonts';
+import { googleSans, instrumentSerif, sora } from '@/lib/site-fonts';
 import { LocaleProvider } from '@/lib/locale';
 import { RouteLoadingProgress } from '@/components/RouteLoadingProgress';
 import { ScrollProgress } from '@/components/ScrollProgress';
@@ -64,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${googleSans.variable} ${sora.variable} font-sans dark`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${googleSans.variable} ${sora.variable} ${instrumentSerif.variable} font-sans dark`}>
       <head>
         <meta name="color-scheme" content="dark" />
       </head>

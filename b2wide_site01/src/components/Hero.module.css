@@ -4,6 +4,9 @@
 }
 
 .titleAccent {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.02em;
   font-style: italic;
   color: #47b4ff;
   -webkit-text-fill-color: #47b4ff;
