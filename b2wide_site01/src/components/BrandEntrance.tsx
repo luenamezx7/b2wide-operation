@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandMark } from './BrandMark';
 import { motionMedia } from '@/lib/motion-policy';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -201,7 +202,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       <div className={styles.stage}>
         <div role="img" aria-label="B2WIDE" className={styles.brandRow}>
         <div className={styles.lockup}>
-          b2wide
+          <BrandMark className={styles.mark} />
         </div>
         </div>
       </div>

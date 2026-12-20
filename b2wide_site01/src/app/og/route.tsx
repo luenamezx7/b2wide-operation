@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { LOGO_PATH, LOGO_VIEWBOX } from '@/lib/brand-logo-paths';
 import { SITE_PALETTE } from '@/lib/brand-palette';
 import { config } from '@/config';
 
@@ -9,7 +10,7 @@ export function GET() {
     (
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '64px 72px', background: SITE_PALETTE.background, color: SITE_PALETTE.ink }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 28 }}>
-          <span style={{ fontSize: 60, color: SITE_PALETTE.ink, fontWeight: 700 }}>b2wide</span>
+          <svg viewBox={LOGO_VIEWBOX} width={240} height={46}><path fill={SITE_PALETTE.ink} d={LOGO_PATH} /></svg>
           <span style={{ color: SITE_PALETTE.highlight }}>Performance e Escala</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 68, fontWeight: 700, lineHeight: 1.1 }}>

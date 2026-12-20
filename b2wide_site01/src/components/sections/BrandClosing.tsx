@@ -16,7 +16,7 @@ export function BrandClosing() {
       <div className={styles.wordmarkCrop}>
         <a href="#hero" className={styles.wordmarkLink} aria-label={t('B2WIDE, início')}>
           <div className={styles.wordmarkFrame}>
-            <BrandWordmark as="h2" staticHeading className={styles.gradientWordmark} />
+            <BrandWordmark as="h2" staticHeading shade className={styles.gradientWordmark} />
           </div>
         </a>
         <Image src={seatedAvatar} alt="" className={styles.closingAvatar}
