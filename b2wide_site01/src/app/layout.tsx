@@ -21,10 +21,10 @@ export const metadata: Metadata = {
   applicationName: config.brand.fullName,
   icons: {
     icon: [
-       { url: '/favicon.png?v=7', type: 'image/png', sizes: '192x192' },
+       { url: '/favicon.png?v=8', type: 'image/png', sizes: '192x192' },
     ],
-    shortcut: '/favicon.png?v=7',
-    apple: { url: '/favicon.png?v=7', type: 'image/png', sizes: '192x192' },
+    shortcut: '/favicon.png?v=8',
+    apple: { url: '/favicon.png?v=8', type: 'image/png', sizes: '192x192' },
   },
   title: {
     default: config.meta.title,
