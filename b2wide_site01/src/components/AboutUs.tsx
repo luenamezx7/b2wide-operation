@@ -22,7 +22,7 @@ export function AboutUs() {
             </ScrollReveal>
           <div className={styles.story}>
             <ScrollReveal as="p" delay={.08} className={styles.lead}>
-              {t('A B2WIDE nasceu para aproximar negócios e clientes. Um interesse que começa na mesa, no balcão ou na recepção precisa encontrar um caminho simples para continuar.')}
+              {t('A B2WIDE é uma startup que nasceu para aproximar negócios e clientes. Um interesse que começa na mesa, no balcão ou na recepção precisa encontrar um caminho simples para continuar.')}
             </ScrollReveal>
             <div className={styles.body}>
               <ScrollReveal as="p">
