@@ -5,9 +5,8 @@ import { useInView } from 'motion/react';
 import Image from 'next/image';
 import { ArrowUpRight, ContactRound, FileText, Link2, MessageCircle, Wallet, X } from 'lucide-react';
 import { useLocale } from '@/lib/locale';
-import { commercialHref } from '@/lib/commercial';
-import { diagnosticMessage } from '@/config/solutions';
 import { Button } from '../ui/cnippet-button';
+import { useSectionScroll } from '../SmoothScrollProvider';
 import styles from './BusinessComparison.module.css';
 
 const comparisons = [
@@ -18,6 +17,7 @@ const comparisons = [
 
 export function BusinessComparison() {
   const { t } = useLocale();
+  const scrollToSection = useSectionScroll();
   const root = useRef<HTMLElement>(null);
   const visible = useInView(root, { once: true, amount: .12 });
   return <section ref={root} id="comparacao" data-comparison-ready={visible} className={styles.section} aria-labelledby="comparison-title">
@@ -47,7 +47,7 @@ export function BusinessComparison() {
           <div className={styles.hand} aria-hidden="true"><Image src="/media/maos-extend.png" alt="" fill sizes="(max-width: 767px) 90vw, 620px" /></div>
         </div>
       </div>
-      <div className={styles.close}><p>{t('Você escolhe as soluções. A gente alinha o escopo e acompanha a implementação.')}</p><Button size="xl" variant="secondary" render={<a href="#contact" data-whatsapp={commercialHref(t(diagnosticMessage))} />} data-cta-section="comparacao" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')}<ArrowUpRight size={18} aria-hidden="true" /></Button></div>
+      <div className={styles.close}><p>{t('Você escolhe as soluções. A gente alinha o escopo e acompanha a implementação.')}</p><Button size="xl" variant="secondary" render={<a href="#hero" onClick={event => { event.preventDefault(); scrollToSection('#hero'); }} />} data-cta-section="comparacao">{t('Começar diagnóstico')}<ArrowUpRight size={18} aria-hidden="true" /></Button></div>
       <p className={styles.note}>{t('Soluções contratadas conforme a necessidade. Disponibilidade, integrações e condições são definidas para cada projeto.')}</p>
     </div>
   </section>;

@@ -81,7 +81,7 @@ export const Hero = forwardRef<HTMLElement, { className?: string }>(function Her
              </h1>
              <p className="hero-description" data-hero-enter>{t('Somos uma startup que organiza clientes, vendas e financeiro e cria sites com SEO e GEO para ampliar a visibilidade do seu negócio no Google e nas buscas com IA.')}</p>
            <div className="hero-actions" data-hero-enter>
-              <ButtonWithIcon href="#contact" data-whatsapp={commercialHref(t(diagnosticMessage))} data-cta-section="hero" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')}</ButtonWithIcon>
+              <ButtonWithIcon href="#contact" data-quiz data-whatsapp={commercialHref(t(diagnosticMessage))} data-cta-section="hero" data-cta-solution="diagnostico">{t('Conversar sobre meu negócio')}</ButtonWithIcon>
               <a className="hero-secondary-action" href="#ecossistema" onClick={event => { event.preventDefault(); scrollToSection('#ecossistema'); }}>{t('Conhecer as soluções')}</a>
            </div>
         </div>

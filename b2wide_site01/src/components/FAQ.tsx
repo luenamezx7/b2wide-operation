@@ -132,7 +132,7 @@ export function FAQ({ className = '' }: FAQProps) {
           <CircleHelp size={16} aria-hidden="true" />
           <span>
              {t('Ficou com dúvida?')}{' '}
-            <a href="#contact" data-whatsapp={commercialHref()} className={styles.textLink}>
+            <a href={commercialHref()} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
                <MessageSquare size={16} aria-hidden="true" /> {t('Fale com a gente')}
             </a>
           </span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { HeroLink } from '@/components/HeroLink';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play, Star } from 'lucide-react';
@@ -8,7 +9,6 @@ import { Button } from './ui/cnippet-button';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { useLocale } from '@/lib/locale';
 import { usePresentationGate } from '@/lib/use-presentation-active';
-import { commercialHref } from '@/lib/commercial';
 import styles from './Services.module.css';
 
 /*
@@ -198,7 +198,7 @@ export function Services({ className = '', selectedUse }: { className?: string; 
         </div>
 
         <div className={styles.actions}>
-          <Button size="xl" render={<a href="#contact" data-whatsapp={commercialHref(t('Olá! Quero conversar sobre um site, cardápio ou página para o meu negócio.'))} />} data-cta-section="services" data-cta-solution="site">{t('Conversar sobre minha página')}<ArrowUpRight aria-hidden="true" /></Button>
+          <Button size="xl" render={<HeroLink />} data-cta-section="services" data-cta-solution="site">{t('Começar diagnóstico')}<ArrowUpRight aria-hidden="true" /></Button>
         </div>
       </div>
 

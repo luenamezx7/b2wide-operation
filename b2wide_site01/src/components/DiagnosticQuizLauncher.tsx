@@ -7,7 +7,8 @@ import { diagnosticMessage } from '@/config/solutions';
 
 type Quiz = ComponentType<{ open: boolean; onClose: () => void }>;
 
-const SELECTOR = 'a[data-cta-solution="diagnostico"], a[href$="#contact"]';
+/** Only the main CTAs (header, hero, final CTA) open the quiz; other WhatsApp links go straight to WhatsApp. */
+const SELECTOR = 'a[data-quiz]';
 
 let pending: Promise<Quiz> | null = null;
 /** One shared download; a failed one is forgotten so the next click retries. */

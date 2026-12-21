@@ -11,7 +11,7 @@ export function PlateManagement() {
       <div className={styles.copy}>
           <h2 id="plate-management-title">{t('Mudou de destino? Sua placa acompanha.')}</h2>
             <p>{t('Precisa de outro destino para sua placa? Fale com a B2WIDE no WhatsApp para conferir as opções disponíveis.')}</p>
-          <a href="#contact" data-whatsapp={commercialHref(t('Olá! Quero trocar o link da minha placa.'))} className="btn-primary-nex">{t('Trocar o link da minha placa')} <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href={commercialHref(t('Olá! Quero trocar o link da minha placa.'))} target="_blank" rel="noopener noreferrer" className="btn-primary-nex">{t('Trocar o link da minha placa')} <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
         <div className={styles.preview} data-journey-visual role="img" aria-label={t('Painel de alteração da B2WIDE trocando o destino da placa para o WhatsApp')}>
           <div className={styles.panelTop}>

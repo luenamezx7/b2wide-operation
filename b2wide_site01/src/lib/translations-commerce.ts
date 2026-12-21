@@ -121,6 +121,7 @@ const copy: [string, string, string][] = [
   ['Escopo e disponibilidade são alinhados no diagnóstico. Não implica integração bancária, contabilidade ou sincronização com outros produtos.', 'Scope and availability are discussed during the diagnostic conversation. This does not imply banking integration, accounting or synchronization with other products.', 'El alcance y la disponibilidad se definen en el diagnóstico. No implica integración bancaria, contabilidad ni sincronización con otros productos.'],
   ['Acompanhar uma oportunidade até a venda e sua informação financeira.', 'Track an opportunity through to the sale and its financial information.', 'Seguir una oportunidad hasta la venta y su información financiera.'],
   ['Combinações e integrações precisam de confirmação específica.', 'Combinations and integrations require specific confirmation.', 'Las combinaciones e integraciones requieren confirmación específica.'],
+  ['Começar diagnóstico', 'Start diagnosis', 'Iniciar diagnóstico'],
   ['Conversar sobre minha gestão', 'Discuss my business management', 'Hablar de la gestión de mi negocio'],
   ['Olá! Gostaria de conversar sobre a organização comercial e administrativa do meu negócio.', 'Hello! I would like to discuss the commercial and administrative organization of my business.', '¡Hola! Me gustaría hablar de la organización comercial y administrativa de mi negocio.'],
   ['Apoiar a rotina administrativa com IA.', 'Support administrative routines with AI.', 'Apoyar la rutina administrativa con IA.'],

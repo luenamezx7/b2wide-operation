@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { HeroLink } from './HeroLink';
+import { useCallback } from 'react';
 import { ScrollReveal } from './ScrollReveal';
 import { ArrowUpRight } from 'lucide-react';
 import { config } from '@/config';
 import { MetallicSurface } from './ui/metallic-button';
-import { plateCommercialHref } from '@/lib/commercial';
 import { PlateCarousel } from './commerce/PlateCarousel';
 import { Nfc, QrCode, RefreshCw, Smartphone } from 'lucide-react';
 import { HighlightedText } from './highlighted-text';
@@ -14,8 +14,7 @@ import { useLocale } from '@/lib/locale';
 
 export function ProductShowcase({ className = '', onSelectUse }: { className?: string; onSelectUse?: (name: string) => void }) {
   const { t } = useLocale();
-  const [selectedUse, setSelectedUse] = useState<string>('Instagram');
-  const handleChange = useCallback((use: string) => { setSelectedUse(use); onSelectUse?.(use); }, [onSelectUse]);
+  const handleChange = useCallback((use: string) => { onSelectUse?.(use); }, [onSelectUse]);
   const placa = config.services.find(service => service.id === 'placa');
   if (!placa) return null;
 
@@ -42,7 +41,7 @@ export function ProductShowcase({ className = '', onSelectUse }: { className?: s
                      <p className={styles.commercialNote}>{t('Conte onde vai usá-la. Definimos com você o link, a personalização e o valor.')}</p>
                 </div>
               </div>
-                   <a href="#contact" data-whatsapp={plateCommercialHref(selectedUse, t)} className={`${styles.buyButton} btn-primary-nex`}><MetallicSurface /><span className="metallic-content inline-flex items-center gap-2">{t('Conversar sobre minha placa')} <ArrowUpRight size={16} aria-hidden="true" /></span></a>
+                   <HeroLink className={`${styles.buyButton} btn-primary-nex`}><MetallicSurface /><span className="metallic-content inline-flex items-center gap-2">{t('Começar diagnóstico')} <ArrowUpRight size={16} aria-hidden="true" /></span></HeroLink>
                 <p className={styles.hint}>{t('A placa e o destino digital podem ser contratados separadamente.')}</p>
               </div>
             </div>
